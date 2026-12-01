@@ -1,0 +1,10 @@
+{
+  "zip_sha256": "beb8c2646cd8da8daf083309b8b5f3dddb3036b46166bc98ac11286cd36a3d9c",
+  "m2_notebook_sha256": {
+    "notebooks/02_eda_m2.ipynb": "c8126c7c2d5e0ae4295c80421a6bcf411beffe94fb6c0fce12427f3c0826ea89",
+    "book/02_m2_parsing.ipynb": "bc97ca013454668614fbfc8af6c95fe3506a064ca6f3ab076a928af8bed79189"
+  },
+  "m3_notebook_commit": "fc9183dbdb8dde35f1ff1c444f2fe4fbe3c65583",
+  "m3_notebook_sha256": "ea10e32e0a6b263a180556ef4f418d3f9e02a07c0cb56e022938668d16ef7977",
+  "local_base_commit": "daec0edd9d078b9df7ee6a258db014e04c83ab29"
+}

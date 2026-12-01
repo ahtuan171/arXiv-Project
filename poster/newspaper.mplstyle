@@ -1,0 +1,33 @@
+# Monochrome newspaper figures; SVG outlines embed the exact typography.
+font.family: sans-serif
+font.sans-serif: DejaVu Sans
+font.serif: DejaVu Serif
+font.size: 9
+text.color: 171717
+axes.labelcolor: 555555
+axes.edgecolor: 999999
+axes.titleweight: normal
+axes.titlesize: 12
+axes.linewidth: 0.5
+axes.spines.top: False
+axes.spines.right: False
+axes.spines.left: False
+axes.spines.bottom: False
+axes.axisbelow: True
+xtick.color: 555555
+ytick.color: 171717
+xtick.labelsize: 8
+ytick.labelsize: 9
+xtick.major.size: 0
+ytick.major.size: 0
+grid.color: D8D4CA
+grid.linewidth: 0.45
+hatch.linewidth: 0.5
+legend.frameon: False
+legend.fontsize: 8
+figure.facecolor: F5F3EC
+axes.facecolor: none
+savefig.transparent: True
+svg.fonttype: path
+svg.hashsalt: arxiv-poster
+pdf.fonttype: 42

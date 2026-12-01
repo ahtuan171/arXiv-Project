@@ -1,0 +1,5 @@
+ver_group,papers,raw_elements_sum,dedup_elements_sum,mean_dedup_ratio,raw_bib_sum,dedup_bib_sum,el_reduction_pct,bib_reduction_pct
+1 version,12508,6353035,6086145,0.0271,662426,634427,4.2,4.23
+2 versions,6646,7659352,4707124,0.3709,790663,408740,38.54,48.3
+3 versions,2371,4449909,2132909,0.5011,418385,153541,52.07,63.3
+4+ versions,1113,3556134,1341759,0.5963,308509,80407,62.27,73.94

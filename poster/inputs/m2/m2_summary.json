@@ -1,0 +1,1026 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-12-01T10:47:34.059413+00:00",
+  "integrity_status": "m2_eda_checks_passed",
+  "semantic_validation_note": "parse_status == 'success' chỉ xác nhận parser chạy không văng lỗi/timeout; kiểm định đúng ngữ nghĩa cần đánh giá mẫu thủ công trên elements.parquet và hierarchy.parquet.",
+  "scope_alignment_with_m1": {
+    "assigned_target_papers": 25000,
+    "m1_collected_papers": 24999,
+    "m1_missing_from_target": 1,
+    "m1_failed_excluded_from_m2": 278,
+    "m1_failed_breakdown": {
+      "failed": 278
+    },
+    "m2_processed_papers": 24721,
+    "m2_input_m1_status_breakdown": {
+      "success": 22658,
+      "pdf_only": 2063
+    }
+  },
+  "anomalies_audit": {
+    "dedup_elements_gt_raw": 0,
+    "dedup_bib_gt_raw": 0,
+    "tree_timeout_count": 9,
+    "tree_syntax_error_count": 4,
+    "tex_papers_parsed_empty": 7,
+    "success_with_lt_10_elements": 20,
+    "success_with_depth_le_2": 8,
+    "bib_timeout_count": 9,
+    "dedup_timeout_count": 9
+  },
+  "parse_status_counts": {
+    "success": 22638,
+    "empty": 2070,
+    "timeout": 9,
+    "syntax_error": 4
+  },
+  "parse_status_by_range_pct": {
+    "2412.03848-2412.08847": {
+      "empty": 7.75,
+      "success": 92.21,
+      "syntax_error": 0.02,
+      "timeout": 0.02
+    },
+    "2412.13848-2412.18847": {
+      "empty": 7.68,
+      "success": 92.24,
+      "syntax_error": 0.02,
+      "timeout": 0.06
+    },
+    "2501.07642-2501.12641": {
+      "empty": 10.68,
+      "success": 89.3,
+      "syntax_error": 0.02,
+      "timeout": 0.0
+    },
+    "2501.17642-2502.03234": {
+      "empty": 7.69,
+      "success": 92.31,
+      "syntax_error": 0.0,
+      "timeout": 0.0
+    },
+    "2502.13235-2502.18234": {
+      "empty": 8.12,
+      "success": 91.76,
+      "syntax_error": 0.02,
+      "timeout": 0.1
+    }
+  },
+  "bib_parse_status_counts": {
+    "success": 22257,
+    "no_bibitem": 2455,
+    "timeout": 9
+  },
+  "bib_source_type_counts": {
+    "inline_bibitem": 17329,
+    "mixed": 4347,
+    "none": 2464,
+    "bib_file": 581
+  },
+  "bib_source_by_range_pct": {
+    "2412.03848-2412.08847": {
+      "bib_file": 1.98,
+      "inline_bibitem": 37.18,
+      "mixed": 51.54,
+      "none": 9.29
+    },
+    "2412.13848-2412.18847": {
+      "bib_file": 2.82,
+      "inline_bibitem": 80.93,
+      "mixed": 7.08,
+      "none": 9.16
+    },
+    "2501.07642-2501.12641": {
+      "bib_file": 2.6,
+      "inline_bibitem": 77.18,
+      "mixed": 8.1,
+      "none": 12.12
+    },
+    "2501.17642-2502.03234": {
+      "bib_file": 2.2,
+      "inline_bibitem": 77.98,
+      "mixed": 10.48,
+      "none": 9.34
+    },
+    "2502.13235-2502.18234": {
+      "bib_file": 2.15,
+      "inline_bibitem": 77.56,
+      "mixed": 10.31,
+      "none": 9.98
+    }
+  },
+  "dedup_status_counts": {
+    "success": 22638,
+    "skipped": 2074,
+    "timeout": 9
+  },
+  "m2_metrics": {
+    "papers_processed_m2": 24721,
+    "papers_tex_input_from_m1": 22658,
+    "parse_success_papers": 22638,
+    "parse_success_rate_all_m2": 0.9157,
+    "parse_success_rate_tex_papers": 0.9991,
+    "parse_empty_papers": 2070,
+    "parse_timeout_papers": 9,
+    "parse_syntax_error_papers": 4,
+    "total_discovered_versions_all_m1": 41551,
+    "total_discovered_versions_m2_scope": 41187,
+    "total_tex_versions": 37946,
+    "parsed_versions_total": 37939,
+    "version_coverage_real_m2_pct": 92.11,
+    "version_coverage_real_all_m1_pct": 91.31,
+    "version_coverage_tex_only_pct": 99.98,
+    "mean_real_version_coverage_m2": 0.908,
+    "papers_real_ver_cov_full": 22213,
+    "papers_real_ver_cov_partial": 425,
+    "papers_real_ver_cov_zero": 2083,
+    "mean_raw_elements_per_parsed_paper": 972.63,
+    "median_raw_elements_per_parsed_paper": 625.0,
+    "mean_dedup_elements_per_parsed_paper": 630.26,
+    "median_dedup_elements_per_parsed_paper": 489.0,
+    "mean_max_tree_depth": 5.68,
+    "median_max_tree_depth": 6.0,
+    "max_tree_depth_overall": 10,
+    "total_raw_elements": 22018430,
+    "total_dedup_elements": 14267937,
+    "elements_removed_by_dedup": 7750493,
+    "overall_element_dedup_reduction_pct": 35.2,
+    "single_version_element_dedup_reduction_pct": 4.2,
+    "multi_version_element_dedup_reduction_pct": 47.77,
+    "bib_parse_success_papers": 22257,
+    "bib_parse_success_rate_all_m2": 0.9003,
+    "bib_parse_success_rate_parsed_tex": 0.9832,
+    "bib_no_bibitem_papers": 2455,
+    "total_raw_bib_entries": 2179983,
+    "total_dedup_bib_entries": 1277115,
+    "bib_entries_removed_by_dedup": 902868,
+    "overall_bib_dedup_reduction_pct": 41.42,
+    "mean_raw_bib_per_bib_paper": 97.95,
+    "mean_dedup_bib_per_bib_paper": 57.38,
+    "total_missing_bib_fields": 35101,
+    "mean_missing_bib_fields_per_paper": 1.58,
+    "cleaned_size_total_mb_parsed": 14149.77,
+    "output_size_total_mb_parsed": 7184.66,
+    "output_vs_cleaned_median_ratio": 1.586,
+    "output_vs_cleaned_mean_ratio": 1.701,
+    "mean_output_size_kb_parsed": 324.99,
+    "median_output_size_kb_parsed": 245.89
+  },
+  "bibtex_parquet_audit": {
+    "files": [
+      "bibtex_24120231.parquet",
+      "bibtex_Dac_Anh.parquet",
+      "bibtex_Duy.parquet",
+      "bibtex_Hao.parquet",
+      "bibtex_Tuan.parquet"
+    ],
+    "per_file_ranges": [
+      {
+        "file": "bibtex_24120231.parquet",
+        "id_range": "2502.13235-2502.18234",
+        "unique_papers": 4401,
+        "entries": 225643
+      },
+      {
+        "file": "bibtex_Dac_Anh.parquet",
+        "id_range": "2501.07642-2501.12641",
+        "unique_papers": 4263,
+        "entries": 211299
+      },
+      {
+        "file": "bibtex_Duy.parquet",
+        "id_range": "2412.13848-2412.18847",
+        "unique_papers": 4540,
+        "entries": 232494
+      },
+      {
+        "file": "bibtex_Hao.parquet",
+        "id_range": "2412.03848-2412.08847",
+        "unique_papers": 4528,
+        "entries": 377558
+      },
+      {
+        "file": "bibtex_Tuan.parquet",
+        "id_range": "2501.17642-2502.03234",
+        "unique_papers": 4525,
+        "entries": 229946
+      }
+    ],
+    "scope_note": "Kiểm tra toàn bộ 5/5 dải ID: 2412.03848-2412.08847 (4,528 bài); 2412.13848-2412.18847 (4,540 bài); 2501.07642-2501.12641 (4,263 bài); 2501.17642-2502.03234 (4,525 bài); 2502.13235-2502.18234 (4,401 bài) — tổng 22,257 bài (1,276,940 entries).",
+    "total_entries": 1276940,
+    "unique_papers": 22257,
+    "duplicate_arxiv_citation_key": 0,
+    "entry_type_top10": {
+      "article": 508769,
+      "inproceedings": 500229,
+      "misc": 210082,
+      "book": 43595,
+      "phdthesis": 6664,
+      "incollection": 2766,
+      "techreport": 1282,
+      "online": 835,
+      "inbook": 536,
+      "unpublished": 531
+    },
+    "field_completeness": {
+      "title": {
+        "missing_count": 3470,
+        "missing_pct": 0.27,
+        "populated_pct": 99.73
+      },
+      "authors": {
+        "missing_count": 17065,
+        "missing_pct": 1.34,
+        "populated_pct": 98.66
+      },
+      "year": {
+        "missing_count": 18750,
+        "missing_pct": 1.47,
+        "populated_pct": 98.53
+      },
+      "journal": {
+        "missing_count": 99520,
+        "missing_pct": 7.79,
+        "populated_pct": 92.21
+      },
+      "url": {
+        "missing_count": 835753,
+        "missing_pct": 65.45,
+        "populated_pct": 34.55
+      },
+      "doi": {
+        "missing_count": 851853,
+        "missing_pct": 66.71,
+        "populated_pct": 33.29
+      }
+    }
+  },
+  "benchmark_m2": {
+    "testbed": "Google Colab CPU-only",
+    "benchmark_type": "5_independent_member_runs_summed (không phải 1 lần chạy end-to-end duy nhất)",
+    "methodology": {
+      "total_wall_time": "Tổng cộng dồn thời gian tường của 5 lượt chạy độc lập (mỗi thành viên 1 phiên Colab riêng)",
+      "weighted_avg_ram": "Trung bình có trọng số theo thời gian chạy của từng thành viên",
+      "peak_ram_and_disk": "Giá trị đỉnh lớn nhất ghi nhận trong 5 lượt chạy",
+      "final_storage": "Tổng dung lượng lưu trữ thành phẩm Parquet của 5 thành viên"
+    },
+    "total_papers": 24721,
+    "total_wall_time_sec": 7859.31,
+    "total_wall_time_hours": 2.18,
+    "min_member_wall_time_min": 11.85,
+    "max_member_wall_time_min": 38.2,
+    "avg_sec_per_paper": 0.3179,
+    "tree_parse_cpu_sum_hours": 1.54,
+    "bib_parse_cpu_sum_hours": 2.39,
+    "dedup_cpu_sum_hours": 0.4,
+    "tree_parse_avg_sec": 0.2236,
+    "bib_parse_avg_sec": 0.3487,
+    "dedup_avg_sec": 0.0577,
+    "peak_ram_mb": 2830.39,
+    "weighted_avg_ram_mb": 422.52,
+    "peak_disk_mb": 570.71,
+    "final_storage_mb": 2699.57,
+    "per_member": {
+      "2412.03848-2412.08847": {
+        "member": "Hao",
+        "papers": 4992,
+        "wall_time_min": 38.2,
+        "sec_per_paper": 0.4591,
+        "peak_ram_mb": 2748.62,
+        "avg_ram_mb": 425.37,
+        "peak_disk_mb": 570.71,
+        "final_storage_mb": 570.71
+      },
+      "2412.13848-2412.18847": {
+        "member": "Duy",
+        "papers": 4998,
+        "wall_time_min": 26.23,
+        "sec_per_paper": 0.3149,
+        "peak_ram_mb": 2678.14,
+        "avg_ram_mb": 428.63,
+        "peak_disk_mb": 544.53,
+        "final_storage_mb": 544.53
+      },
+      "2501.07642-2501.12641": {
+        "member": "Dac_Anh",
+        "papers": 4851,
+        "wall_time_min": 11.85,
+        "sec_per_paper": 0.1466,
+        "peak_ram_mb": 2469.14,
+        "avg_ram_mb": 419.95,
+        "peak_disk_mb": 499.37,
+        "final_storage_mb": 499.37
+      },
+      "2501.17642-2502.03234": {
+        "member": "Tuan",
+        "papers": 4991,
+        "wall_time_min": 24.8,
+        "sec_per_paper": 0.2982,
+        "peak_ram_mb": 2830.39,
+        "avg_ram_mb": 424.04,
+        "peak_disk_mb": 567.41,
+        "final_storage_mb": 567.41
+      },
+      "2502.13235-2502.18234": {
+        "member": "Toan",
+        "papers": 4889,
+        "wall_time_min": 29.91,
+        "sec_per_paper": 0.367,
+        "peak_ram_mb": 2570.66,
+        "avg_ram_mb": 413.29,
+        "peak_disk_mb": 517.55,
+        "final_storage_mb": 517.55
+      }
+    }
+  },
+  "failed_tex_papers_appendix": [
+    {
+      "arxiv_id": "2501.12609",
+      "id_range": "2501.07642-2501.12641",
+      "parse_status": "empty",
+      "num_versions": 1,
+      "cleaned_size_mb": 0.05
+    },
+    {
+      "arxiv_id": "2412.08450",
+      "id_range": "2412.03848-2412.08847",
+      "parse_status": "empty",
+      "num_versions": 1,
+      "cleaned_size_mb": 0.05
+    },
+    {
+      "arxiv_id": "2412.18446",
+      "id_range": "2412.13848-2412.18847",
+      "parse_status": "empty",
+      "num_versions": 1,
+      "cleaned_size_mb": 0.03
+    },
+    {
+      "arxiv_id": "2502.01955",
+      "id_range": "2501.17642-2502.03234",
+      "parse_status": "empty",
+      "num_versions": 1,
+      "cleaned_size_mb": 0.03
+    },
+    {
+      "arxiv_id": "2412.16494",
+      "id_range": "2412.13848-2412.18847",
+      "parse_status": "empty",
+      "num_versions": 1,
+      "cleaned_size_mb": 0.02
+    },
+    {
+      "arxiv_id": "2412.08115",
+      "id_range": "2412.03848-2412.08847",
+      "parse_status": "empty",
+      "num_versions": 1,
+      "cleaned_size_mb": 0.02
+    },
+    {
+      "arxiv_id": "2501.08218",
+      "id_range": "2501.07642-2501.12641",
+      "parse_status": "empty",
+      "num_versions": 1,
+      "cleaned_size_mb": 0.02
+    },
+    {
+      "arxiv_id": "2501.09208",
+      "id_range": "2501.07642-2501.12641",
+      "parse_status": "syntax_error",
+      "num_versions": 2,
+      "cleaned_size_mb": 0.34
+    },
+    {
+      "arxiv_id": "2412.08584",
+      "id_range": "2412.03848-2412.08847",
+      "parse_status": "syntax_error",
+      "num_versions": 1,
+      "cleaned_size_mb": 0.2
+    },
+    {
+      "arxiv_id": "2502.14596",
+      "id_range": "2502.13235-2502.18234",
+      "parse_status": "syntax_error",
+      "num_versions": 1,
+      "cleaned_size_mb": 0.03
+    },
+    {
+      "arxiv_id": "2412.14228",
+      "id_range": "2412.13848-2412.18847",
+      "parse_status": "syntax_error",
+      "num_versions": 1,
+      "cleaned_size_mb": 0.01
+    },
+    {
+      "arxiv_id": "2412.14368",
+      "id_range": "2412.13848-2412.18847",
+      "parse_status": "timeout",
+      "num_versions": 6,
+      "cleaned_size_mb": 251.02
+    },
+    {
+      "arxiv_id": "2502.15851",
+      "id_range": "2502.13235-2502.18234",
+      "parse_status": "timeout",
+      "num_versions": 4,
+      "cleaned_size_mb": 187.4
+    },
+    {
+      "arxiv_id": "2412.14050",
+      "id_range": "2412.13848-2412.18847",
+      "parse_status": "timeout",
+      "num_versions": 4,
+      "cleaned_size_mb": 184.68
+    },
+    {
+      "arxiv_id": "2502.13358",
+      "id_range": "2502.13235-2502.18234",
+      "parse_status": "timeout",
+      "num_versions": 5,
+      "cleaned_size_mb": 184.66
+    },
+    {
+      "arxiv_id": "2502.15654",
+      "id_range": "2502.13235-2502.18234",
+      "parse_status": "timeout",
+      "num_versions": 6,
+      "cleaned_size_mb": 179.52
+    },
+    {
+      "arxiv_id": "2502.13497",
+      "id_range": "2502.13235-2502.18234",
+      "parse_status": "timeout",
+      "num_versions": 4,
+      "cleaned_size_mb": 167.29
+    },
+    {
+      "arxiv_id": "2502.17394",
+      "id_range": "2502.13235-2502.18234",
+      "parse_status": "timeout",
+      "num_versions": 3,
+      "cleaned_size_mb": 139.99
+    },
+    {
+      "arxiv_id": "2412.04370",
+      "id_range": "2412.03848-2412.08847",
+      "parse_status": "timeout",
+      "num_versions": 2,
+      "cleaned_size_mb": 5.17
+    },
+    {
+      "arxiv_id": "2412.14615",
+      "id_range": "2412.13848-2412.18847",
+      "parse_status": "timeout",
+      "num_versions": 3,
+      "cleaned_size_mb": 3.74
+    }
+  ],
+  "partial_version_coverage_sample": [
+    {
+      "arxiv_id": "2501.11091",
+      "id_range": "2501.07642-2501.12641",
+      "num_versions": 12,
+      "total_tex_versions": 1,
+      "parsed_versions": 1,
+      "real_version_coverage": 0.08333333333333333
+    },
+    {
+      "arxiv_id": "2502.15215",
+      "id_range": "2502.13235-2502.18234",
+      "num_versions": 5,
+      "total_tex_versions": 1,
+      "parsed_versions": 1,
+      "real_version_coverage": 0.2
+    },
+    {
+      "arxiv_id": "2501.12202",
+      "id_range": "2501.07642-2501.12641",
+      "num_versions": 5,
+      "total_tex_versions": 1,
+      "parsed_versions": 1,
+      "real_version_coverage": 0.2
+    },
+    {
+      "arxiv_id": "2502.01258",
+      "id_range": "2501.17642-2502.03234",
+      "num_versions": 4,
+      "total_tex_versions": 1,
+      "parsed_versions": 1,
+      "real_version_coverage": 0.25
+    },
+    {
+      "arxiv_id": "2502.14739",
+      "id_range": "2502.13235-2502.18234",
+      "num_versions": 4,
+      "total_tex_versions": 1,
+      "parsed_versions": 1,
+      "real_version_coverage": 0.25
+    },
+    {
+      "arxiv_id": "2502.13764",
+      "id_range": "2502.13235-2502.18234",
+      "num_versions": 4,
+      "total_tex_versions": 1,
+      "parsed_versions": 1,
+      "real_version_coverage": 0.25
+    },
+    {
+      "arxiv_id": "2502.14744",
+      "id_range": "2502.13235-2502.18234",
+      "num_versions": 4,
+      "total_tex_versions": 1,
+      "parsed_versions": 1,
+      "real_version_coverage": 0.25
+    },
+    {
+      "arxiv_id": "2502.17289",
+      "id_range": "2502.13235-2502.18234",
+      "num_versions": 4,
+      "total_tex_versions": 1,
+      "parsed_versions": 1,
+      "real_version_coverage": 0.25
+    },
+    {
+      "arxiv_id": "2412.16320",
+      "id_range": "2412.13848-2412.18847",
+      "num_versions": 4,
+      "total_tex_versions": 1,
+      "parsed_versions": 1,
+      "real_version_coverage": 0.25
+    },
+    {
+      "arxiv_id": "2501.11760",
+      "id_range": "2501.07642-2501.12641",
+      "num_versions": 4,
+      "total_tex_versions": 1,
+      "parsed_versions": 1,
+      "real_version_coverage": 0.25
+    },
+    {
+      "arxiv_id": "2502.14238",
+      "id_range": "2502.13235-2502.18234",
+      "num_versions": 4,
+      "total_tex_versions": 1,
+      "parsed_versions": 1,
+      "real_version_coverage": 0.25
+    },
+    {
+      "arxiv_id": "2502.14888",
+      "id_range": "2502.13235-2502.18234",
+      "num_versions": 4,
+      "total_tex_versions": 1,
+      "parsed_versions": 1,
+      "real_version_coverage": 0.25
+    },
+    {
+      "arxiv_id": "2502.14637",
+      "id_range": "2502.13235-2502.18234",
+      "num_versions": 3,
+      "total_tex_versions": 1,
+      "parsed_versions": 1,
+      "real_version_coverage": 0.3333333333333333
+    },
+    {
+      "arxiv_id": "2502.14807",
+      "id_range": "2502.13235-2502.18234",
+      "num_versions": 3,
+      "total_tex_versions": 1,
+      "parsed_versions": 1,
+      "real_version_coverage": 0.3333333333333333
+    },
+    {
+      "arxiv_id": "2501.07665",
+      "id_range": "2501.07642-2501.12641",
+      "num_versions": 3,
+      "total_tex_versions": 1,
+      "parsed_versions": 1,
+      "real_version_coverage": 0.3333333333333333
+    }
+  ],
+  "hist_data": {
+    "tree_depth_dist": {
+      "2": 8,
+      "3": 333,
+      "4": 1588,
+      "5": 6921,
+      "6": 10092,
+      "7": 3412,
+      "8": 274,
+      "9": 9,
+      "10": 1
+    },
+    "real_version_coverage_buckets": {
+      "0% (không parse được)": 2083,
+      "(0% - 50%]": 275,
+      "(50% - 100%)": 150,
+      "100% (phủ trọn vẹn)": 22213
+    },
+    "elements_log_hist": {
+      "bins": [
+        2.0,
+        2.468128700875175,
+        3.0458296420418893,
+        3.7587497787499733,
+        4.638539104170512,
+        5.724255746567531,
+        7.0640999496264865,
+        8.717553915762007,
+        10.758022510459487,
+        13.27609206136313,
+        16.3835519260557,
+        20.21835736548842,
+        24.950754049156473,
+        30.790836088600283,
+        37.99787313710875,
+        46.891820630955955,
+        57.867524167776516,
+        71.41224862353852,
+        88.12731021089454,
+        108.75477183121932,
+        134.21038685688168,
+        165.624253878515,
+        204.39098727929988,
+        252.23163095212635,
+        311.27006381074904,
+        384.1272891072784,
+        474.0377935175248,
+        584.9931417400713,
+        721.9191814719053,
+        890.8947257515615,
+        1099.4214210428731,
+        1356.7567818164425,
+        1674.3251766540993,
+        2066.2250115489396,
+        2549.8546267350384,
+        3146.684693652052,
+        3883.2114025036176,
+        4792.132757042465,
+        5913.800198030293,
+        7298.009999999928
+      ],
+      "raw_counts": [
+        1,
+        3,
+        0,
+        5,
+        9,
+        0,
+        0,
+        4,
+        4,
+        6,
+        11,
+        10,
+        11,
+        12,
+        13,
+        22,
+        34,
+        56,
+        109,
+        232,
+        414,
+        769,
+        1089,
+        1636,
+        1898,
+        2076,
+        2165,
+        2132,
+        2023,
+        1873,
+        1620,
+        1246,
+        996,
+        752,
+        502,
+        354,
+        213,
+        144,
+        80
+      ],
+      "dedup_counts": [
+        1,
+        4,
+        0,
+        4,
+        9,
+        2,
+        0,
+        3,
+        7,
+        5,
+        16,
+        8,
+        12,
+        19,
+        17,
+        19,
+        37,
+        67,
+        124,
+        261,
+        490,
+        928,
+        1386,
+        2095,
+        2521,
+        2887,
+        2912,
+        2583,
+        2038,
+        1573,
+        1033,
+        648,
+        420,
+        238,
+        127,
+        73,
+        36,
+        17,
+        10
+      ]
+    },
+    "bib_counts_hist": {
+      "edges": [
+        0.0,
+        14.475,
+        28.95,
+        43.425,
+        57.9,
+        72.375,
+        86.85,
+        101.325,
+        115.8,
+        130.275,
+        144.75,
+        159.225,
+        173.7,
+        188.17499999999998,
+        202.65,
+        217.125,
+        231.6,
+        246.075,
+        260.55,
+        275.025,
+        289.5,
+        303.97499999999997,
+        318.45,
+        332.925,
+        347.4,
+        361.875,
+        376.34999999999997,
+        390.825,
+        405.3,
+        419.775,
+        434.25,
+        448.72499999999997,
+        463.2,
+        477.675,
+        492.15,
+        506.625,
+        521.1,
+        535.5749999999999,
+        550.05,
+        564.525,
+        579.0
+      ],
+      "raw_counts": [
+        1103,
+        2851,
+        3484,
+        2852,
+        2297,
+        1569,
+        1302,
+        1100,
+        951,
+        698,
+        603,
+        484,
+        427,
+        338,
+        305,
+        216,
+        208,
+        162,
+        159,
+        114,
+        107,
+        102,
+        80,
+        80,
+        49,
+        52,
+        43,
+        43,
+        42,
+        28,
+        27,
+        28,
+        32,
+        27,
+        17,
+        19,
+        9,
+        11,
+        7,
+        231
+      ],
+      "dedup_counts": [
+        1528,
+        3981,
+        5120,
+        4197,
+        2847,
+        1535,
+        948,
+        540,
+        378,
+        221,
+        195,
+        120,
+        97,
+        86,
+        53,
+        47,
+        43,
+        32,
+        21,
+        27,
+        14,
+        25,
+        14,
+        19,
+        12,
+        11,
+        10,
+        11,
+        7,
+        8,
+        9,
+        8,
+        7,
+        8,
+        4,
+        6,
+        4,
+        3,
+        2,
+        59
+      ]
+    },
+    "size_compare_kb_hist": {
+      "bins": [
+        4.047851562499999,
+        5.133054464997963,
+        6.5091932680363795,
+        8.254266010533541,
+        10.467181502693782,
+        13.27336536895217,
+        16.831869034883688,
+        21.344384587662535,
+        27.066676462480814,
+        34.32307789038212,
+        43.524873750283156,
+        55.1936117450857,
+        69.99066315378907,
+        88.75470863062944,
+        112.54927370525236,
+        142.72300824396243,
+        180.9861264458392,
+        229.50733990891035,
+        291.0367778263208,
+        369.06186129447906,
+        468.004966518109,
+        593.4740802459947,
+        752.5806543127813,
+        954.3426749338249,
+        1210.195792278925,
+        1534.6414805888985,
+        1946.0689658399338,
+        2467.797506914792,
+        3129.3981056351563,
+        3968.3695587310003,
+        5032.263848535372,
+        6381.38133721951,
+        8092.188525223199,
+        10261.652088681847,
+        13012.734844341048,
+        16501.365147225395,
+        20925.274738882476,
+        26535.205965752288,
+        33649.12358051551,
+        42670.236635742156
+      ],
+      "cleaned_counts": [
+        1,
+        0,
+        1,
+        10,
+        20,
+        49,
+        112,
+        201,
+        385,
+        578,
+        968,
+        1366,
+        1741,
+        2204,
+        2278,
+        2329,
+        2128,
+        2041,
+        1628,
+        1390,
+        1047,
+        702,
+        494,
+        311,
+        197,
+        116,
+        73,
+        47,
+        34,
+        17,
+        23,
+        15,
+        5,
+        3,
+        1,
+        1,
+        2,
+        1,
+        5
+      ],
+      "output_counts": [
+        1,
+        1,
+        3,
+        7,
+        7,
+        6,
+        23,
+        25,
+        50,
+        106,
+        166,
+        307,
+        749,
+        1218,
+        2018,
+        2589,
+        3096,
+        3161,
+        2825,
+        2214,
+        1635,
+        1039,
+        654,
+        344,
+        193,
+        103,
+        54,
+        22,
+        12,
+        3,
+        4,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "dedup_ratio_by_ver_group": {
+      "1 version": {
+        "papers": 12508,
+        "el_reduction_pct": 4.2,
+        "bib_reduction_pct": 4.23,
+        "mean_dedup_ratio": 0.0271
+      },
+      "2 versions": {
+        "papers": 6646,
+        "el_reduction_pct": 38.54,
+        "bib_reduction_pct": 48.3,
+        "mean_dedup_ratio": 0.3709
+      },
+      "3 versions": {
+        "papers": 2371,
+        "el_reduction_pct": 52.07,
+        "bib_reduction_pct": 63.3,
+        "mean_dedup_ratio": 0.5011
+      },
+      "4+ versions": {
+        "papers": 1113,
+        "el_reduction_pct": 62.27,
+        "bib_reduction_pct": 73.94,
+        "mean_dedup_ratio": 0.5963
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+factor,value,n,MRR@5,Hit@5,non_rank1_count,non_rank1_per_10k
+Còn nhiễu LaTeX trong title,True,3132,0.9996807151979565,1.0,2,6.39
+Còn nhiễu LaTeX trong title,False,53113,0.9998870333063469,1.0,12,2.26
+<= 2 tác giả,True,15032,0.9997671633847791,1.0,7,4.66
+<= 2 tác giả,False,41213,0.9999150753403052,1.0,7,1.7
+Tên tác giả viết tắt,True,31876,0.9998431421759317,1.0,10,3.14
+Tên tác giả viết tắt,False,24369,0.9999179285157372,1.0,4,1.64
+Có arXiv ID trong url/doi,True,22324,0.999910410320731,1.0,4,1.79
+Có arXiv ID trong url/doi,False,33921,0.9998525986851803,1.0,10,2.95
+Tiêu đề ngắn (< 4 từ),True,3581,1.0,1.0,0,0.0
+Tiêu đề ngắn (< 4 từ),False,52664,0.9998670818775635,1.0,14,2.66
+Thiếu năm (year missing),True,465,1.0,1.0,0,0.0
+Thiếu năm (year missing),False,55780,0.9998745069917533,1.0,14,2.51
