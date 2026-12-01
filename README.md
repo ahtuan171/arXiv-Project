@@ -130,6 +130,16 @@ Các bước chạy:
 2. Mở `notebooks/01_eda_m1.ipynb` trong VS Code, bấm Select Kernel và chọn `.venv`.
 3. Chạy Run All. Bảng, JSON và hình sinh tự động nằm trong `notebooks/data/eda_output/`; đây là output phân tích, không phải báo cáo diễn giải.
 
+### Reproduce M3 EDA (PR #17)
+
+See [the M3 EDA guide](notebooks/README_m3.md) for the pinned CPython 3.11.17
+lock, explicit five-member input manifest, clean-kernel runner, per-member quotas,
+manual provenance checks, and train-only supplemental TF-IDF/ablation. Use a
+fresh output directory and retain the audit/integrity status with exported
+metrics. Predictions validation is not full Hugging Face dataset validation.
+The [M3 chapter](book/03_m3_matching.ipynb) builds from committed summaries.
+See the [review report](docs/pr17-review.md) for evidence and provenance status.
+
 ## Nhóm
 
 | Họ tên | MSSV | Vai trò |

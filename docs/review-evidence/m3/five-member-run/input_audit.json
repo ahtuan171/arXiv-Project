@@ -1,0 +1,718 @@
+{
+  "status": "blocked",
+  "blockers": [
+    "24120231: missing binding for manual_review",
+    "24120238: Manual curation not established for 224 rows (missing/unapproved reviewer)",
+    "24120259: missing binding for manual_review",
+    "24120295: missing binding for manual_review",
+    "24120306: missing binding for manual_review"
+  ],
+  "inputs": [
+    {
+      "member_id": "24120231",
+      "role": "predictions",
+      "name": "predictions_24120231.parquet",
+      "bytes": 806837,
+      "sha256": "0a96d78c26064bd39375775057cc65ae980081fa772cc5a5616f91c996a80308"
+    },
+    {
+      "member_id": "24120231",
+      "role": "bibtex",
+      "name": "bibtex_24120231.parquet",
+      "bytes": 31868028,
+      "sha256": "b7fc1c35318633b841d3ad8bb02c99fa0557efd23981047452a4dccaafd57865"
+    },
+    {
+      "member_id": "24120231",
+      "role": "references",
+      "name": "Toan_references.parquet",
+      "bytes": 16386274,
+      "sha256": "33734c71252cca55edfb2199f1de19837456edd148a347ebeaa64d506aaba222"
+    },
+    {
+      "member_id": "24120231",
+      "role": "manual_labels",
+      "name": "Toan_m3_manual_labels.csv",
+      "bytes": 8122,
+      "sha256": "746921f22dba9a30ec2d873349b4c6955ab8727a61ede44282e0718d8d2b4858"
+    },
+    {
+      "member_id": "24120231",
+      "role": "labelling_stats",
+      "name": "m3_labelling_stats_24120231.csv",
+      "bytes": 179,
+      "sha256": "89964188a07d45e23752ff135bd7280a5e0fe5382635e40c91aa4f14ecf105eb"
+    },
+    {
+      "member_id": "24120231",
+      "role": "model_benchmark",
+      "name": "m3_model_benchmark_24120231.csv",
+      "bytes": 517,
+      "sha256": "cb3a0b44a45dc55775bce7a43ce5fa03dd672fce2570c32d6f74dc6d869d11bb"
+    },
+    {
+      "member_id": "24120231",
+      "role": "feature_importance",
+      "name": "m3_feature_importance_24120231.csv",
+      "bytes": 731,
+      "sha256": "e41de86c2f2c7f0ec8d6079afc985245177522c41274f44de36c65d0b745093e"
+    },
+    {
+      "member_id": "24120231",
+      "role": "system_benchmark",
+      "name": "m3_system_benchmark_24120231.csv",
+      "bytes": 237,
+      "sha256": "8107a861afdd0239c3ffa036c98fb770b9a3edd9b7b12fc84fbdcd0bcddffe47"
+    },
+    {
+      "member_id": "24120238",
+      "role": "predictions",
+      "name": "predictions_24120238.parquet",
+      "bytes": 786418,
+      "sha256": "3211c642c422a9979a8067218884641e72a1257d73ab8c784c26ff85b84e6120"
+    },
+    {
+      "member_id": "24120238",
+      "role": "bibtex",
+      "name": "bibtex_Tuan.parquet",
+      "bytes": 31630134,
+      "sha256": "afe904dea5d367dd94a1919b8b01b542af682036480b729d28d6de4a33eb1a46"
+    },
+    {
+      "member_id": "24120238",
+      "role": "references",
+      "name": "Tuan_references.parquet",
+      "bytes": 14282316,
+      "sha256": "a93c7ebcbfc48dcda01432cb9f7303ce924ecd1450bfbeefe3b6c9b02a85d138"
+    },
+    {
+      "member_id": "24120238",
+      "role": "manual_labels",
+      "name": "Tuan_m3_manual_labels.csv",
+      "bytes": 9855,
+      "sha256": "a5de51b28e8eae532059fd741fc14c1032ffe21bb794543fb0ef36d1d61b57f6"
+    },
+    {
+      "member_id": "24120238",
+      "role": "manual_review",
+      "name": "Tuan_m3_manual_review.csv",
+      "bytes": 134926,
+      "sha256": "cbb516110448933affd69a38e85725838ece3934dae335eb725ab39d8915b2bc"
+    },
+    {
+      "member_id": "24120238",
+      "role": "labelling_stats",
+      "name": "m3_labelling_stats_24120238.csv",
+      "bytes": 179,
+      "sha256": "813882674394a9e391a9f68e17725c7b5e61d3d5e62fd37e0c51d06edbed12ec"
+    },
+    {
+      "member_id": "24120238",
+      "role": "model_benchmark",
+      "name": "m3_model_benchmark_24120238.csv",
+      "bytes": 521,
+      "sha256": "be98ffdd983cc42ec466edbda33643127f54737262f47b58835af7ff829bae22"
+    },
+    {
+      "member_id": "24120238",
+      "role": "feature_importance",
+      "name": "m3_feature_importance_24120238.csv",
+      "bytes": 619,
+      "sha256": "0405bc26049f5e53a3c79300dfe09b6d8b8ccd38f612c4e7c5412d5e6eda5408"
+    },
+    {
+      "member_id": "24120238",
+      "role": "system_benchmark",
+      "name": "m3_system_benchmark_24120238.csv",
+      "bytes": 237,
+      "sha256": "3d41a1662c8d8171e94ebcf88e14b17fb0ed558bcf8a5e442378973253ef4e08"
+    },
+    {
+      "member_id": "24120259",
+      "role": "predictions",
+      "name": "predictions_24120259.parquet",
+      "bytes": 2657051,
+      "sha256": "25eb8a7a63995fa57a5714a64e89181b5819e5061b5fa9d9b75d2e56bd8df8a0"
+    },
+    {
+      "member_id": "24120259",
+      "role": "bibtex",
+      "name": "bibtex_Dac_Anh.parquet",
+      "bytes": 28707147,
+      "sha256": "32f152ed0bbcf1b8095e52105a71cc69fe79f73072c9125d90ca56ba4aec4370"
+    },
+    {
+      "member_id": "24120259",
+      "role": "references",
+      "name": "Dac_Anh_references.parquet",
+      "bytes": 12550820,
+      "sha256": "0bb73bb6b919d58ce54e5368e45734cec69d06884650ac5e39809fb5ff5ff91c"
+    },
+    {
+      "member_id": "24120259",
+      "role": "manual_labels",
+      "name": "Dac_Anh_m3_manual_labels.csv",
+      "bytes": 7558,
+      "sha256": "f24174e96fc0e7308667331d1d3abc48e4f77d8a96209ff1907d3eb1af16f1f8"
+    },
+    {
+      "member_id": "24120259",
+      "role": "labelling_stats",
+      "name": "m3_labelling_stats_24120259.csv",
+      "bytes": 180,
+      "sha256": "104f4a7ba983ab93ec1f1234d81162f19fc3a27efb35fd311c9d9248e3ae7b17"
+    },
+    {
+      "member_id": "24120259",
+      "role": "model_benchmark",
+      "name": "m3_model_benchmark_24120259.csv",
+      "bytes": 518,
+      "sha256": "2c46d99260fbec426fd071f2fb0f8983bd9c4467951854fc43c88cb710667855"
+    },
+    {
+      "member_id": "24120259",
+      "role": "feature_importance",
+      "name": "m3_feature_importance_24120259.csv",
+      "bytes": 690,
+      "sha256": "31c6130265dfc22e9fb94de913bb6e2f466497484a5ab8bd29a5f88f4b695be2"
+    },
+    {
+      "member_id": "24120259",
+      "role": "system_benchmark",
+      "name": "m3_system_benchmark_24120259.csv",
+      "bytes": 241,
+      "sha256": "53aff8581a5cd9ed0ecfffeb9ef9ad2e64973ce39863b189f0aa420db4a168ba"
+    },
+    {
+      "member_id": "24120295",
+      "role": "predictions",
+      "name": "predictions_24120295.parquet",
+      "bytes": 813602,
+      "sha256": "134273037b1e28759e36d4a263b7d6264c17c8f592cb6b5b99a4837dbee5b3e0"
+    },
+    {
+      "member_id": "24120295",
+      "role": "bibtex",
+      "name": "bibtex_Duy.parquet",
+      "bytes": 32142872,
+      "sha256": "0521b3634d9f4ac5625a8b49f78a85fea5ec9f9ec211a6e926babb5162a0a090"
+    },
+    {
+      "member_id": "24120295",
+      "role": "references",
+      "name": "Duy_references.parquet",
+      "bytes": 14220662,
+      "sha256": "c4fc7f61f824f77c67fe5b024fe0f5e9b43bb6abab43463704daff26ffd89884"
+    },
+    {
+      "member_id": "24120295",
+      "role": "manual_labels",
+      "name": "Duy_m3_manual_labels.csv",
+      "bytes": 8580,
+      "sha256": "c642ed025870d651a4848e0212cc6276d2f92fc126fa7203d7e778433ee9f394"
+    },
+    {
+      "member_id": "24120295",
+      "role": "labelling_stats",
+      "name": "m3_labelling_stats_24120295.csv",
+      "bytes": 179,
+      "sha256": "54dc9421eb8e8aaf2c392f050f6f58fe532e573031baf593826cecfa30d09f95"
+    },
+    {
+      "member_id": "24120295",
+      "role": "model_benchmark",
+      "name": "m3_model_benchmark_24120295.csv",
+      "bytes": 516,
+      "sha256": "beb6370bb93e72a5b786d859f2f948e674bbe07ade7632b0d4c15517b23c64b3"
+    },
+    {
+      "member_id": "24120295",
+      "role": "feature_importance",
+      "name": "m3_feature_importance_24120295.csv",
+      "bytes": 768,
+      "sha256": "dd3eae878e064933227ad8e61eab34c763f49890d192a01f4dfb8a33d438f2a7"
+    },
+    {
+      "member_id": "24120295",
+      "role": "system_benchmark",
+      "name": "m3_system_benchmark_24120295.csv",
+      "bytes": 239,
+      "sha256": "bdc02da6a5cd3a2250bec64d96741552e6d1e7460b8ed66259133d3249db8005"
+    },
+    {
+      "member_id": "24120306",
+      "role": "predictions",
+      "name": "predictions_24120306.parquet",
+      "bytes": 989648,
+      "sha256": "b68bded5580ebf9b17faa680a70471b015ee1684dfbe0b06d9901fa1be9d3a39"
+    },
+    {
+      "member_id": "24120306",
+      "role": "bibtex",
+      "name": "bibtex_Hao.parquet",
+      "bytes": 48704261,
+      "sha256": "904bb92780d153d52403d91c7d1c5cbfbaa6f3b506d6eb4f6e6f3c3261745735"
+    },
+    {
+      "member_id": "24120306",
+      "role": "references",
+      "name": "Hao_references.parquet",
+      "bytes": 13455435,
+      "sha256": "a217d68c160b3df637eb1490bd39f8d664052f679f51fc1f159d2b3b3e2a64cf"
+    },
+    {
+      "member_id": "24120306",
+      "role": "manual_labels",
+      "name": "Hao_m3_manual_labels.csv",
+      "bytes": 8514,
+      "sha256": "295a2fc7050c2f1a54d406eba40d362615addc7a53ebed2754bbaf08e07978eb"
+    },
+    {
+      "member_id": "24120306",
+      "role": "labelling_stats",
+      "name": "m3_labelling_stats_24120306.csv",
+      "bytes": 179,
+      "sha256": "5b68d311fec2952b40b6558e63ba48eaa43dc66c9ecf6c924d04f2fac9158c62"
+    },
+    {
+      "member_id": "24120306",
+      "role": "model_benchmark",
+      "name": "m3_model_benchmark_24120306.csv",
+      "bytes": 527,
+      "sha256": "2186ffee98ae7aca96cd8fb1b6bb61b546c6e82466efa0a5f73d769787bed620"
+    },
+    {
+      "member_id": "24120306",
+      "role": "feature_importance",
+      "name": "m3_feature_importance_24120306.csv",
+      "bytes": 920,
+      "sha256": "e0549d42a142e25fc7aac93b080a80060700b180e61e80bb3a9a58dd36a47ea4"
+    },
+    {
+      "member_id": "24120306",
+      "role": "system_benchmark",
+      "name": "m3_system_benchmark_24120306.csv",
+      "bytes": 240,
+      "sha256": "0ad61fdf01e810e205442693694dd04a5164cec6f7a76cbd1323937e1b2fc850"
+    }
+  ],
+  "tables": [
+    {
+      "role": "predictions",
+      "member_id": "24120231",
+      "raw_rows": 21082,
+      "raw_duplicate_keys": 0,
+      "raw_duplicate_rows": 0,
+      "normalization_collisions": [],
+      "normalized_duplicate_keys": 0
+    },
+    {
+      "role": "bibtex",
+      "member_id": "24120231",
+      "raw_rows": 225643,
+      "raw_duplicate_keys": 0,
+      "raw_duplicate_rows": 0,
+      "normalization_collisions": [],
+      "normalized_duplicate_keys": 0
+    },
+    {
+      "role": "references",
+      "member_id": "24120231",
+      "raw_rows": 94456,
+      "raw_duplicate_keys": 0,
+      "raw_duplicate_rows": 0,
+      "normalization_collisions": [],
+      "normalized_duplicate_keys": 0
+    },
+    {
+      "role": "manual_labels",
+      "member_id": "24120231",
+      "raw_rows": 199,
+      "raw_duplicate_keys": 0,
+      "raw_duplicate_rows": 0,
+      "normalization_collisions": [],
+      "normalized_duplicate_keys": 0
+    },
+    {
+      "role": "labelling_stats",
+      "member_id": "24120231",
+      "raw_rows": 1,
+      "normalization_collisions": []
+    },
+    {
+      "role": "model_benchmark",
+      "member_id": "24120231",
+      "raw_rows": 4,
+      "normalization_collisions": []
+    },
+    {
+      "role": "feature_importance",
+      "member_id": "24120231",
+      "raw_rows": 16,
+      "normalization_collisions": []
+    },
+    {
+      "role": "system_benchmark",
+      "member_id": "24120231",
+      "raw_rows": 1,
+      "normalization_collisions": []
+    },
+    {
+      "role": "predictions",
+      "member_id": "24120238",
+      "raw_rows": 20052,
+      "raw_duplicate_keys": 0,
+      "raw_duplicate_rows": 0,
+      "normalization_collisions": [],
+      "normalized_duplicate_keys": 0
+    },
+    {
+      "role": "bibtex",
+      "member_id": "24120238",
+      "raw_rows": 229946,
+      "raw_duplicate_keys": 0,
+      "raw_duplicate_rows": 0,
+      "normalization_collisions": [],
+      "normalized_duplicate_keys": 0
+    },
+    {
+      "role": "references",
+      "member_id": "24120238",
+      "raw_rows": 83822,
+      "raw_duplicate_keys": 0,
+      "raw_duplicate_rows": 0,
+      "normalization_collisions": [],
+      "normalized_duplicate_keys": 0
+    },
+    {
+      "role": "manual_labels",
+      "member_id": "24120238",
+      "raw_rows": 224,
+      "raw_duplicate_keys": 0,
+      "raw_duplicate_rows": 0,
+      "normalization_collisions": [],
+      "normalized_duplicate_keys": 0
+    },
+    {
+      "role": "manual_review",
+      "member_id": "24120238",
+      "raw_rows": 224,
+      "raw_duplicate_keys": 0,
+      "raw_duplicate_rows": 0,
+      "normalization_collisions": [],
+      "normalized_duplicate_keys": 0
+    },
+    {
+      "role": "labelling_stats",
+      "member_id": "24120238",
+      "raw_rows": 1,
+      "normalization_collisions": []
+    },
+    {
+      "role": "model_benchmark",
+      "member_id": "24120238",
+      "raw_rows": 4,
+      "normalization_collisions": []
+    },
+    {
+      "role": "feature_importance",
+      "member_id": "24120238",
+      "raw_rows": 16,
+      "normalization_collisions": []
+    },
+    {
+      "role": "system_benchmark",
+      "member_id": "24120238",
+      "raw_rows": 1,
+      "normalization_collisions": []
+    },
+    {
+      "role": "predictions",
+      "member_id": "24120259",
+      "raw_rows": 72179,
+      "raw_duplicate_keys": 0,
+      "raw_duplicate_rows": 0,
+      "normalization_collisions": [],
+      "normalized_duplicate_keys": 0
+    },
+    {
+      "role": "bibtex",
+      "member_id": "24120259",
+      "raw_rows": 211299,
+      "raw_duplicate_keys": 0,
+      "raw_duplicate_rows": 0,
+      "normalization_collisions": [],
+      "normalized_duplicate_keys": 0
+    },
+    {
+      "role": "references",
+      "member_id": "24120259",
+      "raw_rows": 73538,
+      "raw_duplicate_keys": 0,
+      "raw_duplicate_rows": 0,
+      "normalization_collisions": [],
+      "normalized_duplicate_keys": 0
+    },
+    {
+      "role": "manual_labels",
+      "member_id": "24120259",
+      "raw_rows": 208,
+      "raw_duplicate_keys": 0,
+      "raw_duplicate_rows": 0,
+      "normalization_collisions": [],
+      "normalized_duplicate_keys": 0
+    },
+    {
+      "role": "labelling_stats",
+      "member_id": "24120259",
+      "raw_rows": 1,
+      "normalization_collisions": []
+    },
+    {
+      "role": "model_benchmark",
+      "member_id": "24120259",
+      "raw_rows": 4,
+      "normalization_collisions": []
+    },
+    {
+      "role": "feature_importance",
+      "member_id": "24120259",
+      "raw_rows": 16,
+      "normalization_collisions": []
+    },
+    {
+      "role": "system_benchmark",
+      "member_id": "24120259",
+      "raw_rows": 1,
+      "normalization_collisions": []
+    },
+    {
+      "role": "predictions",
+      "member_id": "24120295",
+      "raw_rows": 21147,
+      "raw_duplicate_keys": 0,
+      "raw_duplicate_rows": 0,
+      "normalization_collisions": [],
+      "normalized_duplicate_keys": 0
+    },
+    {
+      "role": "bibtex",
+      "member_id": "24120295",
+      "raw_rows": 232494,
+      "raw_duplicate_keys": 0,
+      "raw_duplicate_rows": 0,
+      "normalization_collisions": [],
+      "normalized_duplicate_keys": 0
+    },
+    {
+      "role": "references",
+      "member_id": "24120295",
+      "raw_rows": 83475,
+      "raw_duplicate_keys": 0,
+      "raw_duplicate_rows": 0,
+      "normalization_collisions": [],
+      "normalized_duplicate_keys": 0
+    },
+    {
+      "role": "manual_labels",
+      "member_id": "24120295",
+      "raw_rows": 214,
+      "raw_duplicate_keys": 0,
+      "raw_duplicate_rows": 0,
+      "normalization_collisions": [],
+      "normalized_duplicate_keys": 0
+    },
+    {
+      "role": "labelling_stats",
+      "member_id": "24120295",
+      "raw_rows": 1,
+      "normalization_collisions": []
+    },
+    {
+      "role": "model_benchmark",
+      "member_id": "24120295",
+      "raw_rows": 4,
+      "normalization_collisions": []
+    },
+    {
+      "role": "feature_importance",
+      "member_id": "24120295",
+      "raw_rows": 16,
+      "normalization_collisions": []
+    },
+    {
+      "role": "system_benchmark",
+      "member_id": "24120295",
+      "raw_rows": 1,
+      "normalization_collisions": []
+    },
+    {
+      "role": "predictions",
+      "member_id": "24120306",
+      "raw_rows": 30470,
+      "raw_duplicate_keys": 0,
+      "raw_duplicate_rows": 0,
+      "normalization_collisions": [],
+      "normalized_duplicate_keys": 0
+    },
+    {
+      "role": "bibtex",
+      "member_id": "24120306",
+      "raw_rows": 377558,
+      "raw_duplicate_keys": 0,
+      "raw_duplicate_rows": 0,
+      "normalization_collisions": [],
+      "normalized_duplicate_keys": 0
+    },
+    {
+      "role": "references",
+      "member_id": "24120306",
+      "raw_rows": 81182,
+      "raw_duplicate_keys": 0,
+      "raw_duplicate_rows": 0,
+      "normalization_collisions": [],
+      "normalized_duplicate_keys": 0
+    },
+    {
+      "role": "manual_labels",
+      "member_id": "24120306",
+      "raw_rows": 213,
+      "raw_duplicate_keys": 0,
+      "raw_duplicate_rows": 0,
+      "normalization_collisions": [],
+      "normalized_duplicate_keys": 0
+    },
+    {
+      "role": "labelling_stats",
+      "member_id": "24120306",
+      "raw_rows": 1,
+      "normalization_collisions": []
+    },
+    {
+      "role": "model_benchmark",
+      "member_id": "24120306",
+      "raw_rows": 4,
+      "normalization_collisions": []
+    },
+    {
+      "role": "feature_importance",
+      "member_id": "24120306",
+      "raw_rows": 16,
+      "normalization_collisions": []
+    },
+    {
+      "role": "system_benchmark",
+      "member_id": "24120306",
+      "raw_rows": 1,
+      "normalization_collisions": []
+    }
+  ],
+  "members": {
+    "24120231": {
+      "manual_label_membership": {
+        "manual_publications": 5,
+        "source_label_rows": 199,
+        "exact_prediction_matches": 199,
+        "human_curation_verified": false
+      },
+      "quotas": {
+        "manual_papers": 5,
+        "min_manual_entries_per_paper": 27,
+        "manual_total_entries": 199,
+        "manual_positives": 126,
+        "auto_papers": 445,
+        "auto_coverage_pct": 12.007555315704263,
+        "auto_total_entries": 20883,
+        "auto_positives": 7767,
+        "eligible_auto_papers": 3706
+      }
+    },
+    "24120238": {
+      "manual_label_membership": {
+        "manual_publications": 5,
+        "source_label_rows": 224,
+        "exact_prediction_matches": 224,
+        "human_curation_verified": false
+      },
+      "quotas": {
+        "manual_papers": 5,
+        "min_manual_entries_per_paper": 30,
+        "manual_total_entries": 224,
+        "manual_positives": 116,
+        "auto_papers": 388,
+        "auto_coverage_pct": 12.016104056983586,
+        "auto_total_entries": 19828,
+        "auto_positives": 7967,
+        "eligible_auto_papers": 3229
+      }
+    },
+    "24120259": {
+      "manual_label_membership": {
+        "manual_publications": 5,
+        "source_label_rows": 208,
+        "exact_prediction_matches": 208,
+        "human_curation_verified": false
+      },
+      "quotas": {
+        "manual_papers": 5,
+        "min_manual_entries_per_paper": 26,
+        "manual_total_entries": 208,
+        "manual_positives": 81,
+        "auto_papers": 1500,
+        "auto_coverage_pct": 50.01667222407469,
+        "auto_total_entries": 71971,
+        "auto_positives": 24551,
+        "eligible_auto_papers": 2999
+      }
+    },
+    "24120295": {
+      "manual_label_membership": {
+        "manual_publications": 5,
+        "source_label_rows": 214,
+        "exact_prediction_matches": 214,
+        "human_curation_verified": false
+      },
+      "quotas": {
+        "manual_papers": 5,
+        "min_manual_entries_per_paper": 26,
+        "manual_total_entries": 214,
+        "manual_positives": 110,
+        "auto_papers": 387,
+        "auto_coverage_pct": 12.01863354037267,
+        "auto_total_entries": 20933,
+        "auto_positives": 8125,
+        "eligible_auto_papers": 3220
+      }
+    },
+    "24120306": {
+      "manual_label_membership": {
+        "manual_publications": 5,
+        "source_label_rows": 213,
+        "exact_prediction_matches": 213,
+        "human_curation_verified": false
+      },
+      "quotas": {
+        "manual_papers": 5,
+        "min_manual_entries_per_paper": 28,
+        "manual_total_entries": 213,
+        "manual_positives": 116,
+        "auto_papers": 350,
+        "auto_coverage_pct": 12.006861063464838,
+        "auto_total_entries": 30257,
+        "auto_positives": 7286,
+        "eligible_auto_papers": 2915
+      }
+    }
+  },
+  "predictions_table_validation": {
+    "raw_duplicates_audited": true,
+    "normalized_cross_member_duplicate_keys": 0,
+    "publication_split_overlaps": 0,
+    "observed_members": 5
+  },
+  "full_hugging_face_dataset_schema_validation": {
+    "status": "not_performed",
+    "reason": "This audit validates predictions and selected input tables, not the complete HF dataset schema."
+  },
+  "observed_metrics_scope": "Available predictions only; not an approved five-member result or curated-label validation."
+}

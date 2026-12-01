@@ -1,0 +1,19 @@
+{
+  "started_at": "2026-12-01T15:29:03.191283+00:00",
+  "kernel_started_fresh": true,
+  "runner_python": "3.11.17",
+  "runner_executable": "/tmp/arxiv-eda-env/bin/python",
+  "notebook_sha256": "a90994fc661796728dc3c276042fd71596cfaf3c678dd89ef86e276612e5f793",
+  "manifest_sha256": "df5880b51514a64b24ea6e15f5f24a59071b6bb8b990aeee945ade3c4f9c5379",
+  "production_models_refit": false,
+  "notebook_completed": true,
+  "input_status": "blocked",
+  "blockers": [
+    "24120231: missing binding for manual_review",
+    "24120238: Manual curation not established for 224 rows (missing/unapproved reviewer)",
+    "24120259: missing binding for manual_review",
+    "24120295: missing binding for manual_review",
+    "24120306: missing binding for manual_review"
+  ],
+  "completed_at": "2026-12-01T15:30:16.461162+00:00"
+}

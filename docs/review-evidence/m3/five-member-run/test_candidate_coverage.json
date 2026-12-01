@@ -1,0 +1,10 @@
+{
+  "positive_queries_observed": 236,
+  "source_groups": {
+    "automatic": 120,
+    "manual": 116
+  },
+  "queries_with_unknown_reference_coverage": 0,
+  "queries_with_zero_pairs_in_available_inputs": 0,
+  "queries_without_gt_candidate_in_available_inputs": 0
+}

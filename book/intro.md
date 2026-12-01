@@ -1,12 +1,13 @@
 # arXiv Project
 
-Báo cáo Milestone 1 và 2 của đồ án *Nhập môn Khoa học dữ liệu*: xây dựng tập dữ liệu và
+Báo cáo Milestone 1–3 của đồ án *Nhập môn Khoa học dữ liệu*: xây dựng tập dữ liệu và
 hệ thống xử lý bài báo khoa học từ arXiv.
 
 | Chương | Nội dung |
 |---|---|
 | 1. Thu thập dữ liệu | Khám phá bài báo, tải mã nguồn TeX, thông tin tài liệu tham khảo, phân tích corpus thô |
 | 2. Phân tích cấu trúc và chuẩn hóa | Cây phân cấp, chuẩn hóa, BibTeX, khử trùng lặp, phân tích dữ liệu sau xử lý |
+| 3. Đối sánh tài liệu tham khảo | Xây dựng nhãn, xếp hạng ứng viên, đánh giá MRR và phân tích ablation |
 
 ## Thành viên
 

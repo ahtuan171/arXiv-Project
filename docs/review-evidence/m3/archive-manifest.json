@@ -1,0 +1,29 @@
+{
+  "previous_pr_head": "ca54a55e6deef4d0fea61c60e959c9735ceb5421",
+  "archive": "pr17-m3-review.tar.gz",
+  "retrieval_path": "/home/victor/Documents/NMKHDL/review-artifacts/pr17-m3-ca54a55/pr17-m3-review.tar.gz",
+  "sha256": "314ae266358562683a7a4d1072488902042a27fd2d3689b7f5ca9ad613d0769c",
+  "contents": [
+    "fresh/03_eda_m3.executed.ipynb",
+    "fresh/candidate_pair_coverage.csv",
+    "fresh/kernel.txt",
+    "fresh/test_candidate_coverage.csv",
+    "previous/audit-tests.txt",
+    "previous/book-tests.txt",
+    "previous/five-member-run/03_eda_m3.executed.ipynb",
+    "previous/five-member-run/candidate_pair_coverage.csv",
+    "previous/five-member-run/execution.json",
+    "previous/five-member-run/test_candidate_coverage.csv",
+    "previous/interim-max-500-ablation.csv",
+    "previous/kernel-execution.txt",
+    "previous/metric-comparison.csv",
+    "previous/metric-comparison.json",
+    "previous/optimizer-diagnostic.json",
+    "previous/previous-feature-auc.csv",
+    "previous/previous-m3-summary.json",
+    "validation/audit-tests.txt",
+    "validation/book-build.txt",
+    "validation/book-tests.txt",
+    "validation/local-offline-tests.txt"
+  ]
+}
