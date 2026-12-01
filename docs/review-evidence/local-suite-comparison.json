@@ -1,0 +1,27 @@
+{
+  "baseline_commit": "6b4b0ecf6618eb2a8d94a57e53d8dc42dfad5f15",
+  "tracked_in_these_prs": false,
+  "same_failing_nodes_on_baseline_and_revision": true,
+  "runs": {
+    "original": {
+      "failed": 12,
+      "passed": 34,
+      "failed_nodes": []
+    },
+    "revised": {
+      "failed": 12,
+      "passed": 34,
+      "failed_nodes": []
+    },
+    "offline_original": {
+      "failed": 13,
+      "passed": 33,
+      "failed_nodes": []
+    },
+    "offline_revised": {
+      "failed": 13,
+      "passed": 33,
+      "failed_nodes": []
+    }
+  }
+}

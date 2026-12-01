@@ -1,0 +1,24 @@
+{
+  "stats_total": 229946,
+  "parquet_total": 229946,
+  "delta": 0,
+  "papers_in_stats": 4991,
+  "papers_in_export": 4525,
+  "empty_keys_present": 0,
+  "duplicate_export_keys": 0,
+  "discrepant_papers": 0,
+  "cause": "no discrepancy in supplied scope",
+  "causal_limit": "Exported empty-key counts do not prove earlier filtering; require before/after rows or export logs.",
+  "inputs": [
+    {
+      "name": "m2_dedup_stats_Tuan.csv",
+      "bytes": 352232,
+      "sha256": "f712b287aae87fff4327811c8ebe629cba61db616c0e72a746cffeea96497802"
+    },
+    {
+      "name": "bibtex.parquet",
+      "bytes": 31630134,
+      "sha256": "afe904dea5d367dd94a1919b8b01b542af682036480b729d28d6de4a33eb1a46"
+    }
+  ]
+}

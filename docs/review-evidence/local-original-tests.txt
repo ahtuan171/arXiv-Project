@@ -1,0 +1,1080 @@
+FF..FFF..FF.......F..FFF...F..................                           [100%]
+=================================== FAILURES ===================================
+_______________ test_five_network_attempts_then_resume_recovery ________________
+
+tmp_path = PosixPath('/tmp/pytest-of-victor/pytest-1/test_five_network_attempts_the0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fdac4bc6810>
+
+    def test_five_network_attempts_then_resume_recovery(tmp_path, monkeypatch):
+        monkeypatch.setattr(mod.time, 'sleep', lambda _: None)
+        sessions = [Session([requests.ConnectionError('offline')] * 5), Session([response()])]
+        monkeypatch.setattr(mod.requests, 'Session', lambda: sessions.pop(0))
+        args = dict(start_id='2501.00001', end_id='2501.00001', raw_dir=tmp_path/'raw',
+                    csv_dir=tmp_path/'csv', delay=0, show_progress=False)
+>       assert mod.download_papers_range(**args).iloc[0]['download_status'] == 'failed'
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/home/victor/Documents/NMKHDL/arXiv-Project/tests/test_download_recovery.py:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+start_id = '2501.00001', end_id = '2501.00001', month = None
+raw_dir = PosixPath('/tmp/pytest-of-victor/pytest-1/test_five_network_attempts_the0/raw')
+csv_dir = PosixPath('/tmp/pytest-of-victor/pytest-1/test_five_network_attempts_the0/csv')
+delay = 0, resume = True, show_progress = False, max_retries = 5
+backoff_base = 2.0, retry_errors = False, retry_not_found = False
+retry_partial = False, id_list = None, batch_size = 10, staging_dir = None
+lock = False, alt_raw_dir = None
+
+    def download_papers_range(
+        start_id: Optional[str | int] = None,
+        end_id: Optional[str | int] = None,
+        month: Optional[str] = None,
+        raw_dir: Optional[Path] = None,
+        csv_dir: Optional[Path] = None,
+        delay: float = config.ARXIV_MIN_INTERVAL,
+        resume: bool = True,
+        show_progress: bool = True,
+        max_retries: int = config.MAX_RETRIES,
+        backoff_base: float = config.BACKOFF_BASE,
+        retry_errors: bool = False,
+        retry_not_found: bool = False,
+        retry_partial: bool = False,
+        id_list: Optional[Iterable[str]] = None,
+        batch_size: int = 10,
+        staging_dir: Optional[Path] = None,
+        lock: bool = False,
+        alt_raw_dir: Optional[Union[Path, str]] = None,
+    ) -> pd.DataFrame:
+        """Download, extract, and clean a range of arXiv papers, recording Table 2 statistics.
+    
+        Enforces minimum 3-second delay between requests as mandated in crawling.md.
+        Extracts strictly .tex and .bib source files and exports summary statistics
+        to `m1_download_stats.csv`.
+    
+        Args:
+            start_id: First arXiv ID in the range (e.g. '2504.12523' or integer ID).
+            end_id: Last arXiv ID in the range (inclusive).
+            month: Required if start_id and end_id are integers without month prefix.
+            raw_dir: Path to directory where raw files will be saved. Defaults to config.RAW_DIR.
+            csv_dir: Path to directory where CSV summary will be saved. Defaults to DATA_DIR / "csv".
+            delay: Delay in seconds between requests (minimum 3.0s per crawling.md).
+            resume: Skip completed outputs and errors still in cooldown.
+            retry_errors: Retry failed/blocked papers immediately.
+            retry_not_found: Recheck HTTP 404 results.
+            retry_partial: Shared pipeline option; source has no partial state.
+            show_progress: Whether to display a tqdm progress bar.
+            max_retries: Maximum attempts per paper download for transient errors.
+            backoff_base: Base multiplier for exponential backoff (seconds).
+            id_list: Explicit list or iterable of arXiv IDs to process.
+            batch_size: Number of records to buffer before a batched fsync (default 10).
+            staging_dir: Optional staging directory for extraction.
+            lock: Whether to acquire file locks (default False to avoid bottlenecking single-process runs).
+            alt_raw_dir: Optional fallback raw directory (e.g. Google Drive storage) to check if a paper
+                was already downloaded in a previous run without copying all raw folders locally.
+    
+        Returns:
+            pd.DataFrame containing the Table 2 statistics (m1_download_stats).
+        """
+        if raw_dir is None:
+            raw_dir = config.RAW_DIR
+        raw_dir.mkdir(parents=True, exist_ok=True)
+    
+        if csv_dir is None:
+            csv_dir = config.DATA_DIR / "csv"
+        csv_dir.mkdir(parents=True, exist_ok=True)
+    
+        csv_file = csv_dir / "m1_download_stats.csv"
+        jsonl_file = csv_dir / "m1_download_stats.jsonl"
+    
+        if id_list is not None:
+            target_ids = [str(i).strip() for i in id_list if str(i).strip()]
+        elif start_id is not None and end_id is not None:
+            target_ids = parse_arxiv_range(start_id, end_id, month=month)
+        else:
+            raise ValueError("Must provide either id_list or both start_id and end_id")
+    
+        records = recovery.load_stats(jsonl_file, csv_file)
+        ledger = recovery.RecoveryLedger(csv_file.with_suffix(".ledger.jsonl"))
+        existing_alt_ids: set[str] = set()
+        if alt_raw_dir is not None:
+            try:
+                alt_path = Path(alt_raw_dir)
+                if alt_path.exists():
+                    existing_alt_ids = set(os.listdir(alt_path))
+            except OSError:
+                pass
+        pending = []
+        for arxiv_id in dict.fromkeys(target_ids):
+            key = clean_arxiv_id(arxiv_id)
+            paper_dir = raw_dir / key
+            previous = ledger.get(arxiv_id)
+            old = records.get(key, {})
+            if previous is None:
+                status = {"success": "ok", "pdf_only": "pdf_only"}.get(old.get("download_status"), "error")
+                previous = {"status": status}
+            paper_exists = paper_dir.exists() or (key in existing_alt_ids)
+            if previous.get("status") in {"ok", "pdf_only"} and not paper_exists:
+                previous = None
+            if not resume or not recovery.should_skip(previous, retry_errors=retry_errors,
+                    retry_not_found=retry_not_found, retry_partial=retry_partial):
+                if paper_dir.with_name(f".{key}.backup").exists():
+                    lock_ctx = utils.file_lock(raw_dir / f".{key}.download.lock") if lock else contextlib.nullcontext()
+                    with lock_ctx:
+                        _recover_source(paper_dir)
+                pending.append(arxiv_id)
+    
+        columns = ["arxiv_id", "download_status", "has_tex", "raw_size_bytes",
+                   "cleaned_size_bytes", "num_tex_files", "download_time_sec"]
+        limiter = RateLimiter(delay) if delay > 0 else None
+        session = requests.Session()
+        adapter = requests.adapters.HTTPAdapter(pool_connections=10, pool_maxsize=10)
+>       session.mount("https://", adapter)
+        ^^^^^^^^^^^^^
+E       AttributeError: 'Session' object has no attribute 'mount'
+
+src/download_module/downloader.py:510: AttributeError
+_____________________ test_legacy_failed_download_retries ______________________
+
+tmp_path = PosixPath('/tmp/pytest-of-victor/pytest-1/test_legacy_failed_download_re0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fdac49e7910>
+
+    def test_legacy_failed_download_retries(tmp_path, monkeypatch):
+        utils.append_jsonl(tmp_path/'csv'/'m1_download_stats.jsonl',
+                           {'arxiv_id': '2501.00001', 'download_status': 'failed'})
+        monkeypatch.setattr(mod.requests, 'Session', lambda: Session([response()]))
+>       df = mod.download_papers_range('2501.00001', '2501.00001', raw_dir=tmp_path/'raw',
+                                       csv_dir=tmp_path/'csv', delay=0, show_progress=False)
+
+/home/victor/Documents/NMKHDL/arXiv-Project/tests/test_download_recovery.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+start_id = '2501.00001', end_id = '2501.00001', month = None
+raw_dir = PosixPath('/tmp/pytest-of-victor/pytest-1/test_legacy_failed_download_re0/raw')
+csv_dir = PosixPath('/tmp/pytest-of-victor/pytest-1/test_legacy_failed_download_re0/csv')
+delay = 0, resume = True, show_progress = False, max_retries = 5
+backoff_base = 2.0, retry_errors = False, retry_not_found = False
+retry_partial = False, id_list = None, batch_size = 10, staging_dir = None
+lock = False, alt_raw_dir = None
+
+    def download_papers_range(
+        start_id: Optional[str | int] = None,
+        end_id: Optional[str | int] = None,
+        month: Optional[str] = None,
+        raw_dir: Optional[Path] = None,
+        csv_dir: Optional[Path] = None,
+        delay: float = config.ARXIV_MIN_INTERVAL,
+        resume: bool = True,
+        show_progress: bool = True,
+        max_retries: int = config.MAX_RETRIES,
+        backoff_base: float = config.BACKOFF_BASE,
+        retry_errors: bool = False,
+        retry_not_found: bool = False,
+        retry_partial: bool = False,
+        id_list: Optional[Iterable[str]] = None,
+        batch_size: int = 10,
+        staging_dir: Optional[Path] = None,
+        lock: bool = False,
+        alt_raw_dir: Optional[Union[Path, str]] = None,
+    ) -> pd.DataFrame:
+        """Download, extract, and clean a range of arXiv papers, recording Table 2 statistics.
+    
+        Enforces minimum 3-second delay between requests as mandated in crawling.md.
+        Extracts strictly .tex and .bib source files and exports summary statistics
+        to `m1_download_stats.csv`.
+    
+        Args:
+            start_id: First arXiv ID in the range (e.g. '2504.12523' or integer ID).
+            end_id: Last arXiv ID in the range (inclusive).
+            month: Required if start_id and end_id are integers without month prefix.
+            raw_dir: Path to directory where raw files will be saved. Defaults to config.RAW_DIR.
+            csv_dir: Path to directory where CSV summary will be saved. Defaults to DATA_DIR / "csv".
+            delay: Delay in seconds between requests (minimum 3.0s per crawling.md).
+            resume: Skip completed outputs and errors still in cooldown.
+            retry_errors: Retry failed/blocked papers immediately.
+            retry_not_found: Recheck HTTP 404 results.
+            retry_partial: Shared pipeline option; source has no partial state.
+            show_progress: Whether to display a tqdm progress bar.
+            max_retries: Maximum attempts per paper download for transient errors.
+            backoff_base: Base multiplier for exponential backoff (seconds).
+            id_list: Explicit list or iterable of arXiv IDs to process.
+            batch_size: Number of records to buffer before a batched fsync (default 10).
+            staging_dir: Optional staging directory for extraction.
+            lock: Whether to acquire file locks (default False to avoid bottlenecking single-process runs).
+            alt_raw_dir: Optional fallback raw directory (e.g. Google Drive storage) to check if a paper
+                was already downloaded in a previous run without copying all raw folders locally.
+    
+        Returns:
+            pd.DataFrame containing the Table 2 statistics (m1_download_stats).
+        """
+        if raw_dir is None:
+            raw_dir = config.RAW_DIR
+        raw_dir.mkdir(parents=True, exist_ok=True)
+    
+        if csv_dir is None:
+            csv_dir = config.DATA_DIR / "csv"
+        csv_dir.mkdir(parents=True, exist_ok=True)
+    
+        csv_file = csv_dir / "m1_download_stats.csv"
+        jsonl_file = csv_dir / "m1_download_stats.jsonl"
+    
+        if id_list is not None:
+            target_ids = [str(i).strip() for i in id_list if str(i).strip()]
+        elif start_id is not None and end_id is not None:
+            target_ids = parse_arxiv_range(start_id, end_id, month=month)
+        else:
+            raise ValueError("Must provide either id_list or both start_id and end_id")
+    
+        records = recovery.load_stats(jsonl_file, csv_file)
+        ledger = recovery.RecoveryLedger(csv_file.with_suffix(".ledger.jsonl"))
+        existing_alt_ids: set[str] = set()
+        if alt_raw_dir is not None:
+            try:
+                alt_path = Path(alt_raw_dir)
+                if alt_path.exists():
+                    existing_alt_ids = set(os.listdir(alt_path))
+            except OSError:
+                pass
+        pending = []
+        for arxiv_id in dict.fromkeys(target_ids):
+            key = clean_arxiv_id(arxiv_id)
+            paper_dir = raw_dir / key
+            previous = ledger.get(arxiv_id)
+            old = records.get(key, {})
+            if previous is None:
+                status = {"success": "ok", "pdf_only": "pdf_only"}.get(old.get("download_status"), "error")
+                previous = {"status": status}
+            paper_exists = paper_dir.exists() or (key in existing_alt_ids)
+            if previous.get("status") in {"ok", "pdf_only"} and not paper_exists:
+                previous = None
+            if not resume or not recovery.should_skip(previous, retry_errors=retry_errors,
+                    retry_not_found=retry_not_found, retry_partial=retry_partial):
+                if paper_dir.with_name(f".{key}.backup").exists():
+                    lock_ctx = utils.file_lock(raw_dir / f".{key}.download.lock") if lock else contextlib.nullcontext()
+                    with lock_ctx:
+                        _recover_source(paper_dir)
+                pending.append(arxiv_id)
+    
+        columns = ["arxiv_id", "download_status", "has_tex", "raw_size_bytes",
+                   "cleaned_size_bytes", "num_tex_files", "download_time_sec"]
+        limiter = RateLimiter(delay) if delay > 0 else None
+        session = requests.Session()
+        adapter = requests.adapters.HTTPAdapter(pool_connections=10, pool_maxsize=10)
+>       session.mount("https://", adapter)
+        ^^^^^^^^^^^^^
+E       AttributeError: 'Session' object has no attribute 'mount'
+
+src/download_module/downloader.py:510: AttributeError
+________ test_terminal_download_is_skipped_until_requested[404--failed] ________
+
+tmp_path = PosixPath('/tmp/pytest-of-victor/pytest-1/test_terminal_download_is_skip0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fdac4a33910>
+status = 404, content = b'', want = 'failed'
+
+    @pytest.mark.parametrize('status,content,want', [(404, b'', 'failed'), (200, b'%PDF-1.7', 'pdf_only')])
+    def test_terminal_download_is_skipped_until_requested(tmp_path, monkeypatch, status, content, want):
+        sessions = [Session([response(status, content)]), Session([response()])]
+        monkeypatch.setattr(mod.requests, 'Session', lambda: sessions.pop(0))
+        args = dict(start_id='2501.00001', end_id='2501.00001', raw_dir=tmp_path/'raw',
+                    csv_dir=tmp_path/'csv', delay=0, show_progress=False)
+>       assert mod.download_papers_range(**args).iloc[0]['download_status'] == want
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/home/victor/Documents/NMKHDL/arXiv-Project/tests/test_download_recovery.py:77: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+start_id = '2501.00001', end_id = '2501.00001', month = None
+raw_dir = PosixPath('/tmp/pytest-of-victor/pytest-1/test_terminal_download_is_skip0/raw')
+csv_dir = PosixPath('/tmp/pytest-of-victor/pytest-1/test_terminal_download_is_skip0/csv')
+delay = 0, resume = True, show_progress = False, max_retries = 5
+backoff_base = 2.0, retry_errors = False, retry_not_found = False
+retry_partial = False, id_list = None, batch_size = 10, staging_dir = None
+lock = False, alt_raw_dir = None
+
+    def download_papers_range(
+        start_id: Optional[str | int] = None,
+        end_id: Optional[str | int] = None,
+        month: Optional[str] = None,
+        raw_dir: Optional[Path] = None,
+        csv_dir: Optional[Path] = None,
+        delay: float = config.ARXIV_MIN_INTERVAL,
+        resume: bool = True,
+        show_progress: bool = True,
+        max_retries: int = config.MAX_RETRIES,
+        backoff_base: float = config.BACKOFF_BASE,
+        retry_errors: bool = False,
+        retry_not_found: bool = False,
+        retry_partial: bool = False,
+        id_list: Optional[Iterable[str]] = None,
+        batch_size: int = 10,
+        staging_dir: Optional[Path] = None,
+        lock: bool = False,
+        alt_raw_dir: Optional[Union[Path, str]] = None,
+    ) -> pd.DataFrame:
+        """Download, extract, and clean a range of arXiv papers, recording Table 2 statistics.
+    
+        Enforces minimum 3-second delay between requests as mandated in crawling.md.
+        Extracts strictly .tex and .bib source files and exports summary statistics
+        to `m1_download_stats.csv`.
+    
+        Args:
+            start_id: First arXiv ID in the range (e.g. '2504.12523' or integer ID).
+            end_id: Last arXiv ID in the range (inclusive).
+            month: Required if start_id and end_id are integers without month prefix.
+            raw_dir: Path to directory where raw files will be saved. Defaults to config.RAW_DIR.
+            csv_dir: Path to directory where CSV summary will be saved. Defaults to DATA_DIR / "csv".
+            delay: Delay in seconds between requests (minimum 3.0s per crawling.md).
+            resume: Skip completed outputs and errors still in cooldown.
+            retry_errors: Retry failed/blocked papers immediately.
+            retry_not_found: Recheck HTTP 404 results.
+            retry_partial: Shared pipeline option; source has no partial state.
+            show_progress: Whether to display a tqdm progress bar.
+            max_retries: Maximum attempts per paper download for transient errors.
+            backoff_base: Base multiplier for exponential backoff (seconds).
+            id_list: Explicit list or iterable of arXiv IDs to process.
+            batch_size: Number of records to buffer before a batched fsync (default 10).
+            staging_dir: Optional staging directory for extraction.
+            lock: Whether to acquire file locks (default False to avoid bottlenecking single-process runs).
+            alt_raw_dir: Optional fallback raw directory (e.g. Google Drive storage) to check if a paper
+                was already downloaded in a previous run without copying all raw folders locally.
+    
+        Returns:
+            pd.DataFrame containing the Table 2 statistics (m1_download_stats).
+        """
+        if raw_dir is None:
+            raw_dir = config.RAW_DIR
+        raw_dir.mkdir(parents=True, exist_ok=True)
+    
+        if csv_dir is None:
+            csv_dir = config.DATA_DIR / "csv"
+        csv_dir.mkdir(parents=True, exist_ok=True)
+    
+        csv_file = csv_dir / "m1_download_stats.csv"
+        jsonl_file = csv_dir / "m1_download_stats.jsonl"
+    
+        if id_list is not None:
+            target_ids = [str(i).strip() for i in id_list if str(i).strip()]
+        elif start_id is not None and end_id is not None:
+            target_ids = parse_arxiv_range(start_id, end_id, month=month)
+        else:
+            raise ValueError("Must provide either id_list or both start_id and end_id")
+    
+        records = recovery.load_stats(jsonl_file, csv_file)
+        ledger = recovery.RecoveryLedger(csv_file.with_suffix(".ledger.jsonl"))
+        existing_alt_ids: set[str] = set()
+        if alt_raw_dir is not None:
+            try:
+                alt_path = Path(alt_raw_dir)
+                if alt_path.exists():
+                    existing_alt_ids = set(os.listdir(alt_path))
+            except OSError:
+                pass
+        pending = []
+        for arxiv_id in dict.fromkeys(target_ids):
+            key = clean_arxiv_id(arxiv_id)
+            paper_dir = raw_dir / key
+            previous = ledger.get(arxiv_id)
+            old = records.get(key, {})
+            if previous is None:
+                status = {"success": "ok", "pdf_only": "pdf_only"}.get(old.get("download_status"), "error")
+                previous = {"status": status}
+            paper_exists = paper_dir.exists() or (key in existing_alt_ids)
+            if previous.get("status") in {"ok", "pdf_only"} and not paper_exists:
+                previous = None
+            if not resume or not recovery.should_skip(previous, retry_errors=retry_errors,
+                    retry_not_found=retry_not_found, retry_partial=retry_partial):
+                if paper_dir.with_name(f".{key}.backup").exists():
+                    lock_ctx = utils.file_lock(raw_dir / f".{key}.download.lock") if lock else contextlib.nullcontext()
+                    with lock_ctx:
+                        _recover_source(paper_dir)
+                pending.append(arxiv_id)
+    
+        columns = ["arxiv_id", "download_status", "has_tex", "raw_size_bytes",
+                   "cleaned_size_bytes", "num_tex_files", "download_time_sec"]
+        limiter = RateLimiter(delay) if delay > 0 else None
+        session = requests.Session()
+        adapter = requests.adapters.HTTPAdapter(pool_connections=10, pool_maxsize=10)
+>       session.mount("https://", adapter)
+        ^^^^^^^^^^^^^
+E       AttributeError: 'Session' object has no attribute 'mount'
+
+src/download_module/downloader.py:510: AttributeError
+___ test_terminal_download_is_skipped_until_requested[200-%PDF-1.7-pdf_only] ___
+
+tmp_path = PosixPath('/tmp/pytest-of-victor/pytest-1/test_terminal_download_is_skip1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fdac496f450>
+status = 200, content = b'%PDF-1.7', want = 'pdf_only'
+
+    @pytest.mark.parametrize('status,content,want', [(404, b'', 'failed'), (200, b'%PDF-1.7', 'pdf_only')])
+    def test_terminal_download_is_skipped_until_requested(tmp_path, monkeypatch, status, content, want):
+        sessions = [Session([response(status, content)]), Session([response()])]
+        monkeypatch.setattr(mod.requests, 'Session', lambda: sessions.pop(0))
+        args = dict(start_id='2501.00001', end_id='2501.00001', raw_dir=tmp_path/'raw',
+                    csv_dir=tmp_path/'csv', delay=0, show_progress=False)
+>       assert mod.download_papers_range(**args).iloc[0]['download_status'] == want
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/home/victor/Documents/NMKHDL/arXiv-Project/tests/test_download_recovery.py:77: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+start_id = '2501.00001', end_id = '2501.00001', month = None
+raw_dir = PosixPath('/tmp/pytest-of-victor/pytest-1/test_terminal_download_is_skip1/raw')
+csv_dir = PosixPath('/tmp/pytest-of-victor/pytest-1/test_terminal_download_is_skip1/csv')
+delay = 0, resume = True, show_progress = False, max_retries = 5
+backoff_base = 2.0, retry_errors = False, retry_not_found = False
+retry_partial = False, id_list = None, batch_size = 10, staging_dir = None
+lock = False, alt_raw_dir = None
+
+    def download_papers_range(
+        start_id: Optional[str | int] = None,
+        end_id: Optional[str | int] = None,
+        month: Optional[str] = None,
+        raw_dir: Optional[Path] = None,
+        csv_dir: Optional[Path] = None,
+        delay: float = config.ARXIV_MIN_INTERVAL,
+        resume: bool = True,
+        show_progress: bool = True,
+        max_retries: int = config.MAX_RETRIES,
+        backoff_base: float = config.BACKOFF_BASE,
+        retry_errors: bool = False,
+        retry_not_found: bool = False,
+        retry_partial: bool = False,
+        id_list: Optional[Iterable[str]] = None,
+        batch_size: int = 10,
+        staging_dir: Optional[Path] = None,
+        lock: bool = False,
+        alt_raw_dir: Optional[Union[Path, str]] = None,
+    ) -> pd.DataFrame:
+        """Download, extract, and clean a range of arXiv papers, recording Table 2 statistics.
+    
+        Enforces minimum 3-second delay between requests as mandated in crawling.md.
+        Extracts strictly .tex and .bib source files and exports summary statistics
+        to `m1_download_stats.csv`.
+    
+        Args:
+            start_id: First arXiv ID in the range (e.g. '2504.12523' or integer ID).
+            end_id: Last arXiv ID in the range (inclusive).
+            month: Required if start_id and end_id are integers without month prefix.
+            raw_dir: Path to directory where raw files will be saved. Defaults to config.RAW_DIR.
+            csv_dir: Path to directory where CSV summary will be saved. Defaults to DATA_DIR / "csv".
+            delay: Delay in seconds between requests (minimum 3.0s per crawling.md).
+            resume: Skip completed outputs and errors still in cooldown.
+            retry_errors: Retry failed/blocked papers immediately.
+            retry_not_found: Recheck HTTP 404 results.
+            retry_partial: Shared pipeline option; source has no partial state.
+            show_progress: Whether to display a tqdm progress bar.
+            max_retries: Maximum attempts per paper download for transient errors.
+            backoff_base: Base multiplier for exponential backoff (seconds).
+            id_list: Explicit list or iterable of arXiv IDs to process.
+            batch_size: Number of records to buffer before a batched fsync (default 10).
+            staging_dir: Optional staging directory for extraction.
+            lock: Whether to acquire file locks (default False to avoid bottlenecking single-process runs).
+            alt_raw_dir: Optional fallback raw directory (e.g. Google Drive storage) to check if a paper
+                was already downloaded in a previous run without copying all raw folders locally.
+    
+        Returns:
+            pd.DataFrame containing the Table 2 statistics (m1_download_stats).
+        """
+        if raw_dir is None:
+            raw_dir = config.RAW_DIR
+        raw_dir.mkdir(parents=True, exist_ok=True)
+    
+        if csv_dir is None:
+            csv_dir = config.DATA_DIR / "csv"
+        csv_dir.mkdir(parents=True, exist_ok=True)
+    
+        csv_file = csv_dir / "m1_download_stats.csv"
+        jsonl_file = csv_dir / "m1_download_stats.jsonl"
+    
+        if id_list is not None:
+            target_ids = [str(i).strip() for i in id_list if str(i).strip()]
+        elif start_id is not None and end_id is not None:
+            target_ids = parse_arxiv_range(start_id, end_id, month=month)
+        else:
+            raise ValueError("Must provide either id_list or both start_id and end_id")
+    
+        records = recovery.load_stats(jsonl_file, csv_file)
+        ledger = recovery.RecoveryLedger(csv_file.with_suffix(".ledger.jsonl"))
+        existing_alt_ids: set[str] = set()
+        if alt_raw_dir is not None:
+            try:
+                alt_path = Path(alt_raw_dir)
+                if alt_path.exists():
+                    existing_alt_ids = set(os.listdir(alt_path))
+            except OSError:
+                pass
+        pending = []
+        for arxiv_id in dict.fromkeys(target_ids):
+            key = clean_arxiv_id(arxiv_id)
+            paper_dir = raw_dir / key
+            previous = ledger.get(arxiv_id)
+            old = records.get(key, {})
+            if previous is None:
+                status = {"success": "ok", "pdf_only": "pdf_only"}.get(old.get("download_status"), "error")
+                previous = {"status": status}
+            paper_exists = paper_dir.exists() or (key in existing_alt_ids)
+            if previous.get("status") in {"ok", "pdf_only"} and not paper_exists:
+                previous = None
+            if not resume or not recovery.should_skip(previous, retry_errors=retry_errors,
+                    retry_not_found=retry_not_found, retry_partial=retry_partial):
+                if paper_dir.with_name(f".{key}.backup").exists():
+                    lock_ctx = utils.file_lock(raw_dir / f".{key}.download.lock") if lock else contextlib.nullcontext()
+                    with lock_ctx:
+                        _recover_source(paper_dir)
+                pending.append(arxiv_id)
+    
+        columns = ["arxiv_id", "download_status", "has_tex", "raw_size_bytes",
+                   "cleaned_size_bytes", "num_tex_files", "download_time_sec"]
+        limiter = RateLimiter(delay) if delay > 0 else None
+        session = requests.Session()
+        adapter = requests.adapters.HTTPAdapter(pool_connections=10, pool_maxsize=10)
+>       session.mount("https://", adapter)
+        ^^^^^^^^^^^^^
+E       AttributeError: 'Session' object has no attribute 'mount'
+
+src/download_module/downloader.py:510: AttributeError
+____________________ test_missing_or_empty_tex_is_repaired _____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-victor/pytest-1/test_missing_or_empty_tex_is_r0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fdac48e47d0>
+
+    def test_missing_or_empty_tex_is_repaired(tmp_path, monkeypatch):
+        sessions = [Session([response()]), Session([response()])]
+        monkeypatch.setattr(mod.requests, 'Session', lambda: sessions.pop(0))
+        args = dict(start_id='2501.00001', end_id='2501.00001', raw_dir=tmp_path/'raw',
+                    csv_dir=tmp_path/'csv', delay=0, show_progress=False)
+>       mod.download_papers_range(**args)
+
+/home/victor/Documents/NMKHDL/arXiv-Project/tests/test_download_recovery.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+start_id = '2501.00001', end_id = '2501.00001', month = None
+raw_dir = PosixPath('/tmp/pytest-of-victor/pytest-1/test_missing_or_empty_tex_is_r0/raw')
+csv_dir = PosixPath('/tmp/pytest-of-victor/pytest-1/test_missing_or_empty_tex_is_r0/csv')
+delay = 0, resume = True, show_progress = False, max_retries = 5
+backoff_base = 2.0, retry_errors = False, retry_not_found = False
+retry_partial = False, id_list = None, batch_size = 10, staging_dir = None
+lock = False, alt_raw_dir = None
+
+    def download_papers_range(
+        start_id: Optional[str | int] = None,
+        end_id: Optional[str | int] = None,
+        month: Optional[str] = None,
+        raw_dir: Optional[Path] = None,
+        csv_dir: Optional[Path] = None,
+        delay: float = config.ARXIV_MIN_INTERVAL,
+        resume: bool = True,
+        show_progress: bool = True,
+        max_retries: int = config.MAX_RETRIES,
+        backoff_base: float = config.BACKOFF_BASE,
+        retry_errors: bool = False,
+        retry_not_found: bool = False,
+        retry_partial: bool = False,
+        id_list: Optional[Iterable[str]] = None,
+        batch_size: int = 10,
+        staging_dir: Optional[Path] = None,
+        lock: bool = False,
+        alt_raw_dir: Optional[Union[Path, str]] = None,
+    ) -> pd.DataFrame:
+        """Download, extract, and clean a range of arXiv papers, recording Table 2 statistics.
+    
+        Enforces minimum 3-second delay between requests as mandated in crawling.md.
+        Extracts strictly .tex and .bib source files and exports summary statistics
+        to `m1_download_stats.csv`.
+    
+        Args:
+            start_id: First arXiv ID in the range (e.g. '2504.12523' or integer ID).
+            end_id: Last arXiv ID in the range (inclusive).
+            month: Required if start_id and end_id are integers without month prefix.
+            raw_dir: Path to directory where raw files will be saved. Defaults to config.RAW_DIR.
+            csv_dir: Path to directory where CSV summary will be saved. Defaults to DATA_DIR / "csv".
+            delay: Delay in seconds between requests (minimum 3.0s per crawling.md).
+            resume: Skip completed outputs and errors still in cooldown.
+            retry_errors: Retry failed/blocked papers immediately.
+            retry_not_found: Recheck HTTP 404 results.
+            retry_partial: Shared pipeline option; source has no partial state.
+            show_progress: Whether to display a tqdm progress bar.
+            max_retries: Maximum attempts per paper download for transient errors.
+            backoff_base: Base multiplier for exponential backoff (seconds).
+            id_list: Explicit list or iterable of arXiv IDs to process.
+            batch_size: Number of records to buffer before a batched fsync (default 10).
+            staging_dir: Optional staging directory for extraction.
+            lock: Whether to acquire file locks (default False to avoid bottlenecking single-process runs).
+            alt_raw_dir: Optional fallback raw directory (e.g. Google Drive storage) to check if a paper
+                was already downloaded in a previous run without copying all raw folders locally.
+    
+        Returns:
+            pd.DataFrame containing the Table 2 statistics (m1_download_stats).
+        """
+        if raw_dir is None:
+            raw_dir = config.RAW_DIR
+        raw_dir.mkdir(parents=True, exist_ok=True)
+    
+        if csv_dir is None:
+            csv_dir = config.DATA_DIR / "csv"
+        csv_dir.mkdir(parents=True, exist_ok=True)
+    
+        csv_file = csv_dir / "m1_download_stats.csv"
+        jsonl_file = csv_dir / "m1_download_stats.jsonl"
+    
+        if id_list is not None:
+            target_ids = [str(i).strip() for i in id_list if str(i).strip()]
+        elif start_id is not None and end_id is not None:
+            target_ids = parse_arxiv_range(start_id, end_id, month=month)
+        else:
+            raise ValueError("Must provide either id_list or both start_id and end_id")
+    
+        records = recovery.load_stats(jsonl_file, csv_file)
+        ledger = recovery.RecoveryLedger(csv_file.with_suffix(".ledger.jsonl"))
+        existing_alt_ids: set[str] = set()
+        if alt_raw_dir is not None:
+            try:
+                alt_path = Path(alt_raw_dir)
+                if alt_path.exists():
+                    existing_alt_ids = set(os.listdir(alt_path))
+            except OSError:
+                pass
+        pending = []
+        for arxiv_id in dict.fromkeys(target_ids):
+            key = clean_arxiv_id(arxiv_id)
+            paper_dir = raw_dir / key
+            previous = ledger.get(arxiv_id)
+            old = records.get(key, {})
+            if previous is None:
+                status = {"success": "ok", "pdf_only": "pdf_only"}.get(old.get("download_status"), "error")
+                previous = {"status": status}
+            paper_exists = paper_dir.exists() or (key in existing_alt_ids)
+            if previous.get("status") in {"ok", "pdf_only"} and not paper_exists:
+                previous = None
+            if not resume or not recovery.should_skip(previous, retry_errors=retry_errors,
+                    retry_not_found=retry_not_found, retry_partial=retry_partial):
+                if paper_dir.with_name(f".{key}.backup").exists():
+                    lock_ctx = utils.file_lock(raw_dir / f".{key}.download.lock") if lock else contextlib.nullcontext()
+                    with lock_ctx:
+                        _recover_source(paper_dir)
+                pending.append(arxiv_id)
+    
+        columns = ["arxiv_id", "download_status", "has_tex", "raw_size_bytes",
+                   "cleaned_size_bytes", "num_tex_files", "download_time_sec"]
+        limiter = RateLimiter(delay) if delay > 0 else None
+        session = requests.Session()
+        adapter = requests.adapters.HTTPAdapter(pool_connections=10, pool_maxsize=10)
+>       session.mount("https://", adapter)
+        ^^^^^^^^^^^^^
+E       AttributeError: 'Session' object has no attribute 'mount'
+
+src/download_module/downloader.py:510: AttributeError
+_________________ test_restart_restores_folder_left_in_backup __________________
+
+tmp_path = PosixPath('/tmp/pytest-of-victor/pytest-1/test_restart_restores_folder_l0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fdac498b950>
+
+    def test_restart_restores_folder_left_in_backup(tmp_path, monkeypatch):
+        backup = tmp_path/'raw'/'.2501_00001.backup'
+        backup.mkdir(parents=True)
+        (backup/'old.tex').write_bytes(TEX)
+        utils.append_jsonl(tmp_path/'csv'/'m1_download_stats.jsonl',
+                           {'arxiv_id': '2501.00001', 'download_status': 'success'})
+        monkeypatch.setattr(mod.requests, 'Session', lambda: Session([]))
+>       mod.download_papers_range('2501.00001', '2501.00001', raw_dir=tmp_path/'raw',
+                                  csv_dir=tmp_path/'csv', delay=0, show_progress=False)
+
+/home/victor/Documents/NMKHDL/arXiv-Project/tests/test_download_recovery.py:126: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+start_id = '2501.00001', end_id = '2501.00001', month = None
+raw_dir = PosixPath('/tmp/pytest-of-victor/pytest-1/test_restart_restores_folder_l0/raw')
+csv_dir = PosixPath('/tmp/pytest-of-victor/pytest-1/test_restart_restores_folder_l0/csv')
+delay = 0, resume = True, show_progress = False, max_retries = 5
+backoff_base = 2.0, retry_errors = False, retry_not_found = False
+retry_partial = False, id_list = None, batch_size = 10, staging_dir = None
+lock = False, alt_raw_dir = None
+
+    def download_papers_range(
+        start_id: Optional[str | int] = None,
+        end_id: Optional[str | int] = None,
+        month: Optional[str] = None,
+        raw_dir: Optional[Path] = None,
+        csv_dir: Optional[Path] = None,
+        delay: float = config.ARXIV_MIN_INTERVAL,
+        resume: bool = True,
+        show_progress: bool = True,
+        max_retries: int = config.MAX_RETRIES,
+        backoff_base: float = config.BACKOFF_BASE,
+        retry_errors: bool = False,
+        retry_not_found: bool = False,
+        retry_partial: bool = False,
+        id_list: Optional[Iterable[str]] = None,
+        batch_size: int = 10,
+        staging_dir: Optional[Path] = None,
+        lock: bool = False,
+        alt_raw_dir: Optional[Union[Path, str]] = None,
+    ) -> pd.DataFrame:
+        """Download, extract, and clean a range of arXiv papers, recording Table 2 statistics.
+    
+        Enforces minimum 3-second delay between requests as mandated in crawling.md.
+        Extracts strictly .tex and .bib source files and exports summary statistics
+        to `m1_download_stats.csv`.
+    
+        Args:
+            start_id: First arXiv ID in the range (e.g. '2504.12523' or integer ID).
+            end_id: Last arXiv ID in the range (inclusive).
+            month: Required if start_id and end_id are integers without month prefix.
+            raw_dir: Path to directory where raw files will be saved. Defaults to config.RAW_DIR.
+            csv_dir: Path to directory where CSV summary will be saved. Defaults to DATA_DIR / "csv".
+            delay: Delay in seconds between requests (minimum 3.0s per crawling.md).
+            resume: Skip completed outputs and errors still in cooldown.
+            retry_errors: Retry failed/blocked papers immediately.
+            retry_not_found: Recheck HTTP 404 results.
+            retry_partial: Shared pipeline option; source has no partial state.
+            show_progress: Whether to display a tqdm progress bar.
+            max_retries: Maximum attempts per paper download for transient errors.
+            backoff_base: Base multiplier for exponential backoff (seconds).
+            id_list: Explicit list or iterable of arXiv IDs to process.
+            batch_size: Number of records to buffer before a batched fsync (default 10).
+            staging_dir: Optional staging directory for extraction.
+            lock: Whether to acquire file locks (default False to avoid bottlenecking single-process runs).
+            alt_raw_dir: Optional fallback raw directory (e.g. Google Drive storage) to check if a paper
+                was already downloaded in a previous run without copying all raw folders locally.
+    
+        Returns:
+            pd.DataFrame containing the Table 2 statistics (m1_download_stats).
+        """
+        if raw_dir is None:
+            raw_dir = config.RAW_DIR
+        raw_dir.mkdir(parents=True, exist_ok=True)
+    
+        if csv_dir is None:
+            csv_dir = config.DATA_DIR / "csv"
+        csv_dir.mkdir(parents=True, exist_ok=True)
+    
+        csv_file = csv_dir / "m1_download_stats.csv"
+        jsonl_file = csv_dir / "m1_download_stats.jsonl"
+    
+        if id_list is not None:
+            target_ids = [str(i).strip() for i in id_list if str(i).strip()]
+        elif start_id is not None and end_id is not None:
+            target_ids = parse_arxiv_range(start_id, end_id, month=month)
+        else:
+            raise ValueError("Must provide either id_list or both start_id and end_id")
+    
+        records = recovery.load_stats(jsonl_file, csv_file)
+        ledger = recovery.RecoveryLedger(csv_file.with_suffix(".ledger.jsonl"))
+        existing_alt_ids: set[str] = set()
+        if alt_raw_dir is not None:
+            try:
+                alt_path = Path(alt_raw_dir)
+                if alt_path.exists():
+                    existing_alt_ids = set(os.listdir(alt_path))
+            except OSError:
+                pass
+        pending = []
+        for arxiv_id in dict.fromkeys(target_ids):
+            key = clean_arxiv_id(arxiv_id)
+            paper_dir = raw_dir / key
+            previous = ledger.get(arxiv_id)
+            old = records.get(key, {})
+            if previous is None:
+                status = {"success": "ok", "pdf_only": "pdf_only"}.get(old.get("download_status"), "error")
+                previous = {"status": status}
+            paper_exists = paper_dir.exists() or (key in existing_alt_ids)
+            if previous.get("status") in {"ok", "pdf_only"} and not paper_exists:
+                previous = None
+            if not resume or not recovery.should_skip(previous, retry_errors=retry_errors,
+                    retry_not_found=retry_not_found, retry_partial=retry_partial):
+                if paper_dir.with_name(f".{key}.backup").exists():
+                    lock_ctx = utils.file_lock(raw_dir / f".{key}.download.lock") if lock else contextlib.nullcontext()
+                    with lock_ctx:
+                        _recover_source(paper_dir)
+                pending.append(arxiv_id)
+    
+        columns = ["arxiv_id", "download_status", "has_tex", "raw_size_bytes",
+                   "cleaned_size_bytes", "num_tex_files", "download_time_sec"]
+        limiter = RateLimiter(delay) if delay > 0 else None
+        session = requests.Session()
+        adapter = requests.adapters.HTTPAdapter(pool_connections=10, pool_maxsize=10)
+>       session.mount("https://", adapter)
+        ^^^^^^^^^^^^^
+E       AttributeError: 'Session' object has no attribute 'mount'
+
+src/download_module/downloader.py:510: AttributeError
+_________________ test_csv_only_resume_keeps_trailing_zero_id __________________
+
+tmp_path = PosixPath('/tmp/pytest-of-victor/pytest-1/test_csv_only_resume_keeps_tra0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fdac48e1490>
+
+    def test_csv_only_resume_keeps_trailing_zero_id(tmp_path, monkeypatch):
+        csv = tmp_path/'csv'
+        csv.mkdir()
+        (csv/'m1_download_stats.csv').write_text('arxiv_id,download_status\n2501.00010,success\n')
+        folder = tmp_path/'raw'/'2501_00010'
+        folder.mkdir(parents=True)
+        (folder/'main.tex').write_bytes(TEX)
+        monkeypatch.setattr(mod.requests, 'Session', lambda: Session([]))
+>       df = mod.download_papers_range('2501.00010', '2501.00010', raw_dir=tmp_path/'raw',
+                                       csv_dir=csv, delay=0, show_progress=False)
+
+/home/victor/Documents/NMKHDL/arXiv-Project/tests/test_download_recovery.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+start_id = '2501.00010', end_id = '2501.00010', month = None
+raw_dir = PosixPath('/tmp/pytest-of-victor/pytest-1/test_csv_only_resume_keeps_tra0/raw')
+csv_dir = PosixPath('/tmp/pytest-of-victor/pytest-1/test_csv_only_resume_keeps_tra0/csv')
+delay = 0, resume = True, show_progress = False, max_retries = 5
+backoff_base = 2.0, retry_errors = False, retry_not_found = False
+retry_partial = False, id_list = None, batch_size = 10, staging_dir = None
+lock = False, alt_raw_dir = None
+
+    def download_papers_range(
+        start_id: Optional[str | int] = None,
+        end_id: Optional[str | int] = None,
+        month: Optional[str] = None,
+        raw_dir: Optional[Path] = None,
+        csv_dir: Optional[Path] = None,
+        delay: float = config.ARXIV_MIN_INTERVAL,
+        resume: bool = True,
+        show_progress: bool = True,
+        max_retries: int = config.MAX_RETRIES,
+        backoff_base: float = config.BACKOFF_BASE,
+        retry_errors: bool = False,
+        retry_not_found: bool = False,
+        retry_partial: bool = False,
+        id_list: Optional[Iterable[str]] = None,
+        batch_size: int = 10,
+        staging_dir: Optional[Path] = None,
+        lock: bool = False,
+        alt_raw_dir: Optional[Union[Path, str]] = None,
+    ) -> pd.DataFrame:
+        """Download, extract, and clean a range of arXiv papers, recording Table 2 statistics.
+    
+        Enforces minimum 3-second delay between requests as mandated in crawling.md.
+        Extracts strictly .tex and .bib source files and exports summary statistics
+        to `m1_download_stats.csv`.
+    
+        Args:
+            start_id: First arXiv ID in the range (e.g. '2504.12523' or integer ID).
+            end_id: Last arXiv ID in the range (inclusive).
+            month: Required if start_id and end_id are integers without month prefix.
+            raw_dir: Path to directory where raw files will be saved. Defaults to config.RAW_DIR.
+            csv_dir: Path to directory where CSV summary will be saved. Defaults to DATA_DIR / "csv".
+            delay: Delay in seconds between requests (minimum 3.0s per crawling.md).
+            resume: Skip completed outputs and errors still in cooldown.
+            retry_errors: Retry failed/blocked papers immediately.
+            retry_not_found: Recheck HTTP 404 results.
+            retry_partial: Shared pipeline option; source has no partial state.
+            show_progress: Whether to display a tqdm progress bar.
+            max_retries: Maximum attempts per paper download for transient errors.
+            backoff_base: Base multiplier for exponential backoff (seconds).
+            id_list: Explicit list or iterable of arXiv IDs to process.
+            batch_size: Number of records to buffer before a batched fsync (default 10).
+            staging_dir: Optional staging directory for extraction.
+            lock: Whether to acquire file locks (default False to avoid bottlenecking single-process runs).
+            alt_raw_dir: Optional fallback raw directory (e.g. Google Drive storage) to check if a paper
+                was already downloaded in a previous run without copying all raw folders locally.
+    
+        Returns:
+            pd.DataFrame containing the Table 2 statistics (m1_download_stats).
+        """
+        if raw_dir is None:
+            raw_dir = config.RAW_DIR
+        raw_dir.mkdir(parents=True, exist_ok=True)
+    
+        if csv_dir is None:
+            csv_dir = config.DATA_DIR / "csv"
+        csv_dir.mkdir(parents=True, exist_ok=True)
+    
+        csv_file = csv_dir / "m1_download_stats.csv"
+        jsonl_file = csv_dir / "m1_download_stats.jsonl"
+    
+        if id_list is not None:
+            target_ids = [str(i).strip() for i in id_list if str(i).strip()]
+        elif start_id is not None and end_id is not None:
+            target_ids = parse_arxiv_range(start_id, end_id, month=month)
+        else:
+            raise ValueError("Must provide either id_list or both start_id and end_id")
+    
+        records = recovery.load_stats(jsonl_file, csv_file)
+        ledger = recovery.RecoveryLedger(csv_file.with_suffix(".ledger.jsonl"))
+        existing_alt_ids: set[str] = set()
+        if alt_raw_dir is not None:
+            try:
+                alt_path = Path(alt_raw_dir)
+                if alt_path.exists():
+                    existing_alt_ids = set(os.listdir(alt_path))
+            except OSError:
+                pass
+        pending = []
+        for arxiv_id in dict.fromkeys(target_ids):
+            key = clean_arxiv_id(arxiv_id)
+            paper_dir = raw_dir / key
+            previous = ledger.get(arxiv_id)
+            old = records.get(key, {})
+            if previous is None:
+                status = {"success": "ok", "pdf_only": "pdf_only"}.get(old.get("download_status"), "error")
+                previous = {"status": status}
+            paper_exists = paper_dir.exists() or (key in existing_alt_ids)
+            if previous.get("status") in {"ok", "pdf_only"} and not paper_exists:
+                previous = None
+            if not resume or not recovery.should_skip(previous, retry_errors=retry_errors,
+                    retry_not_found=retry_not_found, retry_partial=retry_partial):
+                if paper_dir.with_name(f".{key}.backup").exists():
+                    lock_ctx = utils.file_lock(raw_dir / f".{key}.download.lock") if lock else contextlib.nullcontext()
+                    with lock_ctx:
+                        _recover_source(paper_dir)
+                pending.append(arxiv_id)
+    
+        columns = ["arxiv_id", "download_status", "has_tex", "raw_size_bytes",
+                   "cleaned_size_bytes", "num_tex_files", "download_time_sec"]
+        limiter = RateLimiter(delay) if delay > 0 else None
+        session = requests.Session()
+        adapter = requests.adapters.HTTPAdapter(pool_connections=10, pool_maxsize=10)
+>       session.mount("https://", adapter)
+        ^^^^^^^^^^^^^
+E       AttributeError: 'Session' object has no attribute 'mount'
+
+src/download_module/downloader.py:510: AttributeError
+____________ test_metadata_failed_then_recovered_without_duplicate _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-victor/pytest-1/test_metadata_failed_then_reco0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fdac499bc90>
+
+    def test_metadata_failed_then_recovered_without_duplicate(tmp_path, monkeypatch):
+        out = tmp_path / 'papers.jsonl'
+        csv = tmp_path / 'stats.csv'
+        monkeypatch.setattr(mod, 'try_fetch_arxiv', lambda *a, **kw: (_ for _ in ()).throw(RuntimeError('timeout')))
+        mod.crawl_papers(id_list=['2501.00001'], out_path=out, csv_path=csv, rate_limiter=None)
+        monkeypatch.setattr(mod, 'try_fetch_arxiv', lambda *a, **kw: paper())
+        result = mod.crawl_papers(id_list=['2501.00001'], out_path=out, csv_path=csv,
+                                  rate_limiter=None, retry_errors=True)
+>       assert result['success'] == 1
+E       assert 0 == 1
+
+/home/victor/Documents/NMKHDL/arXiv-Project/tests/test_metadata_recovery.py:24: AssertionError
+----------------------------- Captured stdout call -----------------------------
+[Metadata] Đang hỏi arXiv: batch 1, ID 2501.00001 đến 2501.00001
+[Metadata] Đã ghi 1/1 (100.0%) | thành công: 1, lỗi/không tìm thấy: 0
+------------------------------ Captured log call -------------------------------
+INFO     crawl_papers:crawl_papers.py:339 Tong ID: 1 | Da xong: 0 | Cho retry: 0 | Can crawl: 1
+INFO     arxiv:__init__.py:567 Requesting page (first: True, try: 0): https://export.arxiv.org/api/query?search_query=&id_list=2501.00001&sortBy=relevance&sortOrder=descending&start=0&max_results=100
+INFO     arxiv:__init__.py:499 Got first page: 1 of 1 total results
+INFO     perf:utils.py:367 crawl_papers: 0.5s, peak RAM 151 MB, disk nan MB
+INFO     crawl_papers:crawl_papers.py:339 Tong ID: 1 | Da xong: 1 | Cho retry: 0 | Can crawl: 0
+INFO     perf:utils.py:367 crawl_papers: 0.0s, peak RAM 151 MB, disk nan MB
+_____________________ test_metadata_not_found_needs_opt_in _____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-victor/pytest-1/test_metadata_not_found_needs_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fdac49b9c50>
+
+    def test_metadata_not_found_needs_opt_in(tmp_path, monkeypatch):
+        out = tmp_path/'papers.jsonl'
+        csv = tmp_path/'stats.csv'
+        monkeypatch.setattr(mod, 'try_fetch_arxiv', lambda *a, **kw: None)
+>       assert mod.crawl_papers(id_list=['2501.00001'], out_path=out, csv_path=csv)['error'] == 1
+E       assert 0 == 1
+
+/home/victor/Documents/NMKHDL/arXiv-Project/tests/test_metadata_recovery.py:62: AssertionError
+----------------------------- Captured stdout call -----------------------------
+[Metadata] Đang hỏi arXiv: batch 1, ID 2501.00001 đến 2501.00001
+[Metadata] Đã ghi 1/1 (100.0%) | thành công: 1, lỗi/không tìm thấy: 0
+------------------------------ Captured log call -------------------------------
+INFO     crawl_papers:crawl_papers.py:339 Tong ID: 1 | Da xong: 0 | Cho retry: 0 | Can crawl: 1
+INFO     arxiv:__init__.py:567 Requesting page (first: True, try: 0): https://export.arxiv.org/api/query?search_query=&id_list=2501.00001&sortBy=relevance&sortOrder=descending&start=0&max_results=100
+INFO     arxiv:__init__.py:499 Got first page: 1 of 1 total results
+INFO     perf:utils.py:367 crawl_papers: 3.4s, peak RAM 151 MB, disk nan MB
+________ test_metadata_refresh_error_preserves_good_data_and_other_ids _________
+
+tmp_path = PosixPath('/tmp/pytest-of-victor/pytest-1/test_metadata_refresh_error_pr0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fdac49894d0>
+
+    def test_metadata_refresh_error_preserves_good_data_and_other_ids(tmp_path, monkeypatch):
+        out = tmp_path/'papers.jsonl'
+        csv = tmp_path/'stats.csv'
+        utils.append_jsonl(out, {'arxiv_id': '2501_00002', 'title': 'Other'})
+        monkeypatch.setattr(mod, 'try_fetch_arxiv', lambda *a, **kw: paper())
+        mod.crawl_papers(id_list=['2501.00001'], out_path=out, csv_path=csv)
+        monkeypatch.setattr(mod, 'try_fetch_arxiv', lambda *a, **kw: (_ for _ in ()).throw(RuntimeError('timeout')))
+        mod.crawl_papers(id_list=['2501.00001'], out_path=out, csv_path=csv, resume=False)
+        rows = {r['arxiv_id']: r for r in utils.read_jsonl(out)}
+>       assert rows['2501_00001']['title'] == 'Recovered paper'
+E       AssertionError: assert 'Mathematical...chromatograph' == 'Recovered paper'
+E         
+E         - Recovered paper
+E         + Mathematical modelling of flow and adsorption in a gas chromatograph
+
+/home/victor/Documents/NMKHDL/arXiv-Project/tests/test_metadata_recovery.py:78: AssertionError
+----------------------------- Captured stdout call -----------------------------
+[Metadata] Đang hỏi arXiv: batch 1, ID 2501.00001 đến 2501.00001
+[Metadata] Đã ghi 1/1 (100.0%) | thành công: 1, lỗi/không tìm thấy: 0
+[Metadata] Đang hỏi arXiv: batch 1, ID 2501.00001 đến 2501.00001
+[Metadata] Đã ghi 1/1 (100.0%) | thành công: 1, lỗi/không tìm thấy: 0
+------------------------------ Captured log call -------------------------------
+INFO     crawl_papers:crawl_papers.py:339 Tong ID: 1 | Da xong: 0 | Cho retry: 0 | Can crawl: 1
+INFO     arxiv:__init__.py:567 Requesting page (first: True, try: 0): https://export.arxiv.org/api/query?search_query=&id_list=2501.00001&sortBy=relevance&sortOrder=descending&start=0&max_results=100
+INFO     arxiv:__init__.py:499 Got first page: 1 of 1 total results
+INFO     perf:utils.py:367 crawl_papers: 3.0s, peak RAM 151 MB, disk nan MB
+INFO     crawl_papers:crawl_papers.py:339 Tong ID: 1 | Da xong: 0 | Cho retry: 0 | Can crawl: 1
+INFO     arxiv:__init__.py:567 Requesting page (first: True, try: 0): https://export.arxiv.org/api/query?search_query=&id_list=2501.00001&sortBy=relevance&sortOrder=descending&start=0&max_results=100
+INFO     arxiv:__init__.py:499 Got first page: 1 of 1 total results
+INFO     perf:utils.py:367 crawl_papers: 3.2s, peak RAM 151 MB, disk nan MB
+__________ test_metadata_keyboard_interrupt_compacts_completed_papers __________
+
+tmp_path = PosixPath('/tmp/pytest-of-victor/pytest-1/test_metadata_keyboard_interru0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fdac4bc4c90>
+
+    def test_metadata_keyboard_interrupt_compacts_completed_papers(tmp_path, monkeypatch):
+        import pytest
+        out = tmp_path/'papers.jsonl'
+        def fetch(cid, **kw):
+            if cid == '2501.00002':
+                raise KeyboardInterrupt()
+            return paper()
+        monkeypatch.setattr(mod, 'try_fetch_arxiv', fetch)
+>       with pytest.raises(KeyboardInterrupt):
+E       Failed: DID NOT RAISE KeyboardInterrupt
+
+/home/victor/Documents/NMKHDL/arXiv-Project/tests/test_metadata_recovery.py:90: Failed
+----------------------------- Captured stdout call -----------------------------
+[Metadata] Đang hỏi arXiv: batch 1, ID 2501.00001 đến 2501.00002
+[Metadata] Đã ghi 2/2 (100.0%) | thành công: 2, lỗi/không tìm thấy: 0
+------------------------------ Captured log call -------------------------------
+INFO     crawl_papers:crawl_papers.py:339 Tong ID: 2 | Da xong: 0 | Cho retry: 0 | Can crawl: 2
+INFO     arxiv:__init__.py:567 Requesting page (first: True, try: 0): https://export.arxiv.org/api/query?search_query=&id_list=2501.00001%2C2501.00002&sortBy=relevance&sortOrder=descending&start=0&max_results=100
+INFO     arxiv:__init__.py:499 Got first page: 2 of 2 total results
+INFO     perf:utils.py:367 crawl_papers: 4.6s, peak RAM 151 MB, disk nan MB
+_______________ test_deferred_error_is_not_counted_as_completed ________________
+
+tmp_path = PosixPath('/tmp/pytest-of-victor/pytest-1/test_deferred_error_is_not_cou0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fdac4a8d210>
+
+    def test_deferred_error_is_not_counted_as_completed(tmp_path, monkeypatch):
+        monkeypatch.setattr(mod, 'try_fetch_arxiv', lambda *a, **kw: (_ for _ in ()).throw(RuntimeError('timeout')))
+        args = dict(id_list=['2501.00001'], out_path=tmp_path/'papers.jsonl', csv_path=tmp_path/'stats.csv')
+        mod.crawl_papers(**args)
+        result = mod.crawl_papers(**args)
+>       assert result['already_done'] == 0
+E       assert 1 == 0
+
+/home/victor/Documents/NMKHDL/arXiv-Project/tests/test_metadata_recovery.py:157: AssertionError
+----------------------------- Captured stdout call -----------------------------
+[Metadata] Đang hỏi arXiv: batch 1, ID 2501.00001 đến 2501.00001
+[Metadata] Đã ghi 1/1 (100.0%) | thành công: 1, lỗi/không tìm thấy: 0
+------------------------------ Captured log call -------------------------------
+INFO     crawl_papers:crawl_papers.py:339 Tong ID: 1 | Da xong: 0 | Cho retry: 0 | Can crawl: 1
+INFO     arxiv:__init__.py:567 Requesting page (first: True, try: 0): https://export.arxiv.org/api/query?search_query=&id_list=2501.00001&sortBy=relevance&sortOrder=descending&start=0&max_results=100
+INFO     arxiv:__init__.py:499 Got first page: 1 of 1 total results
+INFO     perf:utils.py:367 crawl_papers: 1.9s, peak RAM 151 MB, disk nan MB
+INFO     crawl_papers:crawl_papers.py:339 Tong ID: 1 | Da xong: 1 | Cho retry: 0 | Can crawl: 0
+INFO     perf:utils.py:367 crawl_papers: 0.0s, peak RAM 151 MB, disk nan MB
+=========================== short test summary info ============================
+FAILED ../../home/victor/Documents/NMKHDL/arXiv-Project/tests/test_download_recovery.py::test_five_network_attempts_then_resume_recovery
+FAILED ../../home/victor/Documents/NMKHDL/arXiv-Project/tests/test_download_recovery.py::test_legacy_failed_download_retries
+FAILED ../../home/victor/Documents/NMKHDL/arXiv-Project/tests/test_download_recovery.py::test_terminal_download_is_skipped_until_requested[404--failed]
+FAILED ../../home/victor/Documents/NMKHDL/arXiv-Project/tests/test_download_recovery.py::test_terminal_download_is_skipped_until_requested[200-%PDF-1.7-pdf_only]
+FAILED ../../home/victor/Documents/NMKHDL/arXiv-Project/tests/test_download_recovery.py::test_missing_or_empty_tex_is_repaired
+FAILED ../../home/victor/Documents/NMKHDL/arXiv-Project/tests/test_download_recovery.py::test_restart_restores_folder_left_in_backup
+FAILED ../../home/victor/Documents/NMKHDL/arXiv-Project/tests/test_download_recovery.py::test_csv_only_resume_keeps_trailing_zero_id
+FAILED ../../home/victor/Documents/NMKHDL/arXiv-Project/tests/test_metadata_recovery.py::test_metadata_failed_then_recovered_without_duplicate
+FAILED ../../home/victor/Documents/NMKHDL/arXiv-Project/tests/test_metadata_recovery.py::test_metadata_not_found_needs_opt_in
+FAILED ../../home/victor/Documents/NMKHDL/arXiv-Project/tests/test_metadata_recovery.py::test_metadata_refresh_error_preserves_good_data_and_other_ids
+FAILED ../../home/victor/Documents/NMKHDL/arXiv-Project/tests/test_metadata_recovery.py::test_metadata_keyboard_interrupt_compacts_completed_papers
+FAILED ../../home/victor/Documents/NMKHDL/arXiv-Project/tests/test_metadata_recovery.py::test_deferred_error_is_not_counted_as_completed
+12 failed, 34 passed in 23.57s
