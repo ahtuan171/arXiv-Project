@@ -137,7 +137,8 @@ lock, explicit five-member input manifest, clean-kernel runner, per-member quota
 manual provenance checks, and train-only supplemental TF-IDF/ablation. Use a
 fresh output directory and retain the audit/integrity status with exported
 metrics. Predictions validation is not full Hugging Face dataset validation.
-Review evidence and remaining blockers are recorded in `docs/pr17-review.md`.
+The [M3 chapter](book/03_m3_matching.ipynb) builds from committed summaries.
+See the [review report](docs/pr17-review.md) for evidence and provenance status.
 
 ## Nhóm
 

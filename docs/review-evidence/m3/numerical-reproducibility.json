@@ -47,5 +47,21 @@
     459,
     661,
     66
-  ]
+  ],
+  "post_main_sync": {
+    "main_commit": "36fa5c2dd6283533bb3d6ca195e8803b1347dccd",
+    "csvs_byte_identical": [
+      "ablation_study.csv",
+      "candidate_pair_coverage.csv",
+      "error_factors.csv",
+      "feature_auc.csv",
+      "feature_importance_5members.csv",
+      "metrics_by_partition.csv",
+      "metrics_manual_vs_auto.csv",
+      "model_benchmark_5members_mean.csv",
+      "observed_prediction_metrics.csv",
+      "test_candidate_coverage.csv"
+    ],
+    "summary_audit_coverage_and_fit_json_identical": true
+  }
 }

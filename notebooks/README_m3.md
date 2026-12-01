@@ -101,5 +101,10 @@ do not prove independence, absence of memorization/leakage, or generalization
 beyond the small manually labeled test sample. All-partition error analysis is
 descriptive and includes training examples.
 
-See `docs/pr17-review.md` for actual execution, metric changes, unresolved curation
-and poster/Canva update requirements. Raw datasets remain outside Git.
+The [M3 chapter](../book/03_m3_matching.ipynb) reads the committed summaries in
+[the final evidence directory](../docs/review-evidence/m3/five-member-run). Build
+the report with `jupyter-book build book --warningiserror` from the repository root.
+It needs the Book environment and committed summaries, without rerunning the EDA.
+The [archive manifest](../docs/review-evidence/m3/archive-manifest.json) identifies
+the original detailed records. See the [review report](../docs/pr17-review.md)
+for execution, curation and poster compatibility.

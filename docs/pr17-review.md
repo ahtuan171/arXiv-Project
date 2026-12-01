@@ -1,10 +1,13 @@
 # PR #17 finalization review
 
-Branch: `feat/03_eda_m3`; reviewed starting at `fc9183d`. No merge is performed.
+Branch `feat/03_eda_m3` was reviewed starting at `fc9183d` and synchronized
+with `main` at `36fa5c2` (the PR #16 merge). Git combined both README reproduction
+sections without conflicts. The merged M1/M2 notebooks, outputs, tests, audit
+script and M2 evidence are preserved. PR #17 remains open for review.
 All five member datasets are now available, including Duy's references/manual
 labels from the subsequently supplied folder. No missing-member data was filled
 from summaries. Raw Parquets remain outside Git; source URLs, sizes and hashes
-are recorded in `review-evidence/input-sources.json`.
+are recorded in [input-sources.json](review-evidence/m3/input-sources.json).
 
 ## Files and corrections
 
@@ -19,10 +22,19 @@ are recorded in `review-evidence/input-sources.json`.
 | `notebooks/requirements-eda-m3.lock.txt` | Exact transitive environment lock for CPython 3.11.17; no optional similarity-library branch. |
 | `notebooks/m3-input-manifest.example.json` | Explicit portable file/member bindings, review-evidence inputs and expected historical test-positive denominators. |
 | `notebooks/README_m3.md`, `README.md` | Exact inputs, deterministic setup, fresh-run instructions, integrity/blocker semantics and interpretation limits. |
-| `docs/review-evidence/` | Previous summary as a labeled baseline, actual fresh-kernel execution, input/source hashes, resulting CSV/JSON summaries, fit/coverage evidence, tests and full changed-file inventory. |
+| `book/03_m3_matching.ipynb` | Vietnamese narrative, tables and feature AUC chart built from committed summaries. |
+| `book/_toc.yml`, `book/intro.md` | Register and introduce the M3 chapter. |
+| `docs/review-evidence/m3/` | Compact final CSV/JSON results, input hashes, audit, coverage totals, execution metadata and test summary. |
+| `docs/pr17-review.md` | Review decisions, unresolved curation, prior/final metrics and poster mapping. |
 
-`review-evidence/changed-files.json` lists every added/modified path, including
-individual output artifacts, rather than only these file groups.
+The [file inventory](review-evidence/m3/changed-files.json) lists the complete diff
+from the synchronized main. The [archive manifest](review-evidence/m3/archive-manifest.json)
+gives the actual local archive location, digest and contents. The archive was
+read back and each member verified before removing its tracked copy. It contains
+per-query coverage, both executed notebooks, original logs and superseded
+diagnostics, including the previous summary and full metric comparison.
+The pinned runner can regenerate the detailed current outputs from the
+[hashed inputs](review-evidence/m3/input-sources.json).
 
 ## Audit findings
 
@@ -70,7 +82,7 @@ coverage fraction or a train/validation/test split fraction.
 Training-only fit used **165 training publications** (15 manual plus 150 sampled
 automatic), **7,435 training documents**, word vocabulary **31,114** and character
 vocabulary **41,442**. Corpus hash and exact paper IDs are saved in
-`five-member-run/ablation_reproducibility.json`. Validation and test titles use
+[ablation_reproducibility.json](review-evidence/m3/five-member-run/ablation_reproducibility.json). Validation and test titles use
 `transform` only; fitting the supplemental classifier uses training pairs only.
 No production model was retrained.
 
@@ -79,7 +91,8 @@ All **236 positive test queries** are retained: **116 manual, 120 automatic**.
 There are **zero** missing bibliography/candidate pairs and **zero** absent GT
 candidates in the supplied test inputs. Coverage also retains all 3,417 training
 and 239 validation positive queries selected for this supplemental experiment;
-none lack candidates/GT. Individual coverage rows and partition totals are saved.
+none lack candidates/GT. The archive retains individual query rows. Partition
+totals and the test breakdown are committed.
 Missing input files are blockers; they are never scored as observed model misses.
 
 The 14 supplemental features exclude the production model's two citation-context
@@ -125,9 +138,9 @@ refers to numerical evaluation, not approval of independent human curation.
 Other univariate AUC values are unchanged to numerical precision. All pooled
 prediction metrics and original five-member model means are unchanged to
 1e-12. Production importance means differ only by floating-point roundoff; the
-same error-factor counts/ranking outcomes are recovered. No pooled model score
-was substituted for a member mean. `metric-comparison.json` and its CSV companion
-record full-precision comparisons.
+same error-factor counts/ranking outcomes are recovered. Pooled scores and
+member means retain their separate definitions. The archived metric-comparison
+JSON and CSV record full-precision comparisons.
 
 ## Interpretation and remaining blocker
 
@@ -144,13 +157,41 @@ not assumed verified negatives or successful abstentions.
 `full_hugging_face_dataset_schema_validation: not_performed` are separate fields.
 The latter was never established by checking just prediction columns.
 
-The full notebook completed from a **new kernel** under the pinned environment;
-its runner exits **2** because curation evidence is unresolved, not because
-execution failed. Raw datasets and numerical inputs are now complete. Unit and
-Book-test results are recorded in `test-results.json` and saved logs. The
-independent-review/curation requirement still needs owner evidence or a clearly
-documented attestation before this PR should be called merge-ready. No merge is
-performed automatically.
+The post-sync notebook completed from a **new kernel** in the pinned environment.
+Runner exit **2** records unresolved curation. All ten numerical CSVs, including
+the archived per-query files, are byte-identical to the previous clean run.
+Parsed summary, fit, audit and coverage JSON are identical as well. See the
+[execution status](review-evidence/m3/five-member-run/execution.json) and
+[test results](review-evidence/m3/test-results.json).
+
+### Owner actions for curation
+
+The supplied Drive member and milestone folders were checked again. The available
+manual-source files agree with prediction labels. The only supplied review file
+still contains PENDING rows, and the supplied materials and PR discussion
+contained no completed review records or owner attestation.
+
+| Member | Source rows | Evidence needed |
+|---|---:|---|
+| Toàn — 24120231 | 199 | Supply completed review records covering all 199 source rows. |
+| Tuấn — 24120238 | 224 | Complete or supply a completed review for all 224 PENDING rows. Each row needs a reviewer and an actual completed disposition. |
+| Đắc Anh — 24120259 | 208 | Supply completed review records covering all 208 source rows. |
+| Duy — 24120295 | 214 | Supply completed review records covering all 214 source rows. |
+| Hào — 24120306 | 213 | Supply completed review records covering all 213 source rows. |
+
+Use one row per `arxiv_id` and `citation_key`, including reviewed entries without
+an ID. Include `verified_id`, an actual `VERIFIED`, `APPROVED` or `CORRECTED`
+disposition, and a nonblank `reviewer`. An owner attestation in another format
+must identify the reviewer, completion date and process, link the exact label file
+revision or SHA-256 and define which rows were reviewed, including corrections.
+Have it checked against the exact source rows before binding review evidence.
+A blanket assertion or a source label file alone cannot clear the audit.
+If a reviewed ID changes, reconcile the affected prediction keys and partitions
+first, then trace any impact on training artifacts, candidate coverage and metrics.
+
+**Merge recommendation: BLOCKED** on human-curation evidence. The chapter reports
+the numerical findings with that qualification. The existing recovery-suite
+failures are tracked separately in the test summary.
 
 ## Poster and Canva actions
 
@@ -176,6 +217,20 @@ performed automatically.
   together after accepting the corrected statistics; this task does not overwrite
   the separate poster branch or Canva documents.
 
-The new summary uses schema version 3 and `automatic` source keys. Update
-consumers deliberately; do not blindly swap it into the frozen poster inputs
-and leave the old provenance hashes or `auto_verified` assumptions unchanged.
+All canonical sources below are in the [final run directory](review-evidence/m3/five-member-run/).
+
+| Poster consumer | Canonical inputs | Compatibility and update |
+|---|---|---|
+| Figure 04 and supplementary AUC | `feature_auc.csv` | Same feature index and `roc_auc` columns. Update exact-ID to 0.7027176379 and refresh both title TF-IDF values. |
+| Figure 07 and supplementary ablation | `ablation_study.csv`, `metrics_manual_vs_auto.csv`, `test_candidate_coverage.json` | Same ablation columns; use `test_automatic` for the 120 automatic positives. Use the converged values above and mark the experiment provisional. |
+| Figure 03 and optional 09 | `m3_summary.json`, `metrics_by_partition.csv`, `metrics_manual_vs_auto.csv` | Use `*_automatic` in CSV and JSON. Derive each source total by summing its train/valid/test counts. Quota metadata now lives under `labelling_quota_summary.per_member` rather than the old `total_auto_*`/ `total_manual_*` fields. Use “manual-source” and “automatic”. |
+| Figure 05 and supplementary model comparison | `model_benchmark_5members_mean.csv` | Column contract is unchanged. Keep the five-member mean 0.50156 separate from pooled MRR. |
+| Figure 06 and final test statistics | `metrics_by_partition.csv` | Select `test` for pooled 0.5000 on 472 entries and positive-only 1.0000 on 236. Label the other 236 as missing GT. |
+| Supplementary importance, errors and system efficiency | `feature_importance_5members.csv`, `error_factors.csv`, `m3_summary.json` | CSV columns are unchanged. The JSON error rows moved from `error_factors` to `error_analysis.rows`. The timing summary now exposes unattributed time. |
+
+The existing poster validator reads legacy keys `*_auto_verified`, flattened
+quota totals and `error_factors`. A direct schema-3 swap fails; the existing numerical validator passed when
+these three fields were mapped in memory. Adapt the validator and figure
+captions along with the data, then refresh the frozen
+input hashes and contact sheet. The poster branch and Canva belong to the
+separate figure update.
