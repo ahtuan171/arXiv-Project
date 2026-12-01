@@ -1,0 +1,326 @@
+[
+  {
+    "id": "1feRWmkl_t7sE-5j0fiMJbhheMdzFjtZO",
+    "name": "m2_dedup_stats_Duy.csv",
+    "local_role_path": "m2/m2_dedup_stats_Duy.csv",
+    "bytes": 351142,
+    "source": "https://drive.google.com/file/d/1feRWmkl_t7sE-5j0fiMJbhheMdzFjtZO/view?usp=drivesdk",
+    "download_verified": true,
+    "sha256": "1c4af6ad8c5910b0ef6d1b7d3582c04739f823f705b1c093568d7277298fdc32"
+  },
+  {
+    "id": "1fyv9q90D-PFwEk868nrtaYzMA3-hRRHq",
+    "name": "m2_system_benchmark_Duy.csv",
+    "local_role_path": "m2/m2_system_benchmark_Duy.csv",
+    "bytes": 163,
+    "source": "https://drive.google.com/file/d/1fyv9q90D-PFwEk868nrtaYzMA3-hRRHq/view?usp=drivesdk",
+    "download_verified": true,
+    "sha256": "504891cd86bbdc15c589f9e4f53419390e36413287c8dc45ad5c5ad65184656f"
+  },
+  {
+    "id": "1i4syKjLb2WySTy2SWJClmq7c5zs-O_0l",
+    "name": "m2_bib_stats_Duy.csv",
+    "local_role_path": "m2/m2_bib_stats_Duy.csv",
+    "bytes": 228098,
+    "source": "https://drive.google.com/file/d/1i4syKjLb2WySTy2SWJClmq7c5zs-O_0l/view?usp=drivesdk",
+    "download_verified": true,
+    "sha256": "04fce727db321a8c8dbb3ab8692c431f74d09463d4fb9d114565a33658117c66"
+  },
+  {
+    "id": "1HkykBdmbW3c7s1t8rf3-O8-oXD8Db4Cj",
+    "name": "m2_tree_stats_Duy.csv",
+    "local_role_path": "m2/m2_tree_stats_Duy.csv",
+    "bytes": 204307,
+    "source": "https://drive.google.com/file/d/1HkykBdmbW3c7s1t8rf3-O8-oXD8Db4Cj/view?usp=drivesdk",
+    "download_verified": true,
+    "sha256": "f224c037c0d2ce711b3ca0a0588ef4ee0fb9f0404ddeca26c30808feac9cce3a"
+  },
+  {
+    "id": "1zCjz7gG6XnIjVoURJML-T59yXnc3KTpp",
+    "name": "m2_tree_stats_Hao.csv",
+    "local_role_path": "m2/m2_tree_stats_Hao.csv",
+    "bytes": 204083,
+    "source": "https://drive.google.com/file/d/1zCjz7gG6XnIjVoURJML-T59yXnc3KTpp/view?usp=drivesdk",
+    "download_verified": true,
+    "sha256": "3a002296410c4cf465ab9d5fb656e01e48842aa050bc8381f9ed3a414b50f52f"
+  },
+  {
+    "id": "1oNFNMTt9dK2my2jBXo0LdEyqBN12aY9s",
+    "name": "m2_system_benchmark_Hao.csv",
+    "local_role_path": "m2/m2_system_benchmark_Hao.csv",
+    "bytes": 163,
+    "source": "https://drive.google.com/file/d/1oNFNMTt9dK2my2jBXo0LdEyqBN12aY9s/view?usp=drivesdk",
+    "download_verified": true,
+    "sha256": "cc0de769c9d265920d6e0325d4d22f184f7fa186660fd980574aa40095012556"
+  },
+  {
+    "id": "17sw4U2s1Ni-eaOAoWdMQFyhL5Ti-K35e",
+    "name": "m2_bib_stats_Hao.csv",
+    "local_role_path": "m2/m2_bib_stats_Hao.csv",
+    "bytes": 208892,
+    "source": "https://drive.google.com/file/d/17sw4U2s1Ni-eaOAoWdMQFyhL5Ti-K35e/view?usp=drivesdk",
+    "download_verified": true,
+    "sha256": "bd347301b6ade2a7e288aeb5389570b0b4c5293b4fadb17ef934676da7a2a77a"
+  },
+  {
+    "id": "12TtFv8b3NWUzpsEwtKOz-rin4nMArPcA",
+    "name": "m2_dedup_stats_Hao.csv",
+    "local_role_path": "m2/m2_dedup_stats_Hao.csv",
+    "bytes": 351341,
+    "source": "https://drive.google.com/file/d/12TtFv8b3NWUzpsEwtKOz-rin4nMArPcA/view?usp=drivesdk",
+    "download_verified": true,
+    "sha256": "ea12bdc98d20f82c960ce25294d1669d5e00e5c30c946b892d5ef6d48c8d592b"
+  },
+  {
+    "id": "1JjdmZQWMG5IdSTte1gepNlPhx4iK40DQ",
+    "name": "Bản sao của m2_system_benchmark_Dac_Anh.csv",
+    "local_role_path": "m2/m2_system_benchmark_Dac_Anh.csv",
+    "bytes": 162,
+    "source": "https://drive.google.com/file/d/1JjdmZQWMG5IdSTte1gepNlPhx4iK40DQ/view?usp=drivesdk",
+    "download_verified": true,
+    "sha256": "304e01c7e816a242a69f85222f3961c815fbab9117f158bfcdf8e735ebd62c57"
+  },
+  {
+    "id": "1C9fdY1KQNle7IG4W8ILR2NVyZg5rG6Sg",
+    "name": "Bản sao của m2_tree_stats_Dac_Anh.csv",
+    "local_role_path": "m2/m2_tree_stats_Dac_Anh.csv",
+    "bytes": 197674,
+    "source": "https://drive.google.com/file/d/1C9fdY1KQNle7IG4W8ILR2NVyZg5rG6Sg/view?usp=drivesdk",
+    "download_verified": true,
+    "sha256": "d32fd434763880ead7c0e809d04a153b95f827a614276c554e52ca9bb46d3f3e"
+  },
+  {
+    "id": "1OKo2cJWGL9gMmMWbq-GrMmIE9b8Vbfey",
+    "name": "Bản sao của m2_bib_stats_Dac_Anh.csv",
+    "local_role_path": "m2/m2_bib_stats_Dac_Anh.csv",
+    "bytes": 219761,
+    "source": "https://drive.google.com/file/d/1OKo2cJWGL9gMmMWbq-GrMmIE9b8Vbfey/view?usp=drivesdk",
+    "download_verified": true,
+    "sha256": "194c4da33e5bf8916d82a2933529c319cd2184a1c11dcf1ead8e126e31f95ad9"
+  },
+  {
+    "id": "1Ec1xjpSZs3ziRXfvIiFaMHTahrdnyGvZ",
+    "name": "Bản sao của m2_dedup_stats_Dac_Anh.csv",
+    "local_role_path": "m2/m2_dedup_stats_Dac_Anh.csv",
+    "bytes": 338756,
+    "source": "https://drive.google.com/file/d/1Ec1xjpSZs3ziRXfvIiFaMHTahrdnyGvZ/view?usp=drivesdk",
+    "download_verified": true,
+    "sha256": "f1ffbe587abd6948faa345067c7c5a82836ccdd614c1786cab6c7c2355b5d23a"
+  },
+  {
+    "id": "17PO6wbC6131wTEAjDcCAI-DE09G5xoyH",
+    "name": "m2_dedup_stats_Tuan.csv",
+    "local_role_path": "m2/m2_dedup_stats_Tuan.csv",
+    "bytes": 352232,
+    "source": "https://drive.google.com/file/d/17PO6wbC6131wTEAjDcCAI-DE09G5xoyH/view?usp=drivesdk",
+    "download_verified": true,
+    "sha256": "f712b287aae87fff4327811c8ebe629cba61db616c0e72a746cffeea96497802"
+  },
+  {
+    "id": "1bygu9Zl8ybM2FHe1To0EHeijxzxwvim_",
+    "name": "m2_tree_stats_Tuan.csv",
+    "local_role_path": "m2/m2_tree_stats_Tuan.csv",
+    "bytes": 204155,
+    "source": "https://drive.google.com/file/d/1bygu9Zl8ybM2FHe1To0EHeijxzxwvim_/view?usp=drivesdk",
+    "download_verified": true,
+    "sha256": "3a435ce1b0567a846f38e33721794e23079366d876f6972f539c17753d588615"
+  },
+  {
+    "id": "1rxEKX3VJ87wd1u-pyg90Opj3EFTq0qHY",
+    "name": "m2_bib_stats_Tuan.csv",
+    "local_role_path": "m2/m2_bib_stats_Tuan.csv",
+    "bytes": 226510,
+    "source": "https://drive.google.com/file/d/1rxEKX3VJ87wd1u-pyg90Opj3EFTq0qHY/view?usp=drivesdk",
+    "download_verified": true,
+    "sha256": "63f4add2bcd8244f1718b19e023fcf07950cb9f727c9d31c250c2da7659079bf"
+  },
+  {
+    "id": "1Id75TP2JQvbRTaUnJO1YmkWRqiaFFc7C",
+    "name": "m2_system_benchmark_Tuan.csv",
+    "local_role_path": "m2/m2_system_benchmark_Tuan.csv",
+    "bytes": 164,
+    "source": "https://drive.google.com/file/d/1Id75TP2JQvbRTaUnJO1YmkWRqiaFFc7C/view?usp=drivesdk",
+    "download_verified": true,
+    "sha256": "898593708ffe6ce6c1d315b3a4b6e3c1b1cfe7c0dcadb72c1b4b4d328cd15056"
+  },
+  {
+    "id": "1tuZCvaqfmn9GdfXLNkzDtRsULa8u1zao",
+    "name": "m2_system_benchmark_Toan.csv",
+    "local_role_path": "m2/m2_system_benchmark_Toan.csv",
+    "bytes": 163,
+    "source": "https://drive.google.com/file/d/1tuZCvaqfmn9GdfXLNkzDtRsULa8u1zao/view?usp=drivesdk",
+    "download_verified": true,
+    "sha256": "812bd70777f1bd17f7d5b23ecfb68362ca9d5858ee5e29d2cb0304f4bb67642f"
+  },
+  {
+    "id": "1-6Je3e-phCHTzjOQrgmQWe9NFiT1mXjI",
+    "name": "m2_dedup_stats_Toan.csv",
+    "local_role_path": "m2/m2_dedup_stats_Toan.csv",
+    "bytes": 343247,
+    "source": "https://drive.google.com/file/d/1-6Je3e-phCHTzjOQrgmQWe9NFiT1mXjI/view?usp=drivesdk",
+    "download_verified": true,
+    "sha256": "13f34be2a74331f77cd267323596e7b7d3880566cb18c4cd4931e579167fbbf3"
+  },
+  {
+    "id": "1aIfxqEhUAlF974VFtoTuSAA1UceBSNXo",
+    "name": "m2_tree_stats_Toan.csv",
+    "local_role_path": "m2/m2_tree_stats_Toan.csv",
+    "bytes": 199753,
+    "source": "https://drive.google.com/file/d/1aIfxqEhUAlF974VFtoTuSAA1UceBSNXo/view?usp=drivesdk",
+    "download_verified": true,
+    "sha256": "99bcdcc2702dd8267bb40573ff40ffe88e97dab06a42732edc6aa9fa4c8d86c5"
+  },
+  {
+    "id": "1qHFKnEx-nvfMggnUSvXrDD3kC-KJFCQt",
+    "name": "m2_bib_stats_Toan.csv",
+    "local_role_path": "m2/m2_bib_stats_Toan.csv",
+    "bytes": 221562,
+    "source": "https://drive.google.com/file/d/1qHFKnEx-nvfMggnUSvXrDD3kC-KJFCQt/view?usp=drivesdk",
+    "download_verified": true,
+    "sha256": "f1f14fd0dc40527eab261b85e06f8c5f70992bc78263f1f755722286a81b799f"
+  },
+  {
+    "id": "1Dx7KfT-yhESzGV8XdK9oPeXVi2RyOwja",
+    "name": "m1_download_stats(2412.03848-2412.08847).csv",
+    "local_role_path": "m1/m1_download_stats(2412.03848-2412.08847).csv",
+    "bytes": 232096,
+    "source": "https://drive.google.com/file/d/1Dx7KfT-yhESzGV8XdK9oPeXVi2RyOwja/view?usp=drivesdk",
+    "download_verified": true,
+    "sha256": "f03039225e85772dea53c62d667a227f784a6d57a3b37ee667457da48bfce210"
+  },
+  {
+    "id": "1HuiMPfFIC4gYG4DU6RTie0AKPGpAmoda",
+    "name": "bibtex_Dac_Anh.parquet",
+    "local_role_path": "m2/bibtex_Dac_Anh.parquet",
+    "bytes": 28707147,
+    "source": "https://drive.google.com/file/d/1HuiMPfFIC4gYG4DU6RTie0AKPGpAmoda/view?usp=drivesdk",
+    "download_verified": true,
+    "sha256": "32f152ed0bbcf1b8095e52105a71cc69fe79f73072c9125d90ca56ba4aec4370"
+  },
+  {
+    "id": "1Yx7xhaD98NeJ-7HitKc63-PJb5ldGvRj",
+    "name": "bibtex.parquet",
+    "local_role_path": "member-files/Hao_bibtex.parquet",
+    "bytes": 48706517,
+    "source": "https://drive.google.com/file/d/1Yx7xhaD98NeJ-7HitKc63-PJb5ldGvRj/view?usp=drivesdk",
+    "download_verified": true,
+    "sha256": "fb5bceed6831257b8ab17385b7f0a8c552d21d1c3dad8e960fef81edb05195f6"
+  },
+  {
+    "id": "1GN_4qOoKEksY7KI9FKkItcSpbh6myFXJ",
+    "name": "m1_discovery_stats(2412.13848-2412.18847).csv",
+    "local_role_path": "m1/m1_discovery_stats(2412.13848-2412.18847).csv",
+    "bytes": 139559,
+    "source": "https://drive.google.com/file/d/1GN_4qOoKEksY7KI9FKkItcSpbh6myFXJ/view?usp=drivesdk",
+    "download_verified": true,
+    "sha256": "2832173193e5bad9f7233eae4662af72aa0fda273a18fc8b1dfe4bffcefa7f7d"
+  },
+  {
+    "id": "1KSAx_LHUdDhgwGXvVc2dHEJDAkKNNKoq",
+    "name": "m1_download_stats(2412.13848-2412.18847).csv",
+    "local_role_path": "m1/m1_download_stats(2412.13848-2412.18847).csv",
+    "bytes": 237605,
+    "source": "https://drive.google.com/file/d/1KSAx_LHUdDhgwGXvVc2dHEJDAkKNNKoq/view?usp=drivesdk",
+    "download_verified": true,
+    "sha256": "df4fa5fc8bc09a70311fc9018349981e864ff9f5a0ee2f7b4f2a2cbb87c24455"
+  },
+  {
+    "id": "1r3ojYgLee8_lbLug6FKNLYcRMxZusk7-",
+    "name": "m1_download_stats(2501.17642-2502.03234).csv",
+    "local_role_path": "m1/m1_download_stats(2501.17642-2502.03234).csv",
+    "bytes": 237536,
+    "source": "https://drive.google.com/file/d/1r3ojYgLee8_lbLug6FKNLYcRMxZusk7-/view?usp=drivesdk",
+    "download_verified": true,
+    "sha256": "e77cd7329578be521fb428f7bc05fd5fdf4c287d42fa9ce7274fa5dc9e57d605"
+  },
+  {
+    "id": "1pYuOcWG52IZrxC8IHSjAq66ZWC2ENQqH",
+    "name": "m1_discovery_stats(2501.07642-2501.12641).csv",
+    "local_role_path": "m1/m1_discovery_stats(2501.07642-2501.12641).csv",
+    "bytes": 139059,
+    "source": "https://drive.google.com/file/d/1pYuOcWG52IZrxC8IHSjAq66ZWC2ENQqH/view?usp=drivesdk",
+    "download_verified": true,
+    "sha256": "05c3ed2c33184587ac7c738fe97ff006b29d3cdcff2a52a47904dd31b8e4d72d"
+  },
+  {
+    "id": "1uuS0qEfAa8WRjwMuQYmo8yUPfLx555Cx",
+    "name": "m1_discovery_stats(2502.13235-2502.18234).csv",
+    "local_role_path": "m1/m1_discovery_stats(2502.13235-2502.18234).csv",
+    "bytes": 139459,
+    "source": "https://drive.google.com/file/d/1uuS0qEfAa8WRjwMuQYmo8yUPfLx555Cx/view?usp=drivesdk",
+    "download_verified": true,
+    "sha256": "dac0e199e189749634a79c33111e76c9f7e67324d47915f75ac50bc69910bc1a"
+  },
+  {
+    "id": "1E7vWksZuAwqkqEqGlEWQ_8XTGCRBBjrZ",
+    "name": "m1_download_stats(2502.13235-2502.18234).csv",
+    "local_role_path": "m1/m1_download_stats(2502.13235-2502.18234).csv",
+    "bytes": 236869,
+    "source": "https://drive.google.com/file/d/1E7vWksZuAwqkqEqGlEWQ_8XTGCRBBjrZ/view?usp=drivesdk",
+    "download_verified": true,
+    "sha256": "5ef04bcb27614332781613b6beb2915643729fc1d6039e8c126d3c90dd71292d"
+  },
+  {
+    "id": "1WmIVWrZ6a0mc1KkWFwObsMq5pRy2nnFX",
+    "name": "m1_download_stats(2501.07642-2501.12641).csv",
+    "local_role_path": "m1/m1_download_stats(2501.07642-2501.12641).csv",
+    "bytes": 235643,
+    "source": "https://drive.google.com/file/d/1WmIVWrZ6a0mc1KkWFwObsMq5pRy2nnFX/view?usp=drivesdk",
+    "download_verified": true,
+    "sha256": "e78c7ff6a09c1ed97b7c48519ac367fb004b7a2867e88bd8413162a8ed36d367"
+  },
+  {
+    "id": "1dvevEKJIkfgl5IQex6C9pRS9VBnzRJQq",
+    "name": "m1_discovery_stats(2412.03848-2412.08847).csv",
+    "local_role_path": "m1/m1_discovery_stats(2412.03848-2412.08847).csv",
+    "bytes": 138805,
+    "source": "https://drive.google.com/file/d/1dvevEKJIkfgl5IQex6C9pRS9VBnzRJQq/view?usp=drivesdk",
+    "download_verified": true,
+    "sha256": "38df80fdf7e81ed50e4bc262188b63a49c6ce8cff74ad4fbbb3fc2a4d6533a56"
+  },
+  {
+    "id": "1641v-76gXJhldN1uLcDqgqJFHYJ6zGdN",
+    "name": "m1_discovery_stats(2501.17642-2502.03234).csv",
+    "local_role_path": "m1/m1_discovery_stats(2501.17642-2502.03234).csv",
+    "bytes": 139165,
+    "source": "https://drive.google.com/file/d/1641v-76gXJhldN1uLcDqgqJFHYJ6zGdN/view?usp=drivesdk",
+    "download_verified": true,
+    "sha256": "76c7012ce6aa9a076890fc36517615473e2002f7ad24e57532f9bcce7ebdb3e6"
+  },
+  {
+    "id": "1P2pOA4Ofh8RpB9wFHuo0e8ZouQcWDiLr",
+    "name": "bibtex_Hao.parquet",
+    "local_role_path": "m2/bibtex_Hao.parquet",
+    "bytes": 48704261,
+    "source": "https://drive.google.com/file/d/1P2pOA4Ofh8RpB9wFHuo0e8ZouQcWDiLr/view?usp=drivesdk",
+    "download_verified": true,
+    "sha256": "904bb92780d153d52403d91c7d1c5cbfbaa6f3b506d6eb4f6e6f3c3261745735"
+  },
+  {
+    "id": "10Vu4c2oHLJqz9k2vkOGd8eTpMeYo21sz",
+    "name": "bibtex_Tuan.parquet",
+    "local_role_path": "m2/bibtex_Tuan.parquet",
+    "bytes": 31630134,
+    "source": "https://drive.google.com/file/d/10Vu4c2oHLJqz9k2vkOGd8eTpMeYo21sz/view?usp=drivesdk",
+    "download_verified": true,
+    "sha256": "afe904dea5d367dd94a1919b8b01b542af682036480b729d28d6de4a33eb1a46"
+  },
+  {
+    "id": "1NLJd1VOfzITZ9FMyQAfpJnKSZSwLjouT",
+    "name": "bibtex_24120231.parquet",
+    "local_role_path": "m2/bibtex_24120231.parquet",
+    "bytes": 31868028,
+    "source": "https://drive.google.com/file/d/1NLJd1VOfzITZ9FMyQAfpJnKSZSwLjouT/view?usp=drivesdk",
+    "download_verified": true,
+    "sha256": "b7fc1c35318633b841d3ad8bb02c99fa0557efd23981047452a4dccaafd57865"
+  },
+  {
+    "id": "1tDY5vARjq5OkOZ7TlHLm0J2SCNJ_LLSa",
+    "name": "bibtex_Duy.parquet",
+    "local_role_path": "m2/bibtex_Duy.parquet",
+    "bytes": 32142872,
+    "source": "https://drive.google.com/file/d/1tDY5vARjq5OkOZ7TlHLm0J2SCNJ_LLSa/view?usp=drivesdk",
+    "download_verified": true,
+    "sha256": "0521b3634d9f4ac5625a8b49f78a85fea5ec9f9ec211a6e926babb5162a0a090"
+  }
+]
