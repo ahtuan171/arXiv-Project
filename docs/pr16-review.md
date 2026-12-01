@@ -3,7 +3,7 @@
 Branch: `feat/02_eda_m2`; reviewed starting at `6b4b0ec`. No merge is performed.
 The input sources are the five member folders and combined milestone folder
 supplied by the user. Downloaded source IDs, byte counts and SHA-256 hashes are
-recorded in `review-evidence/input-sources.json`; no raw Parquet is committed.
+recorded in [input-sources.json](review-evidence/m2/input-sources.json); no raw Parquet is committed.
 
 ## Corrections
 
@@ -35,9 +35,9 @@ recorded in `review-evidence/input-sources.json`; no raw Parquet is committed.
 - `book/_data/m2_summary.json`: regenerated from actual inputs. All `m2_metrics`
   and benchmark values are unchanged; the reconciliation evidence/integrity
   qualification and deterministic illustrative sample order are new.
-- `docs/review-evidence/`: executed notebook, execution/build/test logs, input
-  hashes, per-paper discrepancy extract, reconciliation summaries and metric
-  comparison. `changed-files.json` lists every modified/added path.
+- `docs/review-evidence/m2/` contains test summaries, input hashes, per-paper
+  reconciliation, reproducibility metadata and metric comparisons.
+  [changed-files.json](review-evidence/m2/changed-files.json) lists the PR paths.
 
 ## The 175 entries: verified observations, unresolved upstream cause
 
@@ -51,7 +51,7 @@ The net **+175** difference is concentrated in **14 publications in Đắc Anh's
 range** (`2501.07642–2501.12641`). Six publications contribute +406 CSV-over-export
 entries and eight contribute −231 (more Parquet rows than CSV reports).
 The exact rows are in
-`review-evidence/full-bib-reconciliation/m2_bib_discrepancies.csv`.
+[m2_bib_discrepancies.csv](review-evidence/m2/full-bib-reconciliation/m2_bib_discrepancies.csv).
 
 For example, `2501.08960` reports 341 in statistics but exports 5 (+336), whereas
 `2501.10039` reports 1 but exports 139 (−138). A deletion-only export filter
@@ -67,14 +67,20 @@ at 229,946, and the member/source and combined Hào exports have the same key se
 The actual five-member M2 notebook completed from a new `arxiv-review` kernel
 under Python 3.11.17. It consumed 35 existing input files (M1 discovery/download,
 M2 statistics/benchmarks, and five BibTeX exports); no crawl, parse, label, or
-production fit was run by the EDA. The executed notebook and nbconvert log are
-saved in `review-evidence/`.
+production fit was run by the EDA. The [source EDA notebook](../notebooks/02_eda_m2.ipynb)
+retains the analytical outputs. The archived fresh run has the same cell sources
+and numerical findings, with different plot renderings and which tied publications
+appear in one illustrative table. The original fresh run and verbose execution,
+build and test logs are preserved outside Git in `pr16-m2-original-review.tar.gz`.
+The [archive manifest](review-evidence/m2/archive-manifest.json) records its
+contents, checksum and original commit.
 
 `python -m unittest discover -s book/tests -v`: **14 passed** (11 existing M1
 contract tests and 3 new M2 regressions). `jupyter-book build book
 --warningiserror`: **passed**, with forced notebook execution. The HTML artifact
-is ignored build output; the build log is retained. Book execution consumes the
-committed summaries and is not itself the raw-data reproduction.
+is ignored build output. Book execution consumes the committed summaries.
+The [reproducibility record](review-evidence/m2/eda-reproducibility.json)
+summarizes the original execution and post-cleanup checks.
 
 An additional, locally supplied recovery test suite outside these PRs' tracked
 files was also checked: **34 passed / 12 failed** on both the original PR head
@@ -84,7 +90,8 @@ path. No production recovery code was changed to conceal those baseline
 failures. A strict network-disabled rerun gives **33 passed / 13 failed**, with the
 **same failing test IDs on baseline and revision**. The extra failure exposes
 a test that otherwise relies on live data. These checks must not be described
-as an entirely green repository suite. Evidence is in `local-suite-comparison.json` and the accompanying logs.
+as an entirely green repository suite. The [test summary](review-evidence/m2/local-suite-comparison.json) records the
+counts and failed test IDs from the archived logs.
 
 ## Numerical comparison and poster impact
 
@@ -92,7 +99,7 @@ All existing M2 metric values, per-member benchmark values and four exported
 CSV summaries are unchanged. Overall content/bibliography reductions remain
 35.20% / 41.42%; multi-version content reduction remains 47.77%. The change is
 the correctly separated group discussion and newly exposed per-paper mismatch.
-`review-evidence/metric-comparison.json` records the comparison.
+[metric-comparison.json](review-evidence/m2/metric-comparison.json) records the comparison.
 
 The poster's deduplication/completeness/funnel numbers do not need replacement.
 Update any poster, Canva or Q&A wording that attributes the 175 entries to an

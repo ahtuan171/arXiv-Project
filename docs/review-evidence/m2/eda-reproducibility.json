@@ -12,5 +12,18 @@
     "notebooks/02_eda_m2.ipynb": "a23670770640730c6faebf2869a74d6a4fd5e0ec9bfca730fd543f1783e99a34",
     "src/scripts/audit_m2_bib_export.py": "56926b63712f35000749784e37e6d3887fdfac2718819fb976f976743a3a2471"
   },
-  "main_metric_values": "unchanged"
+  "main_metric_values": "unchanged",
+  "cleanup_verification": {
+    "reference_commit": "2b50900835f71da2d97b83b4eff18be008ca96bf",
+    "book_build": {
+      "command": "jupyter-book build book --all --warningiserror",
+      "exit_code": 0
+    },
+    "book_tests": {
+      "command": "python -m unittest discover -s book/tests -v",
+      "passed": 14,
+      "failed": 0
+    },
+    "notebooks_book_data_tests_and_pipeline": "byte-identical to reference commit"
+  }
 }
