@@ -56,6 +56,48 @@ ngay hoặc sau khi sửa key/quyền. Hướng dẫn cấu hình notebook và �
 [Hướng dẫn pipeline](src/README.md#q3-các-id-từng-tải-lỗi-có-được-thử-lại-không);
 crawler CLI theo member xem [Cào references](docs/crawl-references.md).
 
+### Reproduce M2 EDA (PR #16)
+
+Use Python 3.11 and a fresh environment. Install `book/requirements.txt`.
+Place all five members' `m2_tree_stats*.csv`, `m2_bib_stats*.csv`,
+`m2_dedup_stats*.csv`, `m2_system_benchmark*.csv`, `m1_discovery_stats*.csv`,
+`m1_download_stats*.csv`, and the five `bibtex*.parquet` exports in a dedicated
+input directory. Do not mix overlapping exports. Keep `book/_data/m1_summary.json`
+for the assigned-target denominator. These are existing outputs; no crawling,
+parsing or deduplication needs to run again.
+
+```sh
+python3.11 -m venv /tmp/arxiv-m2-eda
+. /tmp/arxiv-m2-eda/bin/activate
+python -m pip install -r book/requirements.txt
+python -m ipykernel install --prefix "$VIRTUAL_ENV" --name arxiv-review
+export M2_EDA_INPUT=/absolute/path/to/five-member-inputs
+python -m nbconvert --to notebook --execute notebooks/02_eda_m2.ipynb \
+  --ExecutePreprocessor.kernel_name=arxiv-review \
+  --ExecutePreprocessor.timeout=1800 --output 02_eda_m2.executed.ipynb
+python -m unittest discover -s book/tests -v
+jupyter-book build book --warningiserror
+```
+
+EDA writes summaries and plots to `notebooks/data/eda_output/` (or the selected
+input directory's sibling `eda_output/`) and updates `book/_data/`. Review those
+files before committing. A Book build uses committed summaries and does not
+independently reproduce the five-member raw-data audit.
+
+To isolate the 175-entry bibliography discrepancy using existing outputs:
+
+```sh
+python -m src.scripts.audit_m2_bib_export \
+  --stats /inputs/m2_dedup_stats_*.csv \
+  --parquet /inputs/bibtex*.parquet --output /tmp/m2-reconciliation
+```
+
+Inspect per-publication deltas, missing statistics, duplicate keys, input hashes
+and empty keys. Matching aggregate totals for one member do not resolve the
+whole-group difference. Empty-key removal must not be claimed without before/
+after records or export logs; the checked-in export code does not show that filter.
+See `docs/pr16-review.md` for the review status and evidence.
+
 ## Build báo cáo
 
 ```bash

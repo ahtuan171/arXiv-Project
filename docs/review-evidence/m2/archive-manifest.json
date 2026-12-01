@@ -1,0 +1,15 @@
+{
+  "original_pr_head": "2b50900835f71da2d97b83b4eff18be008ca96bf",
+  "archive": "pr16-m2-original-review.tar.gz",
+  "sha256": "8cda9a9cd6f4c5a9ee9cca34eb6d3d10ae5ef85668e4ef4215be21ccda6c80c9",
+  "contents": [
+    "02_eda_m2.executed.ipynb",
+    "book-build.txt",
+    "book-tests.txt",
+    "eda-execution.txt",
+    "local-offline_original-tests.txt",
+    "local-offline_revised-tests.txt",
+    "local-original-tests.txt",
+    "local-revised-tests.txt"
+  ]
+}
