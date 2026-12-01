@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-11-30T16:16:20.617455+00:00",
+  "generated_at": "2026-12-01T10:47:34.059413+00:00",
   "integrity_status": "m2_eda_checks_passed",
   "semantic_validation_note": "parse_status == 'success' chỉ xác nhận parser chạy không văng lỗi/timeout; kiểm định đúng ngữ nghĩa cần đánh giá mẫu thủ công trên elements.parquet và hierarchy.parquet.",
   "scope_alignment_with_m1": {
@@ -206,7 +206,7 @@
         "entries": 229946
       }
     ],
-    "scope_note": "Kiểm toán toàn tập gồm đủ 5/5 dải ID: 2412.03848-2412.08847 (4,528 bài); 2412.13848-2412.18847 (4,540 bài); 2501.07642-2501.12641 (4,263 bài); 2501.17642-2502.03234 (4,525 bài); 2502.13235-2502.18234 (4,401 bài) — tổng 22,257 bài (1,276,940 entries).",
+    "scope_note": "Kiểm tra toàn bộ 5/5 dải ID: 2412.03848-2412.08847 (4,528 bài); 2412.13848-2412.18847 (4,540 bài); 2501.07642-2501.12641 (4,263 bài); 2501.17642-2502.03234 (4,525 bài); 2502.13235-2502.18234 (4,401 bài) — tổng 22,257 bài (1,276,940 entries).",
     "total_entries": 1276940,
     "unique_papers": 22257,
     "duplicate_arxiv_citation_key": 0,
@@ -260,7 +260,7 @@
     "benchmark_type": "5_independent_member_runs_summed (không phải 1 lần chạy end-to-end duy nhất)",
     "methodology": {
       "total_wall_time": "Tổng cộng dồn thời gian tường của 5 lượt chạy độc lập (mỗi thành viên 1 phiên Colab riêng)",
-      "weighted_avg_ram": "Trung bình gia quyền theo thời gian chạy của từng thành viên",
+      "weighted_avg_ram": "Trung bình có trọng số theo thời gian chạy của từng thành viên",
       "peak_ram_and_disk": "Giá trị đỉnh lớn nhất ghi nhận trong 5 lượt chạy",
       "final_storage": "Tổng dung lượng lưu trữ thành phẩm Parquet của 5 thành viên"
     },
