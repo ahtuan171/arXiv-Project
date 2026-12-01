@@ -1,0 +1,26 @@
+{
+  "audit_unit_tests": {
+    "passed": 12,
+    "failed": 0
+  },
+  "existing_book_tests": {
+    "passed": 11,
+    "failed": 0
+  },
+  "clean_kernel": {
+    "completed": true,
+    "runner_exit_code": 2,
+    "status": "blocked on independent manual curation; numerical experiment completed provisionally"
+  },
+  "optimizer_fits": {
+    "converged": 4,
+    "warnings": 0,
+    "iterations": [
+      79,
+      459,
+      661,
+      66
+    ]
+  },
+  "repeated_numeric_csvs": "byte-identical"
+}

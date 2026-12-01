@@ -1,0 +1,804 @@
+{
+  "baseline_source": "user-provided m3_poster.zip frozen summary/CSV package",
+  "updated_status": "all four optimizers converged; provisional pending independent manual curation evidence",
+  "metrics": [
+    {
+      "scope": "production_pooled/train",
+      "metric": "publications",
+      "previous": 3075.0,
+      "updated": 3075,
+      "delta": 0.0
+    },
+    {
+      "scope": "production_pooled/train",
+      "metric": "entries",
+      "previous": 163939.0,
+      "updated": 163939,
+      "delta": 0.0
+    },
+    {
+      "scope": "production_pooled/train",
+      "metric": "positive_entries",
+      "previous": 55770.0,
+      "updated": 55770,
+      "delta": 0.0
+    },
+    {
+      "scope": "production_pooled/train",
+      "metric": "no_groundtruth",
+      "previous": 108169.0,
+      "updated": 108169,
+      "delta": 0.0
+    },
+    {
+      "scope": "production_pooled/train",
+      "metric": "MRR@5_all",
+      "previous": 0.3401448099598021,
+      "updated": 0.3401448099598021,
+      "delta": 0.0
+    },
+    {
+      "scope": "production_pooled/train",
+      "metric": "MRR@5_pos",
+      "previous": 0.9998744844898692,
+      "updated": 0.9998744844898692,
+      "delta": 0.0
+    },
+    {
+      "scope": "production_pooled/train",
+      "metric": "Hit@1_pos",
+      "previous": 0.9997489689797382,
+      "updated": 0.9997489689797382,
+      "delta": 0.0
+    },
+    {
+      "scope": "production_pooled/train",
+      "metric": "Hit@3_pos",
+      "previous": 1.0,
+      "updated": 1.0,
+      "delta": 0.0
+    },
+    {
+      "scope": "production_pooled/train",
+      "metric": "Hit@5_pos",
+      "previous": 1.0,
+      "updated": 1.0,
+      "delta": 0.0
+    },
+    {
+      "scope": "production_pooled/valid",
+      "metric": "publications",
+      "previous": 10.0,
+      "updated": 10,
+      "delta": 0.0
+    },
+    {
+      "scope": "production_pooled/valid",
+      "metric": "entries",
+      "previous": 519.0,
+      "updated": 519,
+      "delta": 0.0
+    },
+    {
+      "scope": "production_pooled/valid",
+      "metric": "positive_entries",
+      "previous": 239.0,
+      "updated": 239,
+      "delta": 0.0
+    },
+    {
+      "scope": "production_pooled/valid",
+      "metric": "no_groundtruth",
+      "previous": 280.0,
+      "updated": 280,
+      "delta": 0.0
+    },
+    {
+      "scope": "production_pooled/valid",
+      "metric": "MRR@5_all",
+      "previous": 0.4605009633911368,
+      "updated": 0.4605009633911368,
+      "delta": 0.0
+    },
+    {
+      "scope": "production_pooled/valid",
+      "metric": "MRR@5_pos",
+      "previous": 1.0,
+      "updated": 1.0,
+      "delta": 0.0
+    },
+    {
+      "scope": "production_pooled/valid",
+      "metric": "Hit@1_pos",
+      "previous": 1.0,
+      "updated": 1.0,
+      "delta": 0.0
+    },
+    {
+      "scope": "production_pooled/valid",
+      "metric": "Hit@3_pos",
+      "previous": 1.0,
+      "updated": 1.0,
+      "delta": 0.0
+    },
+    {
+      "scope": "production_pooled/valid",
+      "metric": "Hit@5_pos",
+      "previous": 1.0,
+      "updated": 1.0,
+      "delta": 0.0
+    },
+    {
+      "scope": "production_pooled/test",
+      "metric": "publications",
+      "previous": 10.0,
+      "updated": 10,
+      "delta": 0.0
+    },
+    {
+      "scope": "production_pooled/test",
+      "metric": "entries",
+      "previous": 472.0,
+      "updated": 472,
+      "delta": 0.0
+    },
+    {
+      "scope": "production_pooled/test",
+      "metric": "positive_entries",
+      "previous": 236.0,
+      "updated": 236,
+      "delta": 0.0
+    },
+    {
+      "scope": "production_pooled/test",
+      "metric": "no_groundtruth",
+      "previous": 236.0,
+      "updated": 236,
+      "delta": 0.0
+    },
+    {
+      "scope": "production_pooled/test",
+      "metric": "MRR@5_all",
+      "previous": 0.5,
+      "updated": 0.5,
+      "delta": 0.0
+    },
+    {
+      "scope": "production_pooled/test",
+      "metric": "MRR@5_pos",
+      "previous": 1.0,
+      "updated": 1.0,
+      "delta": 0.0
+    },
+    {
+      "scope": "production_pooled/test",
+      "metric": "Hit@1_pos",
+      "previous": 1.0,
+      "updated": 1.0,
+      "delta": 0.0
+    },
+    {
+      "scope": "production_pooled/test",
+      "metric": "Hit@3_pos",
+      "previous": 1.0,
+      "updated": 1.0,
+      "delta": 0.0
+    },
+    {
+      "scope": "production_pooled/test",
+      "metric": "Hit@5_pos",
+      "previous": 1.0,
+      "updated": 1.0,
+      "delta": 0.0
+    },
+    {
+      "scope": "production_pooled/ALL",
+      "metric": "publications",
+      "previous": 3095.0,
+      "updated": 3095,
+      "delta": 0.0
+    },
+    {
+      "scope": "production_pooled/ALL",
+      "metric": "entries",
+      "previous": 164930.0,
+      "updated": 164930,
+      "delta": 0.0
+    },
+    {
+      "scope": "production_pooled/ALL",
+      "metric": "positive_entries",
+      "previous": 56245.0,
+      "updated": 56245,
+      "delta": 0.0
+    },
+    {
+      "scope": "production_pooled/ALL",
+      "metric": "no_groundtruth",
+      "previous": 108685.0,
+      "updated": 108685,
+      "delta": 0.0
+    },
+    {
+      "scope": "production_pooled/ALL",
+      "metric": "MRR@5_all",
+      "previous": 0.34098102225186444,
+      "updated": 0.34098102225186444,
+      "delta": 0.0
+    },
+    {
+      "scope": "production_pooled/ALL",
+      "metric": "MRR@5_pos",
+      "previous": 0.9998755444928438,
+      "updated": 0.9998755444928438,
+      "delta": 0.0
+    },
+    {
+      "scope": "production_pooled/ALL",
+      "metric": "Hit@1_pos",
+      "previous": 0.9997510889856877,
+      "updated": 0.9997510889856877,
+      "delta": 0.0
+    },
+    {
+      "scope": "production_pooled/ALL",
+      "metric": "Hit@3_pos",
+      "previous": 1.0,
+      "updated": 1.0,
+      "delta": 0.0
+    },
+    {
+      "scope": "production_pooled/ALL",
+      "metric": "Hit@5_pos",
+      "previous": 1.0,
+      "updated": 1.0,
+      "delta": 0.0
+    },
+    {
+      "scope": "five_member_mean/Baseline 1: TF-IDF Cosine",
+      "metric": "candidate_recall_at_20",
+      "previous": 0.95272,
+      "updated": 0.95272,
+      "delta": 0.0
+    },
+    {
+      "scope": "five_member_mean/Baseline 1: TF-IDF Cosine",
+      "metric": "train_mrr_at_5",
+      "previous": 0.3218,
+      "updated": 0.3218,
+      "delta": 0.0
+    },
+    {
+      "scope": "five_member_mean/Baseline 1: TF-IDF Cosine",
+      "metric": "valid_mrr_at_5",
+      "previous": 0.45343999999999995,
+      "updated": 0.45343999999999995,
+      "delta": 0.0
+    },
+    {
+      "scope": "five_member_mean/Baseline 1: TF-IDF Cosine",
+      "metric": "test_mrr_at_5",
+      "previous": 0.49274000000000007,
+      "updated": 0.49274000000000007,
+      "delta": 0.0
+    },
+    {
+      "scope": "five_member_mean/Baseline 1: TF-IDF Cosine",
+      "metric": "valid_mrr_at_5_pos",
+      "previous": 0.96466,
+      "updated": 0.96466,
+      "delta": 0.0
+    },
+    {
+      "scope": "five_member_mean/Baseline 1: TF-IDF Cosine",
+      "metric": "test_mrr_at_5_pos",
+      "previous": 0.98464,
+      "updated": 0.98464,
+      "delta": 0.0
+    },
+    {
+      "scope": "five_member_mean/Baseline 1: TF-IDF Cosine",
+      "metric": "test_hit_at_1",
+      "previous": 0.9817,
+      "updated": 0.9817,
+      "delta": 0.0
+    },
+    {
+      "scope": "five_member_mean/Baseline 1: TF-IDF Cosine",
+      "metric": "test_hit_at_5",
+      "previous": 0.99032,
+      "updated": 0.99032,
+      "delta": 0.0
+    },
+    {
+      "scope": "five_member_mean/Baseline 1: TF-IDF Cosine",
+      "metric": "train_time_sec",
+      "previous": 0.0,
+      "updated": 0.0,
+      "delta": 0.0
+    },
+    {
+      "scope": "five_member_mean/Baseline 1: TF-IDF Cosine",
+      "metric": "inference_latency_ms",
+      "previous": 0.21749999999999997,
+      "updated": 0.21749999999999997,
+      "delta": 0.0
+    },
+    {
+      "scope": "five_member_mean/Baseline 1: TF-IDF Cosine",
+      "metric": "peak_ram_mb",
+      "previous": 2816.4,
+      "updated": 2816.4,
+      "delta": 0.0
+    },
+    {
+      "scope": "five_member_mean/Logistic Regression",
+      "metric": "candidate_recall_at_20",
+      "previous": 0.95272,
+      "updated": 0.95272,
+      "delta": 0.0
+    },
+    {
+      "scope": "five_member_mean/Logistic Regression",
+      "metric": "train_mrr_at_5",
+      "previous": 0.34916,
+      "updated": 0.34916,
+      "delta": 0.0
+    },
+    {
+      "scope": "five_member_mean/Logistic Regression",
+      "metric": "valid_mrr_at_5",
+      "previous": 0.47186000000000006,
+      "updated": 0.47186000000000006,
+      "delta": 0.0
+    },
+    {
+      "scope": "five_member_mean/Logistic Regression",
+      "metric": "test_mrr_at_5",
+      "previous": 0.50156,
+      "updated": 0.50156,
+      "delta": 0.0
+    },
+    {
+      "scope": "five_member_mean/Logistic Regression",
+      "metric": "valid_mrr_at_5_pos",
+      "previous": 1.0,
+      "updated": 1.0,
+      "delta": 0.0
+    },
+    {
+      "scope": "five_member_mean/Logistic Regression",
+      "metric": "test_mrr_at_5_pos",
+      "previous": 1.0,
+      "updated": 1.0,
+      "delta": 0.0
+    },
+    {
+      "scope": "five_member_mean/Logistic Regression",
+      "metric": "test_hit_at_1",
+      "previous": 1.0,
+      "updated": 1.0,
+      "delta": 0.0
+    },
+    {
+      "scope": "five_member_mean/Logistic Regression",
+      "metric": "test_hit_at_5",
+      "previous": 1.0,
+      "updated": 1.0,
+      "delta": 0.0
+    },
+    {
+      "scope": "five_member_mean/Logistic Regression",
+      "metric": "train_time_sec",
+      "previous": 4.3517600000000005,
+      "updated": 4.3517600000000005,
+      "delta": 0.0
+    },
+    {
+      "scope": "five_member_mean/Logistic Regression",
+      "metric": "inference_latency_ms",
+      "previous": 0.25822,
+      "updated": 0.25822,
+      "delta": 0.0
+    },
+    {
+      "scope": "five_member_mean/Logistic Regression",
+      "metric": "peak_ram_mb",
+      "previous": 2827.7419999999997,
+      "updated": 2827.7419999999997,
+      "delta": 0.0
+    },
+    {
+      "scope": "five_member_mean/Random Forest",
+      "metric": "candidate_recall_at_20",
+      "previous": 0.95272,
+      "updated": 0.95272,
+      "delta": 0.0
+    },
+    {
+      "scope": "five_member_mean/Random Forest",
+      "metric": "train_mrr_at_5",
+      "previous": 0.34916,
+      "updated": 0.34916,
+      "delta": 0.0
+    },
+    {
+      "scope": "five_member_mean/Random Forest",
+      "metric": "valid_mrr_at_5",
+      "previous": 0.47186000000000006,
+      "updated": 0.47186000000000006,
+      "delta": 0.0
+    },
+    {
+      "scope": "five_member_mean/Random Forest",
+      "metric": "test_mrr_at_5",
+      "previous": 0.50156,
+      "updated": 0.50156,
+      "delta": 0.0
+    },
+    {
+      "scope": "five_member_mean/Random Forest",
+      "metric": "valid_mrr_at_5_pos",
+      "previous": 1.0,
+      "updated": 1.0,
+      "delta": 0.0
+    },
+    {
+      "scope": "five_member_mean/Random Forest",
+      "metric": "test_mrr_at_5_pos",
+      "previous": 1.0,
+      "updated": 1.0,
+      "delta": 0.0
+    },
+    {
+      "scope": "five_member_mean/Random Forest",
+      "metric": "test_hit_at_1",
+      "previous": 1.0,
+      "updated": 1.0,
+      "delta": 0.0
+    },
+    {
+      "scope": "five_member_mean/Random Forest",
+      "metric": "test_hit_at_5",
+      "previous": 1.0,
+      "updated": 1.0,
+      "delta": 0.0
+    },
+    {
+      "scope": "five_member_mean/Random Forest",
+      "metric": "train_time_sec",
+      "previous": 175.85816,
+      "updated": 175.85816,
+      "delta": 0.0
+    },
+    {
+      "scope": "five_member_mean/Random Forest",
+      "metric": "inference_latency_ms",
+      "previous": 0.36066000000000004,
+      "updated": 0.36066000000000004,
+      "delta": 0.0
+    },
+    {
+      "scope": "five_member_mean/Random Forest",
+      "metric": "peak_ram_mb",
+      "previous": 2932.358,
+      "updated": 2932.358,
+      "delta": 0.0
+    },
+    {
+      "scope": "five_member_mean/LightGBM",
+      "metric": "candidate_recall_at_20",
+      "previous": 0.95272,
+      "updated": 0.95272,
+      "delta": 0.0
+    },
+    {
+      "scope": "five_member_mean/LightGBM",
+      "metric": "train_mrr_at_5",
+      "previous": 0.34922,
+      "updated": 0.34922,
+      "delta": 0.0
+    },
+    {
+      "scope": "five_member_mean/LightGBM",
+      "metric": "valid_mrr_at_5",
+      "previous": 0.47186000000000006,
+      "updated": 0.47186000000000006,
+      "delta": 0.0
+    },
+    {
+      "scope": "five_member_mean/LightGBM",
+      "metric": "test_mrr_at_5",
+      "previous": 0.50156,
+      "updated": 0.50156,
+      "delta": 0.0
+    },
+    {
+      "scope": "five_member_mean/LightGBM",
+      "metric": "valid_mrr_at_5_pos",
+      "previous": 1.0,
+      "updated": 1.0,
+      "delta": 0.0
+    },
+    {
+      "scope": "five_member_mean/LightGBM",
+      "metric": "test_mrr_at_5_pos",
+      "previous": 1.0,
+      "updated": 1.0,
+      "delta": 0.0
+    },
+    {
+      "scope": "five_member_mean/LightGBM",
+      "metric": "test_hit_at_1",
+      "previous": 1.0,
+      "updated": 1.0,
+      "delta": 0.0
+    },
+    {
+      "scope": "five_member_mean/LightGBM",
+      "metric": "test_hit_at_5",
+      "previous": 1.0,
+      "updated": 1.0,
+      "delta": 0.0
+    },
+    {
+      "scope": "five_member_mean/LightGBM",
+      "metric": "train_time_sec",
+      "previous": 17.47708,
+      "updated": 17.47708,
+      "delta": 0.0
+    },
+    {
+      "scope": "five_member_mean/LightGBM",
+      "metric": "inference_latency_ms",
+      "previous": 0.42535999999999996,
+      "updated": 0.42535999999999996,
+      "delta": 0.0
+    },
+    {
+      "scope": "five_member_mean/LightGBM",
+      "metric": "peak_ram_mb",
+      "previous": 2940.8019999999997,
+      "updated": 2940.8019999999997,
+      "delta": 0.0
+    },
+    {
+      "scope": "ablation/Full (14 đặc trưng)",
+      "metric": "Số features",
+      "previous": 14,
+      "updated": 14,
+      "delta": 0.0
+    },
+    {
+      "scope": "ablation/Full (14 đặc trưng)",
+      "metric": "Test MRR@5_pos (All)",
+      "previous": 1.0,
+      "updated": 1.0,
+      "delta": 0.0
+    },
+    {
+      "scope": "ablation/Full (14 đặc trưng)",
+      "metric": "Test Hit@1_pos (All)",
+      "previous": 1.0,
+      "updated": 1.0,
+      "delta": 0.0
+    },
+    {
+      "scope": "ablation/Full (14 đặc trưng)",
+      "metric": "Test MRR@5_pos (Manual)",
+      "previous": 1.0,
+      "updated": 1.0,
+      "delta": 0.0
+    },
+    {
+      "scope": "ablation/Full (14 đặc trưng)",
+      "metric": "Test MRR@5_pos (Auto)",
+      "previous": 1.0,
+      "updated": 1.0,
+      "delta": 0.0
+    },
+    {
+      "scope": "ablation/Bỏ arxiv_id_exact_match (13 đặc trưng)",
+      "metric": "Số features",
+      "previous": 13,
+      "updated": 13,
+      "delta": 0.0
+    },
+    {
+      "scope": "ablation/Bỏ arxiv_id_exact_match (13 đặc trưng)",
+      "metric": "Test MRR@5_pos (All)",
+      "previous": 0.9936440677966102,
+      "updated": 0.9865819209039548,
+      "delta": -0.007062146892655385
+    },
+    {
+      "scope": "ablation/Bỏ arxiv_id_exact_match (13 đặc trưng)",
+      "metric": "Test Hit@1_pos (All)",
+      "previous": 0.9915254237288136,
+      "updated": 0.9830508474576272,
+      "delta": -0.008474576271186418
+    },
+    {
+      "scope": "ablation/Bỏ arxiv_id_exact_match (13 đặc trưng)",
+      "metric": "Test MRR@5_pos (Manual)",
+      "previous": 0.9870689655172413,
+      "updated": 0.9870689655172413,
+      "delta": 0.0
+    },
+    {
+      "scope": "ablation/Bỏ arxiv_id_exact_match (13 đặc trưng)",
+      "metric": "Test MRR@5_pos (Auto)",
+      "previous": 1.0,
+      "updated": 0.986111111111111,
+      "delta": -0.01388888888888895
+    },
+    {
+      "scope": "ablation/Bỏ heuristic gán nhãn (bỏ arxiv_id + title_exact + title_seq)",
+      "metric": "Số features",
+      "previous": 11,
+      "updated": 11,
+      "delta": 0.0
+    },
+    {
+      "scope": "ablation/Bỏ heuristic gán nhãn (bỏ arxiv_id + title_exact + title_seq)",
+      "metric": "Test MRR@5_pos (All)",
+      "previous": 0.9936440677966102,
+      "updated": 0.989406779661017,
+      "delta": -0.004237288135593209
+    },
+    {
+      "scope": "ablation/Bỏ heuristic gán nhãn (bỏ arxiv_id + title_exact + title_seq)",
+      "metric": "Test Hit@1_pos (All)",
+      "previous": 0.9915254237288136,
+      "updated": 0.9872881355932204,
+      "delta": -0.004237288135593209
+    },
+    {
+      "scope": "ablation/Bỏ heuristic gán nhãn (bỏ arxiv_id + title_exact + title_seq)",
+      "metric": "Test MRR@5_pos (Manual)",
+      "previous": 0.9870689655172413,
+      "updated": 0.9870689655172413,
+      "delta": 0.0
+    },
+    {
+      "scope": "ablation/Bỏ heuristic gán nhãn (bỏ arxiv_id + title_exact + title_seq)",
+      "metric": "Test MRR@5_pos (Auto)",
+      "previous": 1.0,
+      "updated": 0.9916666666666667,
+      "delta": -0.008333333333333304
+    },
+    {
+      "scope": "ablation/Chỉ Tác giả + Năm (5 đặc trưng)",
+      "metric": "Số features",
+      "previous": 5,
+      "updated": 5,
+      "delta": 0.0
+    },
+    {
+      "scope": "ablation/Chỉ Tác giả + Năm (5 đặc trưng)",
+      "metric": "Test MRR@5_pos (All)",
+      "previous": 0.9668079096045199,
+      "updated": 0.9668079096045199,
+      "delta": 0.0
+    },
+    {
+      "scope": "ablation/Chỉ Tác giả + Năm (5 đặc trưng)",
+      "metric": "Test Hit@1_pos (All)",
+      "previous": 0.940677966101695,
+      "updated": 0.940677966101695,
+      "delta": 0.0
+    },
+    {
+      "scope": "ablation/Chỉ Tác giả + Năm (5 đặc trưng)",
+      "metric": "Test MRR@5_pos (Manual)",
+      "previous": 0.9468390804597702,
+      "updated": 0.9468390804597702,
+      "delta": 0.0
+    },
+    {
+      "scope": "ablation/Chỉ Tác giả + Năm (5 đặc trưng)",
+      "metric": "Test MRR@5_pos (Auto)",
+      "previous": 0.9861111111111112,
+      "updated": 0.9861111111111112,
+      "delta": 0.0
+    },
+    {
+      "scope": "pairwise_auc",
+      "metric": "year_missing",
+      "previous": 0.49804425828990045,
+      "updated": 0.49804425828990045,
+      "delta": 0.0
+    },
+    {
+      "scope": "pairwise_auc",
+      "metric": "arxiv_id_exact_match",
+      "previous": 0.6929540202322619,
+      "updated": 0.7027176379095488,
+      "delta": 0.00976361767728684
+    },
+    {
+      "scope": "pairwise_auc",
+      "metric": "year_exact_match",
+      "previous": 0.7410127250897917,
+      "updated": 0.7410127250897917,
+      "delta": 0.0
+    },
+    {
+      "scope": "pairwise_auc",
+      "metric": "author_count_diff",
+      "previous": 0.8086486361093359,
+      "updated": 0.8086486361093359,
+      "delta": 0.0
+    },
+    {
+      "scope": "pairwise_auc",
+      "metric": "year_abs_diff",
+      "previous": 0.8302654572573617,
+      "updated": 0.8302654572573617,
+      "delta": 0.0
+    },
+    {
+      "scope": "pairwise_auc",
+      "metric": "title_len_ratio",
+      "previous": 0.8908214470974869,
+      "updated": 0.8908214470974869,
+      "delta": 0.0
+    },
+    {
+      "scope": "pairwise_auc",
+      "metric": "title_exact_norm",
+      "previous": 0.8995375128468653,
+      "updated": 0.8995375128468653,
+      "delta": 0.0
+    },
+    {
+      "scope": "pairwise_auc",
+      "metric": "title_char_ngram_cosine",
+      "previous": 0.9301607669408758,
+      "updated": 0.9302027331757963,
+      "delta": 4.196623492047635e-05
+    },
+    {
+      "scope": "pairwise_auc",
+      "metric": "title_seq_ratio",
+      "previous": 0.9305250034024547,
+      "updated": 0.9305250034024547,
+      "delta": 0.0
+    },
+    {
+      "scope": "pairwise_auc",
+      "metric": "title_word_tfidf_cosine",
+      "previous": 0.9409140983007631,
+      "updated": 0.940719939874591,
+      "delta": -0.00019415842617209744
+    },
+    {
+      "scope": "pairwise_auc",
+      "metric": "title_jaccard",
+      "previous": 0.9413293784022199,
+      "updated": 0.9413293784022199,
+      "delta": 0.0
+    },
+    {
+      "scope": "pairwise_auc",
+      "metric": "first_author_match",
+      "previous": 0.943175297983452,
+      "updated": 0.943175297983452,
+      "delta": 0.0
+    },
+    {
+      "scope": "pairwise_auc",
+      "metric": "title_in_ref_title",
+      "previous": 0.9459919619635927,
+      "updated": 0.9459919619635927,
+      "delta": 0.0
+    },
+    {
+      "scope": "pairwise_auc",
+      "metric": "author_surname_jaccard",
+      "previous": 0.9519664142714207,
+      "updated": 0.9519664142714207,
+      "delta": 0.0
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "status": "superseded diagnostic, not final results",
+  "max_iter": 500,
+  "warning": "/tmp/arxiv-eda-env/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 500 iteration(s) (status=1):\nSTOP: TOTAL NO. OF ITERATIONS REACHED LIMIT\n\nIncrease the number of iterations to improve the convergence (max_iter=500).\nYou might also want to scale the data as shown in:\n    https://scikit-learn.org/stable/modules/preprocessing.html\nPlease also refer to the documentation for alternative solver options:\n    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression\n  n_iter_i = _check_optimize_result(\n",
+  "reason": "Increase optimization iterations without changing feature scaling, C, class weights, score definitions or fitting on held-out data."
+}
