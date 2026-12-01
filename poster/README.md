@@ -1,34 +1,40 @@
-# A2 poster figures
+# A2 poster visualizations
 
-Work prepared on `feat/poster-visualizations`, based on local commit `daec0ed`, then published on `feat/poster-visualizations-review` at the user’s request. No PR write or merge. The Jupyter Book, source notebooks, and pipeline are unchanged. Existing unrelated working-tree changes were preserved.
+Revised on `feat/poster-visualizations-review`; no merge into `main`. Research pipelines and the Jupyter Book are untouched.
 
-Open [the contact sheet](figures/contact_sheet.png) to review all 13 redesigned figures. Seven priority figures are in `figures/priority/`; six supplementary figures are in `figures/optional/`. Each has a vector SVG and a transparent 450-DPI PNG. The paper-colored contact sheet is a review artifact, not a transparent poster asset.
+Review the [compact contact sheet](figures/contact_sheet_compact.png), [new figures including the line alternative](figures/contact_sheet.png), or [all 24 new and supplementary figures](figures/contact_sheet_all.png). The [redesign review](review/REPORT.md) explains each change, data scope, implementation evidence, and validation. The previous [statistical audit](review/INITIAL_REVIEW.md) is retained.
 
-Figures are 5.3 inches (134.62 mm) wide, intended for two columns on a portrait A2 sheet (420 × 594 mm), leaving room for margins and a gutter. Preserve the aspect ratio and place at approximately 135 mm wide or larger; shrinking to a three-column layout makes the notes too small. Titles use DejaVu Serif; labels use DejaVu Sans. SVG text is outlined to preserve typography when imported into Canva. Individual figures have transparent backgrounds: set the Canva page to `#F5F3EC`. Ink and fills use only the specified palette. Raster antialiasing adds blended edge tones.
+## Files and print use
 
-The designs use dot plots, hatched completeness bars, numerical result tables, and thin editorial rules. Exact near-ceiling comparisons use numerical tables to avoid misleading truncated bar lengths. Complete source precision remains in the input snapshots. The optional importance figure uses a clearly labeled symmetric log axis to retain both signs and the wide dynamic range.
+| Directory | Contents |
+|---|---|
+| `figures/priority/` | Seven redesigned poster figures, 01–07 |
+| `figures/alternatives/` | Figure 01b, the line-chart alternative |
+| `figures/additional/` | Corpus funnel (14), M2 hierarchy/deduplication (15), M3 matching architecture (16) |
+| `figures/supplementary/priority/` | Original seven full-detail figures, unchanged |
+| `figures/supplementary/optional/` | Original six supplementary analysis figures, unchanged |
+| `inputs/m2/`, `inputs/m3/` | Original frozen statistics and notes, unchanged |
+| `inputs/architecture.json` | Implementation contracts with exact Git commits, paths, function line ranges, and source hashes |
 
-Reproduce from the repository root:
+Every figure has a transparent SVG and PNG. Revised PNGs are **450 DPI** by default. At their native width of **5.6 inches / 142.24 mm**, titles are 17 pt, most labels are 11–13 pt, and short captions/schema text are at least 10 pt. This is larger than the previous 6.7–10 pt detail text. Use approximately 142 mm or greater in Canva; at 170 mm, a 10 pt note prints as approximately 12 pt. Maintain aspect ratio. Figures 15–16 are taller diagrams; select the panels needed for the poster rather than fitting every supplemental panel on the A2 sheet.
+
+Set the Canva paper to `#F5F3EC`. The assets retain transparency; only contact sheets are composited on the paper color. SVG text is outlined for consistent typography. The palette remains `#171717`, `#555555`, `#999999`, `#D8D4CA`, `#F5F3EC`. No saturated colors, gradients, or decorative imagery are used.
+
+## Reproduce and verify
+
+From the repository root:
 
 ```sh
 python -m venv /tmp/arxiv-poster-env
 /tmp/arxiv-poster-env/bin/pip install -r poster/requirements.txt
 /tmp/arxiv-poster-env/bin/python poster/generate.py
-# Optional: 300–600 DPI; isolated output directory
-/tmp/arxiv-poster-env/bin/python poster/generate.py --dpi 600 --output /tmp/poster-600
+/tmp/arxiv-poster-env/bin/python poster/verify.py
 ```
 
-The generator works from any current directory. It uses the noninteractive Agg backend and reads only the frozen JSON/CSV inputs. It validates count sums, cross-export equality, metric denominator identities, rank reconstruction, and M2 reduction/completeness calculations before rendering. It also checks text stays within the physical canvas, PNG transparency, and embedded raster DPI. No crawl, parse, label, model fit, or notebook execution occurs.
+The noninteractive generator works from any current directory. Optional `--dpi 300..600` and `--output /tmp/poster-preview` render the new figures to another directory. `verify.py --output /tmp/poster-preview` checks those outputs while still checking original assets in their archived location. The all-figures contact sheet is made when the output directory contains the supplementary archive; it is generated for the default location.
 
-[The review report](review/REPORT.md) records sources, limitations, and statistical findings. [The manifest](figures/manifest.json) lists the source fields, aggregation, derivations, dimensions, and input SHA-256 hashes for each output. All numerical sources are in `inputs/`, deliberately outside the repository's ignored `data/` directories.
+`generate.py` consumes frozen summaries and implementation contracts. `rendering.py` provides typography, flow nodes, connectors, layout checks, SVG/PNG exports, and contact sheets. `verify.py` independently checks source values, input/archive hashes, and output formats. `figures/manifest.json` records full-precision plotted values, source fields, evaluation scope, physical dimensions, and source hashes; `figures/validation.json` records per-figure font sizes and layout results.
 
-Added files:
+`generate_supplementary.py` and `supplementary.mplstyle` retain the original full-detail rendering workflow. Its default output is `figures/supplementary/`; ordinary generation does not overwrite the archive. Explicitly regenerating those originals changes export metadata and may invalidate their preservation hashes, so use an alternate `--output` for experimentation.
 
-- `generate.py`, `newspaper.mplstyle`, `requirements.txt`, this README.
-- `inputs/m2/`: five unmodified M2 JSON/CSV exports copied from PR #16's exact head.
-- `inputs/m3/`: seven CSV files, `m3_summary.json`, and the two original Markdown notes copied from `m3_poster.zip` without changing their bytes.
-- `review/pr16.json`, `review/provenance.json`, `review/REPORT.md`.
-- `figures/priority/`: 7 SVG/PNG pairs; `figures/optional/`: 6 SVG/PNG pairs.
-- `figures/contact_sheet.png`, `figures/manifest.json`.
-
-The supplied ZIP and pre-existing local files were not modified. Input notes retain their original wording; the review report explains claims that cannot be established from the summaries.
+No crawling, parsing, labeling, vectorization, model fitting, or notebook execution is performed. The implementation diagrams describe existing code; they do not execute it. Missing original histogram data and unresolved statistical provenance limits are documented in the review reports.

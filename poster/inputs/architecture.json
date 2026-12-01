@@ -1,0 +1,365 @@
+{
+  "base_review_commit": "5aab6b657881c22a87c6bf3a6d68e59b53b6f6f8",
+  "sources": [
+    {
+      "commit": "daec0edd9d078b9df7ee6a258db014e04c83ab29",
+      "path": "src/deduplicator.py",
+      "sha256": "755c4c663fa598209ba05b8a1998008676092529d7196523c62f71b93cf85ed6",
+      "functions": {
+        "_records": {
+          "start": 29,
+          "end": 37
+        },
+        "_missing": {
+          "start": 40,
+          "end": 50
+        },
+        "_string": {
+          "start": 53,
+          "end": 55
+        },
+        "_version": {
+          "start": 58,
+          "end": 69
+        },
+        "_version_key": {
+          "start": 72,
+          "end": 75
+        },
+        "_authors": {
+          "start": 78,
+          "end": 84
+        },
+        "_hashable": {
+          "start": 87,
+          "end": 98
+        },
+        "_json_size": {
+          "start": 101,
+          "end": 106
+        },
+        "_empty_outputs": {
+          "start": 109,
+          "end": 115
+        },
+        "_merge_value": {
+          "start": 118,
+          "end": 134
+        },
+        "deduplicate_paper": {
+          "start": 137,
+          "end": 257
+        }
+      }
+    },
+    {
+      "commit": "daec0edd9d078b9df7ee6a258db014e04c83ab29",
+      "path": "src/parser_module/hierarchy_builder.py",
+      "sha256": "c2b6c6b71df0fd810d983626447a113de108a711137e269c792dbd31c94d7a47",
+      "functions": {
+        "HierarchyNode": {
+          "start": 47,
+          "end": 74
+        },
+        "LaTeXHierarchyTree": {
+          "start": 78,
+          "end": 130
+        },
+        "_extract_environment": {
+          "start": 133,
+          "end": 154
+        },
+        "_extract_brace_arg": {
+          "start": 157,
+          "end": 176
+        },
+        "_clean_caption": {
+          "start": 179,
+          "end": 185
+        },
+        "HierarchyBuilder": {
+          "start": 188,
+          "end": 419
+        },
+        "parse_latex_to_hierarchy": {
+          "start": 422,
+          "end": 429
+        },
+        "is_leaf": {
+          "start": 56,
+          "end": 57
+        },
+        "iter_nodes": {
+          "start": 59,
+          "end": 63
+        },
+        "to_dict": {
+          "start": 100,
+          "end": 105
+        },
+        "flatten_nodes": {
+          "start": 84,
+          "end": 86
+        },
+        "get_max_depth": {
+          "start": 88,
+          "end": 94
+        },
+        "raw_elements_count": {
+          "start": 96,
+          "end": 98
+        },
+        "to_elements_table": {
+          "start": 107,
+          "end": 117
+        },
+        "to_hierarchy_table": {
+          "start": 119,
+          "end": 130
+        },
+        "__init__": {
+          "start": 191,
+          "end": 196
+        },
+        "_next_id": {
+          "start": 198,
+          "end": 209
+        },
+        "_parse_items_in_list": {
+          "start": 211,
+          "end": 237
+        },
+        "build_tree": {
+          "start": 239,
+          "end": 419
+        },
+        "_depth": {
+          "start": 90,
+          "end": 93
+        },
+        "current_parent": {
+          "start": 281,
+          "end": 282
+        }
+      }
+    },
+    {
+      "commit": "daec0edd9d078b9df7ee6a258db014e04c83ab29",
+      "path": "src/scripts/run_m2_pipeline.py",
+      "sha256": "5b368243a5520531337198a6344447339ac94ebc283a689ae91e37e5abcaa372",
+      "functions": {
+        "process_single_paper": {
+          "start": 57,
+          "end": 98
+        },
+        "_make_error_result": {
+          "start": 101,
+          "end": 140
+        },
+        "_append_or_write_csv": {
+          "start": 143,
+          "end": 153
+        },
+        "find_paper_folders": {
+          "start": 156,
+          "end": 196
+        },
+        "run_m2_pipeline": {
+          "start": 199,
+          "end": 603
+        },
+        "_flush_batch": {
+          "start": 284,
+          "end": 332
+        },
+        "_notify": {
+          "start": 336,
+          "end": 363
+        },
+        "_submit_next": {
+          "start": 425,
+          "end": 442
+        }
+      }
+    },
+    {
+      "commit": "46fbf461a46e6c77bb702392c950ad2c12cd5903",
+      "path": "src/matching_module/features.py",
+      "sha256": "8e446f581bb122363060f2cbdf6ed3bc8b3d42bf0643491eaac2687148fc2fc0",
+      "functions": {
+        "extract_hierarchy_citation_features": {
+          "start": 43,
+          "end": 101
+        },
+        "_jaccard": {
+          "start": 104,
+          "end": 108
+        },
+        "build_candidate_pairs": {
+          "start": 111,
+          "end": 251
+        }
+      }
+    },
+    {
+      "commit": "46fbf461a46e6c77bb702392c950ad2c12cd5903",
+      "path": "src/matching_module/labelling.py",
+      "sha256": "3466f09fab1542f90d77335592abae1c5b11a5758c47f231598a6d8a1e394d6c",
+      "functions": {
+        "_jaccard": {
+          "start": 21,
+          "end": 25
+        },
+        "_heuristic_match_entry": {
+          "start": 28,
+          "end": 84
+        },
+        "_prepare_ref_index": {
+          "start": 87,
+          "end": 100
+        },
+        "build_manual_seed_labels": {
+          "start": 103,
+          "end": 146
+        },
+        "load_manual_labels": {
+          "start": 149,
+          "end": 157
+        },
+        "auto_label_publications": {
+          "start": 160,
+          "end": 195
+        },
+        "validate_labelling_requirements": {
+          "start": 198,
+          "end": 232
+        }
+      }
+    },
+    {
+      "commit": "46fbf461a46e6c77bb702392c950ad2c12cd5903",
+      "path": "src/matching_module/model.py",
+      "sha256": "793aa13d24712ca0fab8ccd5255b353a1e28f1a7e16dcee20486b6b7cbbda378",
+      "functions": {
+        "split_publications": {
+          "start": 19,
+          "end": 47
+        },
+        "compute_mrr_at_5": {
+          "start": 50,
+          "end": 93
+        },
+        "evaluate_predictions": {
+          "start": 96,
+          "end": 102
+        },
+        "compute_candidate_recall_at_k": {
+          "start": 105,
+          "end": 126
+        },
+        "_rank_top_5": {
+          "start": 129,
+          "end": 161
+        },
+        "_build_model_registry": {
+          "start": 164,
+          "end": 199
+        },
+        "train_and_rank": {
+          "start": 202,
+          "end": 321
+        }
+      }
+    },
+    {
+      "commit": "46fbf461a46e6c77bb702392c950ad2c12cd5903",
+      "path": "src/matching_module/exporter.py",
+      "sha256": "219d850ccd61ca92ab4578ef6a3fa12c6efd1d6db8a8750f649f5087b5ab53b7",
+      "functions": {
+        "export_predictions_parquet": {
+          "start": 37,
+          "end": 59
+        },
+        "build_hf_dataset_card": {
+          "start": 62,
+          "end": 81
+        },
+        "prepare_hf_dataset_dir": {
+          "start": 84,
+          "end": 101
+        }
+      }
+    },
+    {
+      "commit": "46fbf461a46e6c77bb702392c950ad2c12cd5903",
+      "path": "src/scripts/run_m3_pipeline.py",
+      "sha256": "5258f1cc20b3ebdbcb615510aa44c1f87ebbf332dc9e3a1143d52ad539138800",
+      "functions": {
+        "run_m3_pipeline": {
+          "start": 42,
+          "end": 213
+        },
+        "main": {
+          "start": 216,
+          "end": 236
+        }
+      }
+    }
+  ],
+  "m2": {
+    "ELEMENT_COLUMNS": [
+      "element_id",
+      "arxiv_id",
+      "kind",
+      "content"
+    ],
+    "HIERARCHY_COLUMNS": [
+      "arxiv_id",
+      "version",
+      "element_id",
+      "parent_id"
+    ],
+    "BIBTEX_COLUMNS": [
+      "arxiv_id",
+      "citation_key",
+      "entry_type",
+      "title",
+      "authors",
+      "year",
+      "doi",
+      "journal",
+      "url"
+    ]
+  },
+  "m3": {
+    "FEATURE_COLUMNS": [
+      "arxiv_id_exact_match",
+      "title_exact_norm",
+      "title_jaccard",
+      "title_char_ngram_cosine",
+      "title_word_tfidf_cosine",
+      "title_seq_ratio",
+      "title_len_ratio",
+      "title_in_ref_title",
+      "author_surname_jaccard",
+      "first_author_match",
+      "author_count_diff",
+      "year_exact_match",
+      "year_abs_diff",
+      "year_missing",
+      "citation_count_in_paper",
+      "cited_in_intro_or_related"
+    ],
+    "PREDICTION_COLUMNS": [
+      "arxiv_id",
+      "partition",
+      "citation_key",
+      "groundtruth_arxiv_id",
+      "cand_1",
+      "cand_2",
+      "cand_3",
+      "cand_4",
+      "cand_5"
+    ]
+  }
+}

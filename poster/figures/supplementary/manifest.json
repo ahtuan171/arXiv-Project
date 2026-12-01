@@ -1,0 +1,286 @@
+{
+  "palette": {
+    "ink": "#171717",
+    "secondary": "#555555",
+    "gray": "#999999",
+    "fill": "#D8D4CA",
+    "paper": "#F5F3EC"
+  },
+  "m2_pr": 16,
+  "m2_commit": "6b4b0ecf6618eb2a8d94a57e53d8dc42dfad5f15",
+  "inputs_sha256": {
+    "inputs/m2/m2_benchmark_per_member.csv": "b964bb0845c612db74f71567ed36fe0870d98b53b4b434015e02b220a5e9a3b8",
+    "inputs/m2/m2_bib_source_by_range.csv": "8db918d86e88633b23591039b3eb32a4d2d703cc2b702b3f347024d4588cac1b",
+    "inputs/m2/m2_dedup_by_versions.csv": "f70e614650d1e2eb3542e29bd1c787a40c7d19813712d74c9b578b96f62d8682",
+    "inputs/m2/m2_parse_status_by_range.csv": "0cbe3c93384502bb956e5b524cf6490318c5de4d6fdde8ca236b611549fb4dfd",
+    "inputs/m2/m2_summary.json": "3433cb26984e313475a32e65bc8fa127621d02196e9fde6c88de396025a3a770",
+    "inputs/m3/ablation_study.csv": "d347a40b8becaf37ba56f7b687753a17446be2a18e77122dfacde5b88ce97a8a",
+    "inputs/m3/error_factors.csv": "b091d39517f3e6ed09f80dec73155bbfbe0206fa395ad4e53210a87fec6bb08c",
+    "inputs/m3/feature_auc.csv": "9cecaecd045864cfac7db220ea465f721fd3811f7175376ebe7b70b714c7bbb9",
+    "inputs/m3/feature_importance_5members.csv": "d56d5307ccfd6554a9795c610d6492a4d1771cc1d92fb4f1c9f879af93e00f72",
+    "inputs/m3/m3_summary.json": "b80288dc70a49a0017ee9f458be437f9d896c196b02fb3420fefb929eaad1a26",
+    "inputs/m3/metrics_by_partition.csv": "5e677bd2b771a209d504446620f9492e55dd0742c5a8370e11de5d454600083a",
+    "inputs/m3/metrics_manual_vs_auto.csv": "439979d31007e1e21c3a9395d033d579d6485c10278666c1ce8fa19ed6667022",
+    "inputs/m3/model_benchmark_5members_mean.csv": "d86bbfdecb0672460bec6893f0bbc2f61708b2157ee2bc87a4276dd8e5df2290",
+    "inputs/m3/poster_numbers.md": "1393e7eab5f279036a915291d33392089fbe053f5b754fdba3890acc2f4d898b",
+    "inputs/m3/poster_qa_guide.md": "6db8dfc4984f0523ae5cb6c44ecdeaa2dfe5a6090bce9cbbb702d90db7dea1f8"
+  },
+  "figures": [
+    {
+      "name": "01_m2_dedup",
+      "directory": "priority",
+      "sources": [
+        "m2/m2_dedup_by_versions.csv",
+        "m2/m2_summary.json"
+      ],
+      "fields": [
+        "el_reduction_pct",
+        "bib_reduction_pct",
+        "papers",
+        "m2_metrics"
+      ],
+      "evaluation": "Successful deduplication; grouped by total_tex_versions",
+      "derivation": null,
+      "inches": [
+        5.3,
+        3.65
+      ],
+      "dpi": 450
+    },
+    {
+      "name": "02_m2_completeness",
+      "directory": "priority",
+      "sources": [
+        "m2/m2_summary.json"
+      ],
+      "fields": [
+        "bibtex_parquet_audit.field_completeness",
+        "bibtex_parquet_audit.total_entries"
+      ],
+      "evaluation": "All five audited M2 bibliography exports",
+      "derivation": null,
+      "inches": [
+        5.3,
+        3.65
+      ],
+      "dpi": 450
+    },
+    {
+      "name": "03_m3_labeling_split",
+      "directory": "priority",
+      "sources": [
+        "m3/m3_summary.json",
+        "m3/metrics_by_partition.csv"
+      ],
+      "fields": [
+        "labelling_quota_summary",
+        "publications",
+        "entries",
+        "positive_entries",
+        "no_groundtruth"
+      ],
+      "evaluation": "Pooled dataset; manual / auto-verified label provenance",
+      "derivation": null,
+      "inches": [
+        5.3,
+        4.0
+      ],
+      "dpi": 450
+    },
+    {
+      "name": "04_m3_feature_auc",
+      "directory": "priority",
+      "sources": [
+        "m3/feature_auc.csv"
+      ],
+      "fields": [
+        "roc_auc"
+      ],
+      "evaluation": "Pairwise AUC on original sampled mixed-partition pool; direction preserved",
+      "derivation": null,
+      "inches": [
+        5.3,
+        5.7
+      ],
+      "dpi": 450
+    },
+    {
+      "name": "05_m3_models_efficiency",
+      "directory": "priority",
+      "sources": [
+        "m3/model_benchmark_5members_mean.csv"
+      ],
+      "fields": [
+        "test_mrr_at_5",
+        "test_mrr_at_5_pos",
+        "train_time_sec"
+      ],
+      "evaluation": "Unweighted arithmetic mean across five independent member runs",
+      "derivation": null,
+      "inches": [
+        5.3,
+        4.65
+      ],
+      "dpi": 450
+    },
+    {
+      "name": "06_m3_final_pooled_test",
+      "directory": "priority",
+      "sources": [
+        "m3/metrics_by_partition.csv"
+      ],
+      "fields": [
+        "test.MRR@5_all",
+        "test.MRR@5_pos",
+        "test.entries",
+        "test.positive_entries"
+      ],
+      "evaluation": "Pooled final predictions; no GT contributes zero only in all-entry metric",
+      "derivation": null,
+      "inches": [
+        5.3,
+        3.65
+      ],
+      "dpi": 450
+    },
+    {
+      "name": "07_m3_ablation",
+      "directory": "priority",
+      "sources": [
+        "m3/ablation_study.csv"
+      ],
+      "fields": [
+        "C\u1ea5u h\u00ecnh Ablation",
+        "S\u1ed1 features",
+        "Test MRR@5_pos (All)",
+        "Test Hit@1_pos (All)",
+        "Test MRR@5_pos (Manual)",
+        "Test MRR@5_pos (Auto)"
+      ],
+      "evaluation": "Original pooled sampled-pair ablation; positive-only All / Manual / Auto",
+      "derivation": null,
+      "inches": [
+        5.3,
+        4.05
+      ],
+      "dpi": 450
+    },
+    {
+      "name": "08_m3_partition_mrr",
+      "directory": "optional",
+      "sources": [
+        "m3/metrics_by_partition.csv"
+      ],
+      "fields": [
+        "MRR@5_all",
+        "MRR@5_pos"
+      ],
+      "evaluation": "Pooled entries within each partition; ALL pools all three",
+      "derivation": null,
+      "inches": [
+        5.3,
+        3.6
+      ],
+      "dpi": 450
+    },
+    {
+      "name": "09_m3_label_source_mrr",
+      "directory": "optional",
+      "sources": [
+        "m3/metrics_manual_vs_auto.csv"
+      ],
+      "fields": [
+        "MRR@5_all",
+        "MRR@5_pos"
+      ],
+      "evaluation": "Pooled per partition and provenance",
+      "derivation": null,
+      "inches": [
+        5.3,
+        4.0
+      ],
+      "dpi": 450
+    },
+    {
+      "name": "10_m3_rank_outcomes",
+      "directory": "optional",
+      "sources": [
+        "m3/metrics_by_partition.csv",
+        "m3/error_factors.csv"
+      ],
+      "fields": [
+        "positive_entries",
+        "no_groundtruth",
+        "Hit@1_pos",
+        "Hit@3_pos",
+        "Hit@5_pos",
+        "MRR@5_pos"
+      ],
+      "evaluation": "Pooled rank outcomes",
+      "derivation": "non1 = round(n_positive * (1 - Hit@1_pos)); reciprocal-rank deficit = non1/2 and Hit@3=1 imply rank 2; other positives rank 1",
+      "inches": [
+        5.3,
+        3.95
+      ],
+      "dpi": 450
+    },
+    {
+      "name": "11_m3_feature_importance",
+      "directory": "optional",
+      "sources": [
+        "m3/feature_importance_5members.csv"
+      ],
+      "fields": [
+        "importance_mean",
+        "importance_std_across_members",
+        "members_present"
+      ],
+      "evaluation": "Five-member permutation importance, mean \u00b1 SD; not normalized shares",
+      "derivation": null,
+      "inches": [
+        5.3,
+        6.4
+      ],
+      "dpi": 450
+    },
+    {
+      "name": "12_m3_error_factors",
+      "directory": "optional",
+      "sources": [
+        "m3/error_factors.csv"
+      ],
+      "fields": [
+        "factor",
+        "value",
+        "n",
+        "non_rank1_count",
+        "non_rank1_per_10k"
+      ],
+      "evaluation": "All-partition positive-only overlapping factor strata",
+      "derivation": null,
+      "inches": [
+        5.3,
+        5.3
+      ],
+      "dpi": 450
+    },
+    {
+      "name": "13_m3_system_efficiency",
+      "directory": "optional",
+      "sources": [
+        "m3/m3_summary.json"
+      ],
+      "fields": [
+        "system_benchmark_summary"
+      ],
+      "evaluation": "Five independent member runs summed",
+      "derivation": null,
+      "inches": [
+        5.3,
+        3.8
+      ],
+      "dpi": 450
+    }
+  ],
+  "validation": "passed"
+}

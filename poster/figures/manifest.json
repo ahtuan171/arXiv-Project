@@ -6,9 +6,474 @@
     "fill": "#D8D4CA",
     "paper": "#F5F3EC"
   },
-  "m2_pr": 16,
-  "m2_commit": "6b4b0ecf6618eb2a8d94a57e53d8dc42dfad5f15",
+  "figures": [
+    {
+      "name": "01_m2_dedup",
+      "directory": "priority",
+      "sources": [
+        "m2/m2_dedup_by_versions.csv",
+        "m2/m2_summary.json"
+      ],
+      "fields": [
+        "el_reduction_pct",
+        "bib_reduction_pct",
+        "papers"
+      ],
+      "evaluation": "Successful deduplication; grouped by total_tex_versions",
+      "values": {
+        "element_percent": [
+          4.2,
+          38.54,
+          52.07,
+          62.27
+        ],
+        "bibliography_percent": [
+          4.23,
+          48.3,
+          63.3,
+          73.94
+        ],
+        "papers": [
+          12508,
+          6646,
+          2371,
+          1113
+        ]
+      },
+      "design": "Grouped horizontal bars; zero baseline; solid and hatch",
+      "inches": [
+        5.6,
+        4.35
+      ],
+      "dpi": 450
+    },
+    {
+      "name": "01b_m2_dedup_line",
+      "directory": "alternatives",
+      "sources": [
+        "m2/m2_dedup_by_versions.csv"
+      ],
+      "fields": [
+        "el_reduction_pct",
+        "bib_reduction_pct"
+      ],
+      "evaluation": "Same values and denominators as grouped bars",
+      "values": {
+        "element_percent": [
+          4.2,
+          38.54,
+          52.07,
+          62.27
+        ],
+        "bibliography_percent": [
+          4.23,
+          48.3,
+          63.3,
+          73.94
+        ],
+        "papers": [
+          12508,
+          6646,
+          2371,
+          1113
+        ]
+      },
+      "design": "Ordered-category line comparison; 4+ is a bin",
+      "inches": [
+        5.6,
+        4.0
+      ],
+      "dpi": 450
+    },
+    {
+      "name": "02_m2_completeness",
+      "directory": "priority",
+      "sources": [
+        "m2/m2_summary.json"
+      ],
+      "fields": [
+        "bibtex_parquet_audit.field_completeness",
+        "bibtex_parquet_audit.total_entries"
+      ],
+      "evaluation": "All five M2 bibliography exports",
+      "values": {
+        "populated_percent": [
+          99.73,
+          98.66,
+          98.53,
+          92.21,
+          34.55,
+          33.29
+        ],
+        "entries": 1276940
+      },
+      "design": "Horizontal bars with separate aligned percentage column",
+      "inches": [
+        5.6,
+        3.7
+      ],
+      "dpi": 450
+    },
+    {
+      "name": "03_m3_labeling_split",
+      "directory": "priority",
+      "sources": [
+        "m3/m3_summary.json",
+        "m3/metrics_by_partition.csv",
+        "m3/metrics_manual_vs_auto.csv"
+      ],
+      "fields": [
+        "labelling_quota_summary",
+        "publications",
+        "entries",
+        "positive_entries",
+        "no_groundtruth"
+      ],
+      "evaluation": "Pooled corpus; publication split; label-source categories",
+      "values": {
+        "manual_papers": 25,
+        "automatic_papers": 3070,
+        "manual_entries": 1058,
+        "automatic_entries": 163872,
+        "split": {
+          "train": {
+            "papers": 3075,
+            "manual": 15,
+            "automatic": 3060
+          },
+          "valid": {
+            "papers": 10,
+            "manual": 5,
+            "automatic": 5
+          },
+          "test": {
+            "papers": 10,
+            "manual": 5,
+            "automatic": 5
+          }
+        },
+        "with_gt": 56245,
+        "without_gt": 108685
+      },
+      "design": "Counted flow diagram plus proportional stacked entry bar",
+      "inches": [
+        5.6,
+        5.35
+      ],
+      "dpi": 450
+    },
+    {
+      "name": "04_m3_feature_auc",
+      "directory": "priority",
+      "sources": [
+        "m3/feature_auc.csv"
+      ],
+      "fields": [
+        "roc_auc"
+      ],
+      "evaluation": "Sampled mixed-partition pair pool; negated lower-is-better scores",
+      "values": {
+        "features": [
+          "author_surname_jaccard",
+          "title_in_ref_title",
+          "first_author_match",
+          "title_jaccard",
+          "title_word_tfidf_cosine",
+          "title_seq_ratio",
+          "title_char_ngram_cosine",
+          "title_exact_norm",
+          "title_len_ratio",
+          "year_abs_diff",
+          "author_count_diff",
+          "year_exact_match",
+          "arxiv_id_exact_match",
+          "year_missing"
+        ],
+        "roc_auc": [
+          0.9519664142714207,
+          0.9459919619635927,
+          0.943175297983452,
+          0.9413293784022199,
+          0.9409140983007631,
+          0.9305250034024547,
+          0.9301607669408758,
+          0.8995375128468653,
+          0.8908214470974869,
+          0.8302654572573617,
+          0.8086486361093359,
+          0.7410127250897917,
+          0.6929540202322619,
+          0.49804425828990045
+        ]
+      },
+      "design": "Ranked lollipops rooted at chance, including below-chance value",
+      "inches": [
+        5.6,
+        5.65
+      ],
+      "dpi": 450
+    },
+    {
+      "name": "05_m3_models_efficiency",
+      "directory": "priority",
+      "sources": [
+        "m3/model_benchmark_5members_mean.csv"
+      ],
+      "fields": [
+        "test_mrr_at_5",
+        "test_mrr_at_5_pos",
+        "train_time_sec"
+      ],
+      "evaluation": "Five-member unweighted arithmetic means",
+      "values": {
+        "models": [
+          "Baseline 1: TF-IDF Cosine",
+          "Logistic Regression",
+          "Random Forest",
+          "LightGBM"
+        ],
+        "seconds": [
+          0.0,
+          4.3517600000000005,
+          175.85816,
+          17.47708
+        ],
+        "test_all": [
+          0.49274000000000007,
+          0.50156,
+          0.50156,
+          0.50156
+        ],
+        "test_positive": [
+          0.98464,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "design": "Training bars with exact test-score annotations; LR in solid ink",
+      "inches": [
+        5.6,
+        4.5
+      ],
+      "dpi": 450
+    },
+    {
+      "name": "06_m3_final_pooled_test",
+      "directory": "priority",
+      "sources": [
+        "m3/metrics_by_partition.csv"
+      ],
+      "fields": [
+        "test.MRR@5_all",
+        "test.MRR@5_pos",
+        "test.entries",
+        "test.positive_entries",
+        "test.no_groundtruth"
+      ],
+      "evaluation": "Pooled final test predictions, all-entry versus positive-only denominators",
+      "values": {
+        "all_mrr": 0.5,
+        "positive_mrr": 1.0,
+        "entries": 472,
+        "positive": 236,
+        "no_gt": 236
+      },
+      "design": "Prominent MRR headlines plus composition donut, not accuracy donut",
+      "inches": [
+        5.6,
+        3.9
+      ],
+      "dpi": 450
+    },
+    {
+      "name": "07_m3_ablation",
+      "directory": "priority",
+      "sources": [
+        "m3/ablation_study.csv",
+        "m3/metrics_manual_vs_auto.csv"
+      ],
+      "fields": [
+        "C\u1ea5u h\u00ecnh Ablation",
+        "S\u1ed1 features",
+        "Test MRR@5_pos (All)",
+        "Test Hit@1_pos (All)",
+        "Test MRR@5_pos (Manual)",
+        "Test MRR@5_pos (Auto)"
+      ],
+      "evaluation": "Original sampled-pair experiment; pooled positive-only All differs from all-entry MRR",
+      "values": {
+        "configurations": [
+          "Full (14 \u0111\u1eb7c tr\u01b0ng)",
+          "B\u1ecf arxiv_id_exact_match (13 \u0111\u1eb7c tr\u01b0ng)",
+          "B\u1ecf heuristic g\u00e1n nh\u00e3n (b\u1ecf arxiv_id + title_exact + title_seq)",
+          "Ch\u1ec9 T\u00e1c gi\u1ea3 + N\u0103m (5 \u0111\u1eb7c tr\u01b0ng)"
+        ],
+        "manual": [
+          1.0,
+          0.9870689655172413,
+          0.9870689655172413,
+          0.9468390804597702
+        ],
+        "automatic": [
+          1.0,
+          1.0,
+          1.0,
+          0.9861111111111112
+        ],
+        "pooled": [
+          1.0,
+          0.9936440677966102,
+          0.9936440677966102,
+          0.9668079096045199
+        ]
+      },
+      "design": "Dumbbells with distinct overlaid markers for equal scores; pooled annotation column",
+      "inches": [
+        5.6,
+        4.8
+      ],
+      "dpi": 450
+    },
+    {
+      "name": "14_corpus_construction",
+      "directory": "additional",
+      "sources": [
+        "m2/m2_summary.json"
+      ],
+      "fields": [
+        "scope_alignment_with_m1",
+        "m2_metrics",
+        "anomalies_audit.tex_papers_parsed_empty"
+      ],
+      "evaluation": "Nested publication cohorts; TeX parse failures reconcile to all-M2 statuses",
+      "values": {
+        "stages": [
+          "Assigned target",
+          "Collected in M1",
+          "Processed in M2",
+          "TeX input",
+          "Parser success"
+        ],
+        "counts": [
+          25000,
+          24999,
+          24721,
+          22658,
+          22638
+        ],
+        "losses": [
+          1,
+          278,
+          2063,
+          20
+        ]
+      },
+      "design": "True-width funnel; no exaggerated taper",
+      "inches": [
+        5.6,
+        4.75
+      ],
+      "dpi": 450
+    },
+    {
+      "name": "15_m2_hierarchy_dedup",
+      "directory": "additional",
+      "sources": [
+        "architecture.json"
+      ],
+      "fields": [
+        "m2.ELEMENT_COLUMNS",
+        "m2.HIERARCHY_COLUMNS",
+        "m2.BIBTEX_COLUMNS",
+        "sources"
+      ],
+      "evaluation": "Schematic of actual M2 parsing and deduplicate_paper contracts",
+      "values": {
+        "ELEMENT_COLUMNS": [
+          "element_id",
+          "arxiv_id",
+          "kind",
+          "content"
+        ],
+        "HIERARCHY_COLUMNS": [
+          "arxiv_id",
+          "version",
+          "element_id",
+          "parent_id"
+        ],
+        "BIBTEX_COLUMNS": [
+          "arxiv_id",
+          "citation_key",
+          "entry_type",
+          "title",
+          "authors",
+          "year",
+          "doi",
+          "journal",
+          "url"
+        ]
+      },
+      "design": "Parallel parser branches, deduplication semantics, output schemas",
+      "inches": [
+        5.6,
+        6.6
+      ],
+      "dpi": 450
+    },
+    {
+      "name": "16_m3_matching_architecture",
+      "directory": "additional",
+      "sources": [
+        "architecture.json"
+      ],
+      "fields": [
+        "m3.FEATURE_COLUMNS",
+        "m3.PREDICTION_COLUMNS",
+        "sources"
+      ],
+      "evaluation": "Code-grounded structural diagram; not an assertion about each member\u2019s runtime model",
+      "values": {
+        "FEATURE_COLUMNS": [
+          "arxiv_id_exact_match",
+          "title_exact_norm",
+          "title_jaccard",
+          "title_char_ngram_cosine",
+          "title_word_tfidf_cosine",
+          "title_seq_ratio",
+          "title_len_ratio",
+          "title_in_ref_title",
+          "author_surname_jaccard",
+          "first_author_match",
+          "author_count_diff",
+          "year_exact_match",
+          "year_abs_diff",
+          "year_missing",
+          "citation_count_in_paper",
+          "cited_in_intro_or_related"
+        ],
+        "PREDICTION_COLUMNS": [
+          "arxiv_id",
+          "partition",
+          "citation_key",
+          "groundtruth_arxiv_id",
+          "cand_1",
+          "cand_2",
+          "cand_3",
+          "cand_4",
+          "cand_5"
+        ]
+      },
+      "design": "Input branches, paper split, all pairs, feature groups, model selection, top-five export",
+      "inches": [
+        5.6,
+        7.1
+      ],
+      "dpi": 450
+    }
+  ],
   "inputs_sha256": {
+    "inputs/architecture.json": "1406e913a76e8c6c363fb02b5bc80b1c42780de0c2e1c0cdc68c8da1c8157bbd",
     "inputs/m2/m2_benchmark_per_member.csv": "b964bb0845c612db74f71567ed36fe0870d98b53b4b434015e02b220a5e9a3b8",
     "inputs/m2/m2_bib_source_by_range.csv": "8db918d86e88633b23591039b3eb32a4d2d703cc2b702b3f347024d4588cac1b",
     "inputs/m2/m2_dedup_by_versions.csv": "f70e614650d1e2eb3542e29bd1c787a40c7d19813712d74c9b578b96f62d8682",
@@ -25,262 +490,313 @@
     "inputs/m3/poster_numbers.md": "1393e7eab5f279036a915291d33392089fbe053f5b754fdba3890acc2f4d898b",
     "inputs/m3/poster_qa_guide.md": "6db8dfc4984f0523ae5cb6c44ecdeaa2dfe5a6090bce9cbbb702d90db7dea1f8"
   },
-  "figures": [
+  "dpi": 450,
+  "supplementary": "supplementary/manifest.json",
+  "validation": "passed",
+  "architecture_sources": [
     {
-      "name": "01_m2_dedup",
-      "directory": "priority",
-      "sources": [
-        "m2/m2_dedup_by_versions.csv",
-        "m2/m2_summary.json"
-      ],
-      "fields": [
-        "el_reduction_pct",
-        "bib_reduction_pct",
-        "papers",
-        "m2_metrics"
-      ],
-      "evaluation": "Successful deduplication; grouped by total_tex_versions",
-      "derivation": null,
-      "inches": [
-        5.3,
-        3.65
-      ],
-      "dpi": 450
+      "commit": "daec0edd9d078b9df7ee6a258db014e04c83ab29",
+      "path": "src/deduplicator.py",
+      "sha256": "755c4c663fa598209ba05b8a1998008676092529d7196523c62f71b93cf85ed6",
+      "functions": {
+        "_records": {
+          "start": 29,
+          "end": 37
+        },
+        "_missing": {
+          "start": 40,
+          "end": 50
+        },
+        "_string": {
+          "start": 53,
+          "end": 55
+        },
+        "_version": {
+          "start": 58,
+          "end": 69
+        },
+        "_version_key": {
+          "start": 72,
+          "end": 75
+        },
+        "_authors": {
+          "start": 78,
+          "end": 84
+        },
+        "_hashable": {
+          "start": 87,
+          "end": 98
+        },
+        "_json_size": {
+          "start": 101,
+          "end": 106
+        },
+        "_empty_outputs": {
+          "start": 109,
+          "end": 115
+        },
+        "_merge_value": {
+          "start": 118,
+          "end": 134
+        },
+        "deduplicate_paper": {
+          "start": 137,
+          "end": 257
+        }
+      }
     },
     {
-      "name": "02_m2_completeness",
-      "directory": "priority",
-      "sources": [
-        "m2/m2_summary.json"
-      ],
-      "fields": [
-        "bibtex_parquet_audit.field_completeness",
-        "bibtex_parquet_audit.total_entries"
-      ],
-      "evaluation": "All five audited M2 bibliography exports",
-      "derivation": null,
-      "inches": [
-        5.3,
-        3.65
-      ],
-      "dpi": 450
+      "commit": "daec0edd9d078b9df7ee6a258db014e04c83ab29",
+      "path": "src/parser_module/hierarchy_builder.py",
+      "sha256": "c2b6c6b71df0fd810d983626447a113de108a711137e269c792dbd31c94d7a47",
+      "functions": {
+        "HierarchyNode": {
+          "start": 47,
+          "end": 74
+        },
+        "LaTeXHierarchyTree": {
+          "start": 78,
+          "end": 130
+        },
+        "_extract_environment": {
+          "start": 133,
+          "end": 154
+        },
+        "_extract_brace_arg": {
+          "start": 157,
+          "end": 176
+        },
+        "_clean_caption": {
+          "start": 179,
+          "end": 185
+        },
+        "HierarchyBuilder": {
+          "start": 188,
+          "end": 419
+        },
+        "parse_latex_to_hierarchy": {
+          "start": 422,
+          "end": 429
+        },
+        "is_leaf": {
+          "start": 56,
+          "end": 57
+        },
+        "iter_nodes": {
+          "start": 59,
+          "end": 63
+        },
+        "to_dict": {
+          "start": 100,
+          "end": 105
+        },
+        "flatten_nodes": {
+          "start": 84,
+          "end": 86
+        },
+        "get_max_depth": {
+          "start": 88,
+          "end": 94
+        },
+        "raw_elements_count": {
+          "start": 96,
+          "end": 98
+        },
+        "to_elements_table": {
+          "start": 107,
+          "end": 117
+        },
+        "to_hierarchy_table": {
+          "start": 119,
+          "end": 130
+        },
+        "__init__": {
+          "start": 191,
+          "end": 196
+        },
+        "_next_id": {
+          "start": 198,
+          "end": 209
+        },
+        "_parse_items_in_list": {
+          "start": 211,
+          "end": 237
+        },
+        "build_tree": {
+          "start": 239,
+          "end": 419
+        },
+        "_depth": {
+          "start": 90,
+          "end": 93
+        },
+        "current_parent": {
+          "start": 281,
+          "end": 282
+        }
+      }
     },
     {
-      "name": "03_m3_labeling_split",
-      "directory": "priority",
-      "sources": [
-        "m3/m3_summary.json",
-        "m3/metrics_by_partition.csv"
-      ],
-      "fields": [
-        "labelling_quota_summary",
-        "publications",
-        "entries",
-        "positive_entries",
-        "no_groundtruth"
-      ],
-      "evaluation": "Pooled dataset; manual / auto-verified label provenance",
-      "derivation": null,
-      "inches": [
-        5.3,
-        4.0
-      ],
-      "dpi": 450
+      "commit": "daec0edd9d078b9df7ee6a258db014e04c83ab29",
+      "path": "src/scripts/run_m2_pipeline.py",
+      "sha256": "5b368243a5520531337198a6344447339ac94ebc283a689ae91e37e5abcaa372",
+      "functions": {
+        "process_single_paper": {
+          "start": 57,
+          "end": 98
+        },
+        "_make_error_result": {
+          "start": 101,
+          "end": 140
+        },
+        "_append_or_write_csv": {
+          "start": 143,
+          "end": 153
+        },
+        "find_paper_folders": {
+          "start": 156,
+          "end": 196
+        },
+        "run_m2_pipeline": {
+          "start": 199,
+          "end": 603
+        },
+        "_flush_batch": {
+          "start": 284,
+          "end": 332
+        },
+        "_notify": {
+          "start": 336,
+          "end": 363
+        },
+        "_submit_next": {
+          "start": 425,
+          "end": 442
+        }
+      }
     },
     {
-      "name": "04_m3_feature_auc",
-      "directory": "priority",
-      "sources": [
-        "m3/feature_auc.csv"
-      ],
-      "fields": [
-        "roc_auc"
-      ],
-      "evaluation": "Pairwise AUC on original sampled mixed-partition pool; direction preserved",
-      "derivation": null,
-      "inches": [
-        5.3,
-        5.7
-      ],
-      "dpi": 450
+      "commit": "46fbf461a46e6c77bb702392c950ad2c12cd5903",
+      "path": "src/matching_module/features.py",
+      "sha256": "8e446f581bb122363060f2cbdf6ed3bc8b3d42bf0643491eaac2687148fc2fc0",
+      "functions": {
+        "extract_hierarchy_citation_features": {
+          "start": 43,
+          "end": 101
+        },
+        "_jaccard": {
+          "start": 104,
+          "end": 108
+        },
+        "build_candidate_pairs": {
+          "start": 111,
+          "end": 251
+        }
+      }
     },
     {
-      "name": "05_m3_models_efficiency",
-      "directory": "priority",
-      "sources": [
-        "m3/model_benchmark_5members_mean.csv"
-      ],
-      "fields": [
-        "test_mrr_at_5",
-        "test_mrr_at_5_pos",
-        "train_time_sec"
-      ],
-      "evaluation": "Unweighted arithmetic mean across five independent member runs",
-      "derivation": null,
-      "inches": [
-        5.3,
-        4.65
-      ],
-      "dpi": 450
+      "commit": "46fbf461a46e6c77bb702392c950ad2c12cd5903",
+      "path": "src/matching_module/labelling.py",
+      "sha256": "3466f09fab1542f90d77335592abae1c5b11a5758c47f231598a6d8a1e394d6c",
+      "functions": {
+        "_jaccard": {
+          "start": 21,
+          "end": 25
+        },
+        "_heuristic_match_entry": {
+          "start": 28,
+          "end": 84
+        },
+        "_prepare_ref_index": {
+          "start": 87,
+          "end": 100
+        },
+        "build_manual_seed_labels": {
+          "start": 103,
+          "end": 146
+        },
+        "load_manual_labels": {
+          "start": 149,
+          "end": 157
+        },
+        "auto_label_publications": {
+          "start": 160,
+          "end": 195
+        },
+        "validate_labelling_requirements": {
+          "start": 198,
+          "end": 232
+        }
+      }
     },
     {
-      "name": "06_m3_final_pooled_test",
-      "directory": "priority",
-      "sources": [
-        "m3/metrics_by_partition.csv"
-      ],
-      "fields": [
-        "test.MRR@5_all",
-        "test.MRR@5_pos",
-        "test.entries",
-        "test.positive_entries"
-      ],
-      "evaluation": "Pooled final predictions; no GT contributes zero only in all-entry metric",
-      "derivation": null,
-      "inches": [
-        5.3,
-        3.65
-      ],
-      "dpi": 450
+      "commit": "46fbf461a46e6c77bb702392c950ad2c12cd5903",
+      "path": "src/matching_module/model.py",
+      "sha256": "793aa13d24712ca0fab8ccd5255b353a1e28f1a7e16dcee20486b6b7cbbda378",
+      "functions": {
+        "split_publications": {
+          "start": 19,
+          "end": 47
+        },
+        "compute_mrr_at_5": {
+          "start": 50,
+          "end": 93
+        },
+        "evaluate_predictions": {
+          "start": 96,
+          "end": 102
+        },
+        "compute_candidate_recall_at_k": {
+          "start": 105,
+          "end": 126
+        },
+        "_rank_top_5": {
+          "start": 129,
+          "end": 161
+        },
+        "_build_model_registry": {
+          "start": 164,
+          "end": 199
+        },
+        "train_and_rank": {
+          "start": 202,
+          "end": 321
+        }
+      }
     },
     {
-      "name": "07_m3_ablation",
-      "directory": "priority",
-      "sources": [
-        "m3/ablation_study.csv"
-      ],
-      "fields": [
-        "C\u1ea5u h\u00ecnh Ablation",
-        "S\u1ed1 features",
-        "Test MRR@5_pos (All)",
-        "Test Hit@1_pos (All)",
-        "Test MRR@5_pos (Manual)",
-        "Test MRR@5_pos (Auto)"
-      ],
-      "evaluation": "Original pooled sampled-pair ablation; positive-only All / Manual / Auto",
-      "derivation": null,
-      "inches": [
-        5.3,
-        4.05
-      ],
-      "dpi": 450
+      "commit": "46fbf461a46e6c77bb702392c950ad2c12cd5903",
+      "path": "src/matching_module/exporter.py",
+      "sha256": "219d850ccd61ca92ab4578ef6a3fa12c6efd1d6db8a8750f649f5087b5ab53b7",
+      "functions": {
+        "export_predictions_parquet": {
+          "start": 37,
+          "end": 59
+        },
+        "build_hf_dataset_card": {
+          "start": 62,
+          "end": 81
+        },
+        "prepare_hf_dataset_dir": {
+          "start": 84,
+          "end": 101
+        }
+      }
     },
     {
-      "name": "08_m3_partition_mrr",
-      "directory": "optional",
-      "sources": [
-        "m3/metrics_by_partition.csv"
-      ],
-      "fields": [
-        "MRR@5_all",
-        "MRR@5_pos"
-      ],
-      "evaluation": "Pooled entries within each partition; ALL pools all three",
-      "derivation": null,
-      "inches": [
-        5.3,
-        3.6
-      ],
-      "dpi": 450
-    },
-    {
-      "name": "09_m3_label_source_mrr",
-      "directory": "optional",
-      "sources": [
-        "m3/metrics_manual_vs_auto.csv"
-      ],
-      "fields": [
-        "MRR@5_all",
-        "MRR@5_pos"
-      ],
-      "evaluation": "Pooled per partition and provenance",
-      "derivation": null,
-      "inches": [
-        5.3,
-        4.0
-      ],
-      "dpi": 450
-    },
-    {
-      "name": "10_m3_rank_outcomes",
-      "directory": "optional",
-      "sources": [
-        "m3/metrics_by_partition.csv",
-        "m3/error_factors.csv"
-      ],
-      "fields": [
-        "positive_entries",
-        "no_groundtruth",
-        "Hit@1_pos",
-        "Hit@3_pos",
-        "Hit@5_pos",
-        "MRR@5_pos"
-      ],
-      "evaluation": "Pooled rank outcomes",
-      "derivation": "non1 = round(n_positive * (1 - Hit@1_pos)); reciprocal-rank deficit = non1/2 and Hit@3=1 imply rank 2; other positives rank 1",
-      "inches": [
-        5.3,
-        3.95
-      ],
-      "dpi": 450
-    },
-    {
-      "name": "11_m3_feature_importance",
-      "directory": "optional",
-      "sources": [
-        "m3/feature_importance_5members.csv"
-      ],
-      "fields": [
-        "importance_mean",
-        "importance_std_across_members",
-        "members_present"
-      ],
-      "evaluation": "Five-member permutation importance, mean \u00b1 SD; not normalized shares",
-      "derivation": null,
-      "inches": [
-        5.3,
-        6.4
-      ],
-      "dpi": 450
-    },
-    {
-      "name": "12_m3_error_factors",
-      "directory": "optional",
-      "sources": [
-        "m3/error_factors.csv"
-      ],
-      "fields": [
-        "factor",
-        "value",
-        "n",
-        "non_rank1_count",
-        "non_rank1_per_10k"
-      ],
-      "evaluation": "All-partition positive-only overlapping factor strata",
-      "derivation": null,
-      "inches": [
-        5.3,
-        5.3
-      ],
-      "dpi": 450
-    },
-    {
-      "name": "13_m3_system_efficiency",
-      "directory": "optional",
-      "sources": [
-        "m3/m3_summary.json"
-      ],
-      "fields": [
-        "system_benchmark_summary"
-      ],
-      "evaluation": "Five independent member runs summed",
-      "derivation": null,
-      "inches": [
-        5.3,
-        3.8
-      ],
-      "dpi": 450
+      "commit": "46fbf461a46e6c77bb702392c950ad2c12cd5903",
+      "path": "src/scripts/run_m3_pipeline.py",
+      "sha256": "5258f1cc20b3ebdbcb615510aa44c1f87ebbf332dc9e3a1143d52ad539138800",
+      "functions": {
+        "run_m3_pipeline": {
+          "start": 42,
+          "end": 213
+        },
+        "main": {
+          "start": 216,
+          "end": 236
+        }
+      }
     }
-  ],
-  "validation": "passed"
+  ]
 }

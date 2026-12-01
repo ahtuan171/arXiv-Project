@@ -1,0 +1,83 @@
+{
+  "source_identities": "passed",
+  "export_checks": "passed",
+  "figures": [
+    {
+      "name": "01_m2_dedup",
+      "visible_texts": 22,
+      "text_overlaps": 0,
+      "out_of_bounds": 0,
+      "minimum_font_pt": 10.0
+    },
+    {
+      "name": "01b_m2_dedup_line",
+      "visible_texts": 23,
+      "text_overlaps": 0,
+      "out_of_bounds": 0,
+      "minimum_font_pt": 10.0
+    },
+    {
+      "name": "02_m2_completeness",
+      "visible_texts": 20,
+      "text_overlaps": 0,
+      "out_of_bounds": 0,
+      "minimum_font_pt": 10.0
+    },
+    {
+      "name": "03_m3_labeling_split",
+      "visible_texts": 19,
+      "text_overlaps": 0,
+      "out_of_bounds": 0,
+      "minimum_font_pt": 10.0
+    },
+    {
+      "name": "04_m3_feature_auc",
+      "visible_texts": 36,
+      "text_overlaps": 0,
+      "out_of_bounds": 0,
+      "minimum_font_pt": 10.0
+    },
+    {
+      "name": "05_m3_models_efficiency",
+      "visible_texts": 20,
+      "text_overlaps": 0,
+      "out_of_bounds": 0,
+      "minimum_font_pt": 10.0
+    },
+    {
+      "name": "06_m3_final_pooled_test",
+      "visible_texts": 12,
+      "text_overlaps": 0,
+      "out_of_bounds": 0,
+      "minimum_font_pt": 10.0
+    },
+    {
+      "name": "07_m3_ablation",
+      "visible_texts": 26,
+      "text_overlaps": 0,
+      "out_of_bounds": 0,
+      "minimum_font_pt": 10.0
+    },
+    {
+      "name": "14_corpus_construction",
+      "visible_texts": 17,
+      "text_overlaps": 0,
+      "out_of_bounds": 0,
+      "minimum_font_pt": 10.0
+    },
+    {
+      "name": "15_m2_hierarchy_dedup",
+      "visible_texts": 17,
+      "text_overlaps": 0,
+      "out_of_bounds": 0,
+      "minimum_font_pt": 10.0
+    },
+    {
+      "name": "16_m3_matching_architecture",
+      "visible_texts": 15,
+      "text_overlaps": 0,
+      "out_of_bounds": 0,
+      "minimum_font_pt": 10.0
+    }
+  ]
+}
