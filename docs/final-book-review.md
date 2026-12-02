@@ -113,6 +113,10 @@ New regressions reject wrong denominators, pooled/member-mean substitutions, quo
 mismatches, stale ablation values, missing unattributed time, wrong coverage scope,
 corrupt error rates, incomplete AUCs and duplicate inline asset declarations.
 All notebook code compiles and remains toggle-collapsed.
+The first lightweight Actions run exposed a new test importing unavailable Plotly/Sphinx.
+Asset loading is now lazy and its fixture has no Sphinx dependency; all 25 tests also
+pass in a fresh root-requirements-only environment where both packages are absent.
+See lightweight-tests.txt. The full book environment still passes its clean offline build.
 
 A **clean** `jupyter-book build book --all --warningiserror` passed with external
 Python socket connections blocked and localhost permitted for Jupyter kernels.

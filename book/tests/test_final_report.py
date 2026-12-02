@@ -70,10 +70,10 @@ class PresentationAssetTests(unittest.TestCase):
     def test_duplicate_inline_scripts_do_not_redeclare_constants(self):
         sys.path.insert(0, str(BOOK / '_ext'))
         from offline_assets import deduplicate_scripts
-        from sphinx.builders.html._assets import _JavaScript
-        first=_JavaScript(None, body='const A=1')
-        duplicate=_JavaScript('', body='const A=1')
-        distinct=_JavaScript(None, body='const B=2')
+        from types import SimpleNamespace
+        first=SimpleNamespace(filename=None, attributes={'body':'const A=1'})
+        duplicate=SimpleNamespace(filename='', attributes={'body':'const A=1'})
+        distinct=SimpleNamespace(filename=None, attributes={'body':'const B=2'})
         context={'script_files':[first,duplicate,distinct]}
         deduplicate_scripts(None,None,None,context,None)
         self.assertEqual(context['script_files'],[first,distinct])

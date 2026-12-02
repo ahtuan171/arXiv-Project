@@ -1,10 +1,10 @@
 """Materialize one installed Plotly bundle in ignored build output, offline."""
 from pathlib import Path
-from plotly.offline import get_plotlyjs
 
 
 def write_plotly(app):
     if app.builder.format == 'html':
+        from plotly.offline import get_plotlyjs
         target = Path(app.outdir) / '_static' / 'plotly.min.js'
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(get_plotlyjs(), encoding='utf-8')

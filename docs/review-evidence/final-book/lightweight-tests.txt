@@ -1,0 +1,30 @@
+test_ablation_requires_canonical_weighted_scores (test_final_report.FinalReportTests.test_ablation_requires_canonical_weighted_scores) ... ok
+test_all_fourteen_features_required (test_final_report.FinalReportTests.test_all_fourteen_features_required) ... ok
+test_coverage_is_positive_query_scope (test_final_report.FinalReportTests.test_coverage_is_positive_query_scope) ... ok
+test_error_rates_keep_raw_counts_and_denominators (test_final_report.FinalReportTests.test_error_rates_keep_raw_counts_and_denominators) ... ok
+test_invalid_metric_denominator_rejected (test_final_report.FinalReportTests.test_invalid_metric_denominator_rejected) ... ok
+test_mrr_missing_gt_and_missing_candidate_denominators (test_final_report.FinalReportTests.test_mrr_missing_gt_and_missing_candidate_denominators) ... ok
+test_notebooks_compile_and_code_is_collapsed (test_final_report.FinalReportTests.test_notebooks_compile_and_code_is_collapsed) ... ok
+test_pooled_score_cannot_be_replaced_by_member_mean (test_final_report.FinalReportTests.test_pooled_score_cannot_be_replaced_by_member_mean) ... ok
+test_runtime_must_include_unattributed_component (test_final_report.FinalReportTests.test_runtime_must_include_unattributed_component) ... ok
+test_source_counts_reconcile_with_member_quotas (test_final_report.FinalReportTests.test_source_counts_reconcile_with_member_quotas) ... ok
+test_duplicate_inline_scripts_do_not_redeclare_constants (test_final_report.PresentationAssetTests.test_duplicate_inline_scripts_do_not_redeclare_constants) ... ok
+test_book_and_eda_notebook_code_compiles (test_m1_report.M1BookContractTests.test_book_and_eda_notebook_code_compiles) ... ok
+test_current_summary_is_reconciled (test_m1_report.M1BookContractTests.test_current_summary_is_reconciled) ... ok
+test_explicit_summary_path (test_m1_report.M1BookContractTests.test_explicit_summary_path) ... ok
+test_incorrect_batch_count_fails_closed (test_m1_report.M1BookContractTests.test_incorrect_batch_count_fails_closed) ... ok
+test_missing_summary_renders_pending (test_m1_report.M1BookContractTests.test_missing_summary_renders_pending) ... ok
+test_nan_json_fails_closed (test_m1_report.M1BookContractTests.test_nan_json_fails_closed) ... ok
+test_no_hardcoded_fallbacks_or_outdated_metric_keys (test_m1_report.M1BookContractTests.test_no_hardcoded_fallbacks_or_outdated_metric_keys) ... ok
+test_paper_scope_disagreement_fails_closed (test_m1_report.M1BookContractTests.test_paper_scope_disagreement_fails_closed) ... ok
+test_source_rate_disagreement_fails_closed (test_m1_report.M1BookContractTests.test_source_rate_disagreement_fails_closed) ... ok
+test_source_status_disagreement_fails_closed (test_m1_report.M1BookContractTests.test_source_status_disagreement_fails_closed) ... ok
+test_unverified_reference_count_must_not_be_asserted (test_m1_report.M1BookContractTests.test_unverified_reference_count_must_not_be_asserted) ... ok
+test_discrepancy_does_not_establish_empty_key_filtering (test_m2_report.M2ReviewTests.test_discrepancy_does_not_establish_empty_key_filtering) ... ok
+test_overlapping_stats_rejected (test_m2_report.M2ReviewTests.test_overlapping_stats_rejected) ... ok
+test_rates_use_actual_summed_counts (test_m2_report.M2ReviewTests.test_rates_use_actual_summed_counts) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.161s
+
+OK

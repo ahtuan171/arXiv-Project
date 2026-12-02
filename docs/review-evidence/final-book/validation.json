@@ -3,7 +3,9 @@
   "poster_commit_unchanged": "6d0cc8382425335081f6c3a7c1c536f345b56578",
   "tests": {
     "command": "python -m unittest discover -s book/tests -v",
-    "passed": 25
+    "passed": 25,
+    "lightweight_environment": "25 passed using root requirements only; Plotly and Sphinx confirmed absent",
+    "initial_ci_import_failure": "Asset test imported full book dependencies in the minimal workflow; fixed by lazy Plotly loading and a dependency-free asset fixture"
   },
   "build": {
     "command": "jupyter-book clean book --all && jupyter-book build book --all --warningiserror",
