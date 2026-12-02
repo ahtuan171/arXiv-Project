@@ -19,5 +19,16 @@ repository:
   branch: main
 
 sphinx:
+  local_extensions:
+    offline_assets: _ext
   config:
     html_show_copyright: false
+    language: vi
+    html_css_files:
+      - report.css
+    html_static_path:
+      - _static
+    nb_execution_raise_on_error: true
+    nb_execution_show_tb: true
+    html_theme_options:
+      navigation_with_keys: false

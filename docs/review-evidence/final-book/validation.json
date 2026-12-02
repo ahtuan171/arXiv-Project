@@ -1,0 +1,244 @@
+{
+  "base_main_commit": "509530151ed6339ade7c99d42c80aea28a9c8db8",
+  "poster_commit_unchanged": "6d0cc8382425335081f6c3a7c1c536f345b56578",
+  "tests": {
+    "command": "python -m unittest discover -s book/tests -v",
+    "passed": 25
+  },
+  "build": {
+    "command": "jupyter-book clean book --all && jupyter-book build book --all --warningiserror",
+    "exit_code": 0,
+    "execution": "force; all three notebooks executed in new kernels",
+    "network": "external Python socket connections blocked; local kernel sockets allowed"
+  },
+  "browser": {
+    "viewports": [
+      1440,
+      390
+    ],
+    "pages": 4,
+    "missing_images": 0,
+    "page_errors": 0,
+    "failed_requests": 0,
+    "page_overflow": 0,
+    "unintended_visible_code": 0,
+    "plotly_charts_per_viewport": 3,
+    "math": "MathJax containers rendered without merror; requires CDN for browser typesetting",
+    "code_toggle": "open and close exercised on each chapter",
+    "screenshots_external_directory": "/home/victor/Documents/NMKHDL/review-artifacts/final-book-storytelling",
+    "responsive_workflows": "HTML diagram nodes fit both viewport widths without overflow"
+  },
+  "links": {
+    "internal_checks": 292,
+    "broken_internal": 0,
+    "external_checks": 9,
+    "all_external_http_200": true
+  },
+  "inventory": [
+    {
+      "chapter": "01_m1_crawling",
+      "markdown_words_before": 2721,
+      "markdown_words_after": 2840,
+      "original_markdown_characters_retained_pct": 87.44,
+      "figure_blocks_before": 7,
+      "figure_blocks_after": 8,
+      "tables_before": 5,
+      "tables_after": 6,
+      "sections_before": [
+        "1.1. Phương pháp & Quy trình Thu thập Dữ liệu  ",
+        "1.2. Thống kê & Phân tích Tập Dữ liệu Thô (Corpus Analysis)",
+        "1.3. Phân tích Độ phủ Phiên bản (Version Coverage)",
+        "1.4. Hiệu năng Hệ thống (Benchmark trên Google Colab CPU-only)",
+        "1.5. Đánh giá Chất lượng Dữ liệu & Chuẩn bị cho Milestone 2"
+      ],
+      "sections_after": [
+        "1.0. Tổng quan và mẫu số",
+        "1.1. Phương pháp & Quy trình Thu thập Dữ liệu  ",
+        "1.2. Thống kê & Phân tích Tập Dữ liệu Thô (Corpus Analysis)",
+        "1.3. Phân tích Độ phủ Phiên bản (Version Coverage)",
+        "1.4. Hiệu năng Hệ thống (Benchmark trên Google Colab CPU-only)",
+        "1.5. Đánh giá Chất lượng Dữ liệu & Chuẩn bị cho Milestone 2"
+      ]
+    },
+    {
+      "chapter": "02_m2_parsing",
+      "markdown_words_before": 2413,
+      "markdown_words_after": 2889,
+      "original_markdown_characters_retained_pct": 99.7,
+      "figure_blocks_before": 6,
+      "figure_blocks_after": 7,
+      "tables_before": 9,
+      "tables_after": 11,
+      "sections_before": [
+        "2.1. Phân tích Cây phân cấp (Hierarchical Parsing) và Thiết kế Schema",
+        "2.2. Chuẩn hóa Dữ liệu và Chuyển đổi BibTeX",
+        "2.3. Khử trùng lặp xuyên Phiên bản (Deduplication) và Đối chiếu Dung lượng",
+        "2.4. Hiệu năng Hệ thống (5 Lượt chạy Độc lập trên Google Colab CPU-only)",
+        "2.5. Phụ lục: Danh sách 20 bài có TeX nhưng không parse thành công"
+      ],
+      "sections_after": [
+        "2.0. Tổng quan: từ tệp nguồn đến dữ liệu đối sánh",
+        "2.1. Phân tích Cây phân cấp (Hierarchical Parsing) và Thiết kế Schema",
+        "2.2. Chuẩn hóa Dữ liệu và Chuyển đổi BibTeX",
+        "2.3. Khử trùng lặp xuyên Phiên bản (Deduplication) và Đối chiếu Dung lượng",
+        "2.4. Hiệu năng Hệ thống (5 Lượt chạy Độc lập trên Google Colab CPU-only)",
+        "2.5. Key Findings và đầu vào cho M3",
+        "2.6. Phụ lục: Danh sách 20 bài có TeX nhưng không parse thành công"
+      ]
+    },
+    {
+      "chapter": "03_m3_matching",
+      "markdown_words_before": 822,
+      "markdown_words_after": 2105,
+      "original_markdown_characters_retained_pct": 45.13,
+      "figure_blocks_before": 1,
+      "figure_blocks_after": 8,
+      "tables_before": 7,
+      "tables_after": 6,
+      "sections_before": [
+        "Xây dựng nhãn và chia tập theo bài báo",
+        "Tạo ứng viên và thiết kế đặc trưng",
+        "Khả năng phân biệt của đặc trưng và so sánh mô hình",
+        "Đánh giá xếp hạng trên tập test gộp",
+        "Ablation trên các mục test có ID chuẩn",
+        "Hiệu năng hệ thống và phân tích lỗi",
+        "Giới hạn và kết luận"
+      ],
+      "sections_after": [
+        "3.1. Bài toán và câu hỏi nghiên cứu",
+        "3.2. Kiến trúc đối sánh từ đầu đến cuối",
+        "3.3. Xây dựng nhãn và tập dữ liệu",
+        "3.4. Tạo ứng viên và thiết kế đặc trưng",
+        "3.5. Phân tích khả năng phân biệt của đặc trưng",
+        "3.6. So sánh và lựa chọn mô hình",
+        "3.7. Đánh giá xếp hạng và kết quả test gộp",
+        "3.8. Ablation và mức độ vững của kết quả",
+        "3.9. Phân tích lỗi và hiệu năng hệ thống",
+        "3.10. Key Findings, giới hạn và kết luận"
+      ]
+    }
+  ],
+  "canonical_input_hashes": [
+    {
+      "path": "book/_data/benchmark_per_member.csv",
+      "source_main_commit": "509530151ed6339ade7c99d42c80aea28a9c8db8",
+      "sha256": "dfa6a59b3a17215f1bf40eb0806314ecb514ce2f6639e0f6cc08bf980d89053e"
+    },
+    {
+      "path": "book/_data/benchmark_summary.csv",
+      "source_main_commit": "509530151ed6339ade7c99d42c80aea28a9c8db8",
+      "sha256": "d1287a3c5df3ab943e0ff2eedccc5c20fc266bcbce1cf45a31b63c0586397c9f"
+    },
+    {
+      "path": "book/_data/category_top15.csv",
+      "source_main_commit": "509530151ed6339ade7c99d42c80aea28a9c8db8",
+      "sha256": "e9d9206cd1453ace9316d8a669de993090219ca2a32cb364eba98e0200df336f"
+    },
+    {
+      "path": "book/_data/category_vs_quality_top10.csv",
+      "source_main_commit": "509530151ed6339ade7c99d42c80aea28a9c8db8",
+      "sha256": "ae2dff54e4ca6d869504ad458b1cbb13b1c51c4d24e11b777062115e418afc8d"
+    },
+    {
+      "path": "book/_data/download_status_by_range.csv",
+      "source_main_commit": "509530151ed6339ade7c99d42c80aea28a9c8db8",
+      "sha256": "c241342e9de7c706e6f1cea17583f8e6a676eefd32d8fa1b751f967de9b331e7"
+    },
+    {
+      "path": "book/_data/m1_summary.json",
+      "source_main_commit": "509530151ed6339ade7c99d42c80aea28a9c8db8",
+      "sha256": "5e541359f19c885d588a37bc034366eee3034564a80444ce3deac542ce5b5e10"
+    },
+    {
+      "path": "book/_data/m2_benchmark_per_member.csv",
+      "source_main_commit": "509530151ed6339ade7c99d42c80aea28a9c8db8",
+      "sha256": "b964bb0845c612db74f71567ed36fe0870d98b53b4b434015e02b220a5e9a3b8"
+    },
+    {
+      "path": "book/_data/m2_bib_source_by_range.csv",
+      "source_main_commit": "509530151ed6339ade7c99d42c80aea28a9c8db8",
+      "sha256": "8db918d86e88633b23591039b3eb32a4d2d703cc2b702b3f347024d4588cac1b"
+    },
+    {
+      "path": "book/_data/m2_dedup_by_versions.csv",
+      "source_main_commit": "509530151ed6339ade7c99d42c80aea28a9c8db8",
+      "sha256": "f70e614650d1e2eb3542e29bd1c787a40c7d19813712d74c9b578b96f62d8682"
+    },
+    {
+      "path": "book/_data/m2_parse_status_by_range.csv",
+      "source_main_commit": "509530151ed6339ade7c99d42c80aea28a9c8db8",
+      "sha256": "0cbe3c93384502bb956e5b524cf6490318c5de4d6fdde8ca236b611549fb4dfd"
+    },
+    {
+      "path": "book/_data/m2_summary.json",
+      "source_main_commit": "509530151ed6339ade7c99d42c80aea28a9c8db8",
+      "sha256": "c8379f8ab29e3743cd80e8a0122437d83162a71e388f3073e132545b9d9ef74c"
+    },
+    {
+      "path": "book/_data/version_distribution.csv",
+      "source_main_commit": "509530151ed6339ade7c99d42c80aea28a9c8db8",
+      "sha256": "8bdad9ad83006a102070096fc13f66757207af60e524aa9cf63d1fab2d201bcf"
+    },
+    {
+      "path": "book/_data/versions_vs_quality.csv",
+      "source_main_commit": "509530151ed6339ade7c99d42c80aea28a9c8db8",
+      "sha256": "0bfe201acf34309004b89c6f172a96c1a79b89aa549a1e9bf22f4dd7e588718f"
+    },
+    {
+      "path": "docs/review-evidence/m3/five-member-run/ablation_study.csv",
+      "source_main_commit": "509530151ed6339ade7c99d42c80aea28a9c8db8",
+      "sha256": "d506d6e5031060de2f8d2363e43e7448759515f96d2d18a4cbc0dfbef9245d83"
+    },
+    {
+      "path": "docs/review-evidence/m3/five-member-run/error_factors.csv",
+      "source_main_commit": "509530151ed6339ade7c99d42c80aea28a9c8db8",
+      "sha256": "d99bb857b9a39117b0409891e9e4e74f3ffa5ee5773e9e79dac816e71ef8d24b"
+    },
+    {
+      "path": "docs/review-evidence/m3/five-member-run/feature_auc.csv",
+      "source_main_commit": "509530151ed6339ade7c99d42c80aea28a9c8db8",
+      "sha256": "e82e9012559e29bfaf39389102dab5fd689ff66d3c43ede9e5414973df0aca16"
+    },
+    {
+      "path": "docs/review-evidence/m3/five-member-run/feature_importance_5members.csv",
+      "source_main_commit": "509530151ed6339ade7c99d42c80aea28a9c8db8",
+      "sha256": "8d6ca29a382d54c92a854decb2fef6917ed9979bee9df7c13b5d11d43845b230"
+    },
+    {
+      "path": "docs/review-evidence/m3/five-member-run/metrics_by_partition.csv",
+      "source_main_commit": "509530151ed6339ade7c99d42c80aea28a9c8db8",
+      "sha256": "ec7b22c66330a9fef4b58318c40dde1502b393dcb6d94a0309846d236a224a1d"
+    },
+    {
+      "path": "docs/review-evidence/m3/five-member-run/metrics_manual_vs_auto.csv",
+      "source_main_commit": "509530151ed6339ade7c99d42c80aea28a9c8db8",
+      "sha256": "65858086855063997976e07f8e261cff8afd6c71963f96ef98986e8cf53ef2ae"
+    },
+    {
+      "path": "docs/review-evidence/m3/five-member-run/model_benchmark_5members_mean.csv",
+      "source_main_commit": "509530151ed6339ade7c99d42c80aea28a9c8db8",
+      "sha256": "889fa049e8ba0ebba63833695a21ff75a9adb9044e870a3bd63b5839fa26b13e"
+    },
+    {
+      "path": "docs/review-evidence/m3/five-member-run/observed_prediction_metrics.csv",
+      "source_main_commit": "509530151ed6339ade7c99d42c80aea28a9c8db8",
+      "sha256": "ec7b22c66330a9fef4b58318c40dde1502b393dcb6d94a0309846d236a224a1d"
+    },
+    {
+      "path": "docs/review-evidence/m3/five-member-run/m3_summary.json",
+      "source_main_commit": "509530151ed6339ade7c99d42c80aea28a9c8db8",
+      "sha256": "308a2888257533d4c7cc4a76e5b076c8f5eb96737119df2930350f865a1a2eaa"
+    },
+    {
+      "path": "docs/review-evidence/m3/five-member-run/test_candidate_coverage.json",
+      "source_main_commit": "509530151ed6339ade7c99d42c80aea28a9c8db8",
+      "sha256": "4853177b3e83d5c15e13bcc1de49f35cfc41479bdb8a34c6011a1b7f5092d539"
+    },
+    {
+      "path": "docs/review-evidence/m3/five-member-run/ablation_reproducibility.json",
+      "source_main_commit": "509530151ed6339ade7c99d42c80aea28a9c8db8",
+      "sha256": "6e090bae0b8d1f3ee5f00b03241d7a46e908b861811a91586866455097080227"
+    }
+  ],
+  "github_actions": "See PR checks for actual final head status; no Pages deployment claimed"
+}
