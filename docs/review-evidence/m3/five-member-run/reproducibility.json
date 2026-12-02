@@ -1,0 +1,28 @@
+{
+  "python": "3.11.17",
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "scikit-learn": "1.7.2",
+    "scipy": "1.17.1",
+    "nbclient": "0.10.2",
+    "nbformat": "5.10.4"
+  },
+  "execution_contract": "Clean-kernel execution must be attested by the external notebook runner",
+  "ablation_status": "completed_provisional",
+  "input_status": "blocked",
+  "blockers": [
+    "24120231: missing binding for manual_review",
+    "24120238: Manual curation not established for 224 rows (missing/unapproved reviewer)",
+    "24120259: missing binding for manual_review",
+    "24120295: missing binding for manual_review",
+    "24120306: missing binding for manual_review"
+  ],
+  "manifest_sha256": "df5880b51514a64b24ea6e15f5f24a59071b6bb8b990aeee945ade3c4f9c5379",
+  "code_sha256": {
+    "_m3_audit.py": "79f9724c03777e612d42946c9c7b858eea58b167b3a460efc188094bb012ed82",
+    "_m3_experiment.py": "d1fbf3f5ba773062b9bcb09b09878f53bc05c31e942bff6f6758b31ce2be5883",
+    "_m3_report.py": "8d7ad39af1296e28f6a32b05f94500d27026ba7729c06bc1c2f1431ff4e03437"
+  }
+}

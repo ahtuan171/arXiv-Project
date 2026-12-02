@@ -1,0 +1,60 @@
+{
+  "audit_unit_tests": {
+    "passed": 12,
+    "failed": 0
+  },
+  "existing_book_tests": {
+    "passed": 14,
+    "failed": 0,
+    "m1": 11,
+    "m2": 3
+  },
+  "clean_kernel": {
+    "completed": true,
+    "runner_exit_code": 2,
+    "status": "blocked on independent manual curation; numerical experiment completed provisionally"
+  },
+  "optimizer_fits": {
+    "converged": 4,
+    "warnings": 0,
+    "iterations": [
+      79,
+      459,
+      661,
+      66
+    ]
+  },
+  "repeated_numeric_csvs": "byte-identical",
+  "strict_book_build": {
+    "command": "jupyter-book build book --all --warningiserror",
+    "exit_code": 0,
+    "executed_chapters": [
+      "01_m1_crawling",
+      "02_m2_parsing",
+      "03_m3_matching"
+    ]
+  },
+  "local_recovery_suite_offline": {
+    "passed": 33,
+    "failed": 13,
+    "tracked": false,
+    "failed_nodes": [
+      "tests/test_download_recovery.py::test_csv_only_resume_keeps_trailing_zero_id",
+      "tests/test_download_recovery.py::test_five_network_attempts_then_resume_recovery",
+      "tests/test_download_recovery.py::test_legacy_failed_download_retries",
+      "tests/test_download_recovery.py::test_missing_or_empty_tex_is_repaired",
+      "tests/test_download_recovery.py::test_restart_restores_folder_left_in_backup",
+      "tests/test_download_recovery.py::test_terminal_download_is_skipped_until_requested[200-%PDF-1.7-pdf_only]",
+      "tests/test_download_recovery.py::test_terminal_download_is_skipped_until_requested[404--failed]",
+      "tests/test_metadata_recovery.py::test_metadata_failed_then_recovered_without_duplicate",
+      "tests/test_metadata_recovery.py::test_metadata_keyboard_interrupt_compacts_completed_papers",
+      "tests/test_metadata_recovery.py::test_metadata_legacy_error_is_retried",
+      "tests/test_metadata_recovery.py::test_metadata_missing_snapshot_recrawls_and_reader_replays_journal",
+      "tests/test_metadata_recovery.py::test_metadata_not_found_needs_opt_in",
+      "tests/test_metadata_recovery.py::test_metadata_refresh_error_preserves_good_data_and_other_ids"
+    ],
+    "same_failed_nodes_as_pr16_offline_baseline": true,
+    "baseline_evidence": "../m2/local-suite-comparison.json",
+    "network_blocked_using": "offline_guard.py from the M2 evidence"
+  }
+}

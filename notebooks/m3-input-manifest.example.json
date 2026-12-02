@@ -1,0 +1,74 @@
+{
+  "members": [
+    {
+      "member_id": "24120231",
+      "name": "Toan",
+      "predictions": "m3/predictions_24120231.parquet",
+      "bibtex": "m2/bibtex_24120231.parquet",
+      "references": "member-files/Toan_references.parquet",
+      "manual_labels": "member-files/Toan_m3_manual_labels.csv",
+      "labelling_stats": "m3/m3_labelling_stats_24120231.csv",
+      "model_benchmark": "m3/m3_model_benchmark_24120231.csv",
+      "feature_importance": "m3/m3_feature_importance_24120231.csv",
+      "system_benchmark": "m3/m3_system_benchmark_24120231.csv",
+      "manual_review": "member-files/Toan_m3_manual_review.csv"
+    },
+    {
+      "member_id": "24120238",
+      "name": "Tuan",
+      "predictions": "m3/predictions_24120238.parquet",
+      "bibtex": "m2/bibtex_Tuan.parquet",
+      "references": "member-files/Tuan_references.parquet",
+      "manual_labels": "member-files/Tuan_m3_manual_labels.csv",
+      "labelling_stats": "m3/m3_labelling_stats_24120238.csv",
+      "model_benchmark": "m3/m3_model_benchmark_24120238.csv",
+      "feature_importance": "m3/m3_feature_importance_24120238.csv",
+      "system_benchmark": "m3/m3_system_benchmark_24120238.csv",
+      "manual_review": "member-files/Tuan_m3_manual_review.csv"
+    },
+    {
+      "member_id": "24120259",
+      "name": "Dac_Anh",
+      "predictions": "m3/predictions_24120259.parquet",
+      "bibtex": "m2/bibtex_Dac_Anh.parquet",
+      "references": "member-files/Dac_Anh_references.parquet",
+      "manual_labels": "member-files/Dac_Anh_m3_manual_labels.csv",
+      "labelling_stats": "m3/m3_labelling_stats_24120259.csv",
+      "model_benchmark": "m3/m3_model_benchmark_24120259.csv",
+      "feature_importance": "m3/m3_feature_importance_24120259.csv",
+      "system_benchmark": "m3/m3_system_benchmark_24120259.csv",
+      "manual_review": "member-files/Dac_Anh_m3_manual_review.csv"
+    },
+    {
+      "member_id": "24120295",
+      "name": "Duy",
+      "predictions": "m3/predictions_24120295.parquet",
+      "bibtex": "m2/bibtex_Duy.parquet",
+      "references": "member-files/Duy_references.parquet",
+      "manual_labels": "member-files/Duy_m3_manual_labels.csv",
+      "labelling_stats": "m3/m3_labelling_stats_24120295.csv",
+      "model_benchmark": "m3/m3_model_benchmark_24120295.csv",
+      "feature_importance": "m3/m3_feature_importance_24120295.csv",
+      "system_benchmark": "m3/m3_system_benchmark_24120295.csv",
+      "manual_review": "member-files/Duy_m3_manual_review.csv"
+    },
+    {
+      "member_id": "24120306",
+      "name": "Hao",
+      "predictions": "m3/predictions_24120306.parquet",
+      "bibtex": "m2/bibtex_Hao.parquet",
+      "references": "member-files/Hao_references.parquet",
+      "manual_labels": "member-files/Hao_m3_manual_labels.csv",
+      "labelling_stats": "m3/m3_labelling_stats_24120306.csv",
+      "model_benchmark": "m3/m3_model_benchmark_24120306.csv",
+      "feature_importance": "m3/m3_feature_importance_24120306.csv",
+      "system_benchmark": "m3/m3_system_benchmark_24120306.csv",
+      "manual_review": "member-files/Hao_m3_manual_review.csv"
+    }
+  ],
+  "expected_test_positive_counts": {
+    "manual": 116,
+    "automatic": 120,
+    "pooled": 236
+  }
+}

@@ -1,0 +1,5 @@
+Cấu hình Ablation,Số features,Test MRR@5_pos (All),Test Hit@1_pos (All),Test MRR@5_pos (Manual),Test MRR@5_pos (Auto)
+Full (14 đặc trưng),14,1.0,1.0,1.0,1.0
+Bỏ arxiv_id_exact_match (13 đặc trưng),13,0.9865819209039548,0.9830508474576272,0.9870689655172413,0.986111111111111
+Bỏ heuristic gán nhãn (bỏ arxiv_id + title_exact + title_seq),11,0.989406779661017,0.9872881355932204,0.9870689655172413,0.9916666666666667
+Chỉ Tác giả + Năm (5 đặc trưng),5,0.9668079096045199,0.940677966101695,0.9468390804597702,0.9861111111111112

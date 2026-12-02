@@ -3,3 +3,4 @@ root: intro
 chapters:
   - file: 01_m1_crawling
   - file: 02_m2_parsing
+  - file: 03_m3_matching

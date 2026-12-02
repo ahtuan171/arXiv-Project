@@ -1,0 +1,64 @@
+{
+  "stats_total": 1277115,
+  "parquet_total": 1276940,
+  "delta": 175,
+  "papers_in_stats": 24721,
+  "papers_in_export": 22257,
+  "empty_keys_present": 0,
+  "duplicate_export_keys": 0,
+  "discrepant_papers": 14,
+  "cause": "unresolved",
+  "causal_limit": "Exported empty-key counts do not prove earlier filtering; require before/after rows or export logs.",
+  "inputs": [
+    {
+      "name": "m2_dedup_stats_Dac_Anh.csv",
+      "bytes": 338756,
+      "sha256": "f1ffbe587abd6948faa345067c7c5a82836ccdd614c1786cab6c7c2355b5d23a"
+    },
+    {
+      "name": "m2_dedup_stats_Duy.csv",
+      "bytes": 351142,
+      "sha256": "1c4af6ad8c5910b0ef6d1b7d3582c04739f823f705b1c093568d7277298fdc32"
+    },
+    {
+      "name": "m2_dedup_stats_Hao.csv",
+      "bytes": 351341,
+      "sha256": "ea12bdc98d20f82c960ce25294d1669d5e00e5c30c946b892d5ef6d48c8d592b"
+    },
+    {
+      "name": "m2_dedup_stats_Toan.csv",
+      "bytes": 343247,
+      "sha256": "13f34be2a74331f77cd267323596e7b7d3880566cb18c4cd4931e579167fbbf3"
+    },
+    {
+      "name": "m2_dedup_stats_Tuan.csv",
+      "bytes": 352232,
+      "sha256": "f712b287aae87fff4327811c8ebe629cba61db616c0e72a746cffeea96497802"
+    },
+    {
+      "name": "bibtex_24120231.parquet",
+      "bytes": 31868028,
+      "sha256": "b7fc1c35318633b841d3ad8bb02c99fa0557efd23981047452a4dccaafd57865"
+    },
+    {
+      "name": "bibtex_Dac_Anh.parquet",
+      "bytes": 28707147,
+      "sha256": "32f152ed0bbcf1b8095e52105a71cc69fe79f73072c9125d90ca56ba4aec4370"
+    },
+    {
+      "name": "bibtex_Duy.parquet",
+      "bytes": 32142872,
+      "sha256": "0521b3634d9f4ac5625a8b49f78a85fea5ec9f9ec211a6e926babb5162a0a090"
+    },
+    {
+      "name": "bibtex_Hao.parquet",
+      "bytes": 48704261,
+      "sha256": "904bb92780d153d52403d91c7d1c5cbfbaa6f3b506d6eb4f6e6f3c3261745735"
+    },
+    {
+      "name": "bibtex_Tuan.parquet",
+      "bytes": 31630134,
+      "sha256": "afe904dea5d367dd94a1919b8b01b542af682036480b729d28d6de4a33eb1a46"
+    }
+  ]
+}
