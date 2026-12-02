@@ -1,0 +1,56 @@
+{
+  "internal_checks": 290,
+  "broken_internal": [],
+  "external": [
+    {
+      "url": "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js",
+      "status": 200,
+      "final_url": "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+    },
+    {
+      "url": "https://github.com/ahtuan171/arXiv-Project",
+      "status": 200,
+      "final_url": "https://github.com/ahtuan171/arXiv-Project"
+    },
+    {
+      "url": "https://github.com/ahtuan171/arXiv-Project#readme",
+      "status": 200,
+      "final_url": "https://github.com/ahtuan171/arXiv-Project#readme"
+    },
+    {
+      "url": "https://github.com/ahtuan171/arXiv-Project/blob/509530151ed6339ade7c99d42c80aea28a9c8db8/docs/pr17-review.md",
+      "status": 200,
+      "final_url": "https://github.com/ahtuan171/arXiv-Project/blob/509530151ed6339ade7c99d42c80aea28a9c8db8/docs/pr17-review.md",
+      "previous_attempt": {
+        "url": "https://github.com/ahtuan171/arXiv-Project/blob/509530151ed6339ade7c99d42c80aea28a9c8db8/docs/pr17-review.md",
+        "status": 503,
+        "final_url": "https://github.com/ahtuan171/arXiv-Project/blob/509530151ed6339ade7c99d42c80aea28a9c8db8/docs/pr17-review.md"
+      }
+    },
+    {
+      "url": "https://github.com/ahtuan171/arXiv-Project/tree/46fbf461a46e6c77bb702392c950ad2c12cd5903/src/matching_module",
+      "status": 200,
+      "final_url": "https://github.com/ahtuan171/arXiv-Project/tree/46fbf461a46e6c77bb702392c950ad2c12cd5903/src/matching_module"
+    },
+    {
+      "url": "https://github.com/ahtuan171/arXiv-Project/tree/509530151ed6339ade7c99d42c80aea28a9c8db8/docs/review-evidence/m3/five-member-run",
+      "status": 200,
+      "final_url": "https://github.com/ahtuan171/arXiv-Project/tree/509530151ed6339ade7c99d42c80aea28a9c8db8/docs/review-evidence/m3/five-member-run"
+    },
+    {
+      "url": "https://hcmus-cs-ta.github.io/lab-book/intro-ds/statement/",
+      "status": 200,
+      "final_url": "https://hcmus-cs-ta.github.io/lab-book/intro-ds/statement/"
+    },
+    {
+      "url": "https://hcmus-cs-ta.github.io/lab-book/intro-ds/statement/matching/",
+      "status": 200,
+      "final_url": "https://hcmus-cs-ta.github.io/lab-book/intro-ds/statement/matching/"
+    },
+    {
+      "url": "https://hcmus-cs-ta.github.io/lab-book/intro-ds/statement/parsing/",
+      "status": 200,
+      "final_url": "https://hcmus-cs-ta.github.io/lab-book/intro-ds/statement/parsing/"
+    }
+  ]
+}

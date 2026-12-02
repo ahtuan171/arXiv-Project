@@ -1,0 +1,794 @@
+[
+  {
+    "page": "intro",
+    "layout": "desktop",
+    "errors": [],
+    "failed": [],
+    "title": "arXiv Project — arXiv Project",
+    "flows": [],
+    "viewport": 1440,
+    "bodyWidth": 1440,
+    "images": [],
+    "plotly": [],
+    "visibleCode": 0,
+    "headings": [
+      {
+        "level": "H1",
+        "text": "arXiv Project"
+      },
+      {
+        "level": "H2",
+        "text": "Từ dữ liệu thô đến bằng chứng đối sánh"
+      },
+      {
+        "level": "H2",
+        "text": "Cách đọc và tái lập"
+      },
+      {
+        "level": "H2",
+        "text": "Thành viên"
+      }
+    ],
+    "math": 0,
+    "mathErrors": [],
+    "tables": 2,
+    "internalLinks": [
+      "#arxiv-project",
+      "#tu-du-lieu-tho-den-bang-chung-doi-sanh",
+      "#cach-doc-va-tai-lap",
+      "#thanh-vien"
+    ],
+    "externalLinks": [
+      "https://hcmus-cs-ta.github.io/lab-book/intro-ds/statement/",
+      "https://github.com/ahtuan171/arXiv-Project#readme",
+      "https://github.com/ahtuan171/arXiv-Project"
+    ]
+  },
+  {
+    "page": "01_m1_crawling",
+    "layout": "desktop",
+    "errors": [],
+    "failed": [],
+    "title": "Chương 1 — Milestone 1: Thu thập Dữ liệu (Data Crawling) — arXiv Project",
+    "flows": [
+      {
+        "items": 7,
+        "width": 790,
+        "scrollWidth": 790
+      }
+    ],
+    "viewport": 1440,
+    "bodyWidth": 1440,
+    "images": [
+      {
+        "src": "_images/71b9ecb0cf4626bad5a618ea663566c74a25ad9cfd769d91c7daed3219dfab07.png",
+        "loaded": true
+      },
+      {
+        "src": "_images/979307daa06cdca346c8ca3fdf9aa7612b5fe0dada7e61c8a57ae71e2e940689.png",
+        "loaded": true
+      },
+      {
+        "src": "_images/3da5b90c4342f891fc940b003d1dac2d289c682c520f30d3908b4488c4b79692.png",
+        "loaded": true
+      },
+      {
+        "src": "_images/c3f27f0bd6d39eb0d311ac2ce5605045ce42c92b0b9010e4dcf8034974441c81.png",
+        "loaded": true
+      },
+      {
+        "src": "_images/0d947dc2b03c0d9569a65ce40d326d4f8a459d2b8191dd0b86620b64c6e9c007.png",
+        "loaded": true
+      },
+      {
+        "src": "_images/5b60a625e246fb05a090f2523a7b2d903b790bed6ba0dd5ed62e789a7da2cbbb.png",
+        "loaded": true
+      },
+      {
+        "src": "_images/bb1bf7bb5016aa698bf2512097be887ffb6a0b241a94d9572c967726bcd968ee.png",
+        "loaded": true
+      }
+    ],
+    "plotly": [],
+    "visibleCode": 0,
+    "headings": [
+      {
+        "level": "H1",
+        "text": "Chương 1 — Milestone 1: Thu thập Dữ liệu (Data Crawling)"
+      },
+      {
+        "level": "H2",
+        "text": "1.0. Tổng quan và mẫu số"
+      },
+      {
+        "level": "H2",
+        "text": "1.1. Phương pháp & Quy trình Thu thập Dữ liệu"
+      },
+      {
+        "level": "H2",
+        "text": "1.2. Thống kê & Phân tích Tập Dữ liệu Thô (Corpus Analysis)"
+      },
+      {
+        "level": "H3",
+        "text": "1.2.1. Tình trạng tải nguồn theo dải ID và Phân bố số phiên bản"
+      },
+      {
+        "level": "H3",
+        "text": "1.2.2. Phân bố Trích dẫn Học thuật và Kích thước Tệp Nguồn"
+      },
+      {
+        "level": "H3",
+        "text": "1.2.3. Cấu trúc Tệp TeX, Tỷ lệ PDF-only và Phân loại Chuyên ngành"
+      },
+      {
+        "level": "H2",
+        "text": "1.3. Phân tích Độ phủ Phiên bản (Version Coverage)"
+      },
+      {
+        "level": "H2",
+        "text": "1.4. Hiệu năng Hệ thống (Benchmark trên Google Colab CPU-only)"
+      },
+      {
+        "level": "H2",
+        "text": "1.5. Đánh giá Chất lượng Dữ liệu & Chuẩn bị cho Milestone 2"
+      },
+      {
+        "level": "H3",
+        "text": "1.5.1. Các vấn đề kỹ thuật đã xử lý"
+      },
+      {
+        "level": "H3",
+        "text": "1.5.2. Chuyển giao sang Milestone 2"
+      },
+      {
+        "level": "H3",
+        "text": "Key Findings và chuyển giao"
+      }
+    ],
+    "math": 4,
+    "mathErrors": [],
+    "tables": 6,
+    "internalLinks": [
+      "#chuong-1-milestone-1-thu-thap-du-lieu-data-crawling",
+      "#tong-quan-va-mau-so",
+      "#phuong-phap-quy-trinh-thu-thap-du-lieu",
+      "#thong-ke-phan-tich-tap-du-lieu-tho-corpus-analysis",
+      "#tinh-trang-tai-nguon-theo-dai-id-va-phan-bo-so-phien-ban",
+      "#phan-bo-trich-dan-hoc-thuat-va-kich-thuoc-tep-nguon",
+      "#cau-truc-tep-tex-ty-le-pdf-only-va-phan-loai-chuyen-nganh",
+      "#phan-tich-do-phu-phien-ban-version-coverage",
+      "#hieu-nang-he-thong-benchmark-tren-google-colab-cpu-only",
+      "#danh-gia-chat-luong-du-lieu-chuan-bi-cho-milestone-2",
+      "#cac-van-de-ky-thuat-da-xu-ly",
+      "#chuyen-giao-sang-milestone-2",
+      "#key-findings-va-chuyen-giao",
+      "02_m2_parsing.html"
+    ],
+    "externalLinks": []
+  },
+  {
+    "page": "02_m2_parsing",
+    "layout": "desktop",
+    "errors": [],
+    "failed": [],
+    "title": "Chương 2 — Milestone 2: Phân tích Cấu trúc và Chuẩn hóa (Parsing & Standardization) — arXiv Project",
+    "flows": [],
+    "viewport": 1440,
+    "bodyWidth": 1440,
+    "images": [
+      {
+        "src": "_images/9834e2e2a4f4c520910d6845e474470b627d108beea2c3135c5c2f6a0eb7d1ad.png",
+        "loaded": true
+      },
+      {
+        "src": "_images/d893d177043f5204a753831ea81b90f106fc8f504b9046bd39489a3121020c5d.png",
+        "loaded": true
+      },
+      {
+        "src": "_images/00860bffa7fb76fb65a26c28c88aa25350a80d1ba28240a0fcb91ccec853ea90.png",
+        "loaded": true
+      },
+      {
+        "src": "_images/846cc35eb8006822e42d6da2729b41540e4926fe96186f86b472a5065e4856a7.png",
+        "loaded": true
+      }
+    ],
+    "plotly": [
+      {
+        "rendered": true,
+        "width": 790.40625
+      },
+      {
+        "rendered": true,
+        "width": 790.40625
+      },
+      {
+        "rendered": true,
+        "width": 790.40625
+      }
+    ],
+    "visibleCode": 0,
+    "headings": [
+      {
+        "level": "H1",
+        "text": "Chương 2 — Milestone 2: Phân tích Cấu trúc và Chuẩn hóa (Parsing & Standardization)"
+      },
+      {
+        "level": "H2",
+        "text": "2.0. Tổng quan: từ tệp nguồn đến dữ liệu đối sánh"
+      },
+      {
+        "level": "H2",
+        "text": "2.1. Phân tích Cây phân cấp (Hierarchical Parsing) và Thiết kế Schema"
+      },
+      {
+        "level": "H3",
+        "text": "2.1.1. Schema 3 bảng đầu ra và Dòng dữ liệu mẫu"
+      },
+      {
+        "level": "H3",
+        "text": "2.1.2. Kết quả Parsing và Độ phủ Phiên bản Thực tế"
+      },
+      {
+        "level": "H3",
+        "text": "Ví dụ Before–After (minh họa được dựng, không phải mẫu quan sát)"
+      },
+      {
+        "level": "H2",
+        "text": "2.2. Chuẩn hóa Dữ liệu và Chuyển đổi BibTeX"
+      },
+      {
+        "level": "H2",
+        "text": "2.3. Khử trùng lặp xuyên Phiên bản (Deduplication) và Đối chiếu Dung lượng"
+      },
+      {
+        "level": "H2",
+        "text": "2.4. Hiệu năng Hệ thống (5 Lượt chạy Độc lập trên Google Colab CPU-only)"
+      },
+      {
+        "level": "H2",
+        "text": "2.5. Key Findings và đầu vào cho M3"
+      },
+      {
+        "level": "H2",
+        "text": "2.6. Phụ lục: Danh sách 20 bài có TeX nhưng không parse thành công"
+      }
+    ],
+    "math": 2,
+    "mathErrors": [],
+    "tables": 11,
+    "internalLinks": [
+      "#chuong-2-milestone-2-phan-tich-cau-truc-va-chuan-hoa-parsing-standardization",
+      "#tong-quan-tu-tep-nguon-den-du-lieu-doi-sanh",
+      "#phan-tich-cay-phan-cap-hierarchical-parsing-va-thiet-ke-schema",
+      "#schema-3-bang-dau-ra-va-dong-du-lieu-mau",
+      "#ket-qua-parsing-va-do-phu-phien-ban-thuc-te",
+      "#vi-du-beforeafter-minh-hoa-duoc-dung-khong-phai-mau-quan-sat",
+      "#chuan-hoa-du-lieu-va-chuyen-doi-bibtex",
+      "#khu-trung-lap-xuyen-phien-ban-deduplication-va-doi-chieu-dung-luong",
+      "#hieu-nang-he-thong-5-luot-chay-doc-lap-tren-google-colab-cpu-only",
+      "#key-findings-va-dau-vao-cho-m3",
+      "03_m3_matching.html",
+      "#phu-luc-danh-sach-20-bai-co-tex-nhung-khong-parse-thanh-cong"
+    ],
+    "externalLinks": [
+      "https://hcmus-cs-ta.github.io/lab-book/intro-ds/statement/parsing/",
+      "https://plotly.com/",
+      "https://plotly.com/",
+      "https://plotly.com/"
+    ]
+  },
+  {
+    "page": "03_m3_matching",
+    "layout": "desktop",
+    "errors": [],
+    "failed": [],
+    "title": "Chương 3 — Milestone 3: Đối sánh tài liệu tham khảo (Reference Matching) — arXiv Project",
+    "flows": [
+      {
+        "items": 8,
+        "width": 790,
+        "scrollWidth": 790
+      }
+    ],
+    "viewport": 1440,
+    "bodyWidth": 1440,
+    "images": [
+      {
+        "src": "_images/533bf9a91b1f837302829682ce934df2d73d0885c0c3f6b2ff0e70d71953394b.png",
+        "loaded": true
+      },
+      {
+        "src": "_images/24f1ef5a336e6e8d39dd171b3e524178403c136d63d53a2e10d4e1c4845d0041.png",
+        "loaded": true
+      },
+      {
+        "src": "_images/9df5399949dc8c8ff3ad8cbc097677db73000be1b5f206677ed5459fe3be5025.png",
+        "loaded": true
+      },
+      {
+        "src": "_images/f2346c6613dbee412a9853713b0834bd32dbf5c8535f39fe0f475ddc7466a8a5.png",
+        "loaded": true
+      },
+      {
+        "src": "_images/916ccda434d979ac64e7db135aeec69d9f9d72e8921bfccf517fcce9c041233d.png",
+        "loaded": true
+      },
+      {
+        "src": "_images/1a1e1e019e48b762ac03255c86467aa226262d8c01b5242145fad78506a226aa.png",
+        "loaded": true
+      },
+      {
+        "src": "_images/83a08403e1437cc141fc7ed4d0f12e68db471f6f71506d189570bec87b5c2e8b.png",
+        "loaded": true
+      }
+    ],
+    "plotly": [],
+    "visibleCode": 0,
+    "headings": [
+      {
+        "level": "H1",
+        "text": "Chương 3 — Milestone 3: Đối sánh tài liệu tham khảo (Reference Matching)"
+      },
+      {
+        "level": "H2",
+        "text": "3.1. Bài toán và câu hỏi nghiên cứu"
+      },
+      {
+        "level": "H2",
+        "text": "3.2. Kiến trúc đối sánh từ đầu đến cuối"
+      },
+      {
+        "level": "H2",
+        "text": "3.3. Xây dựng nhãn và tập dữ liệu"
+      },
+      {
+        "level": "H2",
+        "text": "3.4. Tạo ứng viên và thiết kế đặc trưng"
+      },
+      {
+        "level": "H2",
+        "text": "3.5. Phân tích khả năng phân biệt của đặc trưng"
+      },
+      {
+        "level": "H2",
+        "text": "3.6. So sánh và lựa chọn mô hình"
+      },
+      {
+        "level": "H2",
+        "text": "3.7. Đánh giá xếp hạng và kết quả test gộp"
+      },
+      {
+        "level": "H2",
+        "text": "3.8. Ablation và mức độ vững của kết quả"
+      },
+      {
+        "level": "H2",
+        "text": "3.9. Phân tích lỗi và hiệu năng hệ thống"
+      },
+      {
+        "level": "H2",
+        "text": "3.10. Key Findings, giới hạn và kết luận"
+      }
+    ],
+    "math": 2,
+    "mathErrors": [],
+    "tables": 6,
+    "internalLinks": [
+      "#chuong-3-milestone-3-doi-sanh-tai-lieu-tham-khao-reference-matching",
+      "#bai-toan-va-cau-hoi-nghien-cuu",
+      "#kien-truc-doi-sanh-tu-dau-den-cuoi",
+      "#xay-dung-nhan-va-tap-du-lieu",
+      "#tao-ung-vien-va-thiet-ke-dac-trung",
+      "#phan-tich-kha-nang-phan-biet-cua-dac-trung",
+      "#so-sanh-va-lua-chon-mo-hinh",
+      "#danh-gia-xep-hang-va-ket-qua-test-gop",
+      "#ablation-va-muc-do-vung-cua-ket-qua",
+      "#phan-tich-loi-va-hieu-nang-he-thong",
+      "#key-findings-gioi-han-va-ket-luan",
+      "intro.html"
+    ],
+    "externalLinks": [
+      "https://github.com/ahtuan171/arXiv-Project/tree/46fbf461a46e6c77bb702392c950ad2c12cd5903/src/matching_module",
+      "https://github.com/ahtuan171/arXiv-Project/tree/509530151ed6339ade7c99d42c80aea28a9c8db8/docs/review-evidence/m3/five-member-run",
+      "https://github.com/ahtuan171/arXiv-Project/blob/509530151ed6339ade7c99d42c80aea28a9c8db8/docs/pr17-review.md",
+      "https://hcmus-cs-ta.github.io/lab-book/intro-ds/statement/matching/"
+    ]
+  },
+  {
+    "page": "intro",
+    "layout": "mobile",
+    "errors": [],
+    "failed": [],
+    "title": "arXiv Project — arXiv Project",
+    "flows": [],
+    "viewport": 390,
+    "bodyWidth": 390,
+    "images": [],
+    "plotly": [],
+    "visibleCode": 0,
+    "headings": [
+      {
+        "level": "H1",
+        "text": "arXiv Project"
+      },
+      {
+        "level": "H2",
+        "text": "Từ dữ liệu thô đến bằng chứng đối sánh"
+      },
+      {
+        "level": "H2",
+        "text": "Cách đọc và tái lập"
+      },
+      {
+        "level": "H2",
+        "text": "Thành viên"
+      }
+    ],
+    "math": 0,
+    "mathErrors": [],
+    "tables": 2,
+    "internalLinks": [
+      "#arxiv-project",
+      "#tu-du-lieu-tho-den-bang-chung-doi-sanh",
+      "#cach-doc-va-tai-lap",
+      "#thanh-vien"
+    ],
+    "externalLinks": [
+      "https://hcmus-cs-ta.github.io/lab-book/intro-ds/statement/",
+      "https://github.com/ahtuan171/arXiv-Project#readme",
+      "https://github.com/ahtuan171/arXiv-Project"
+    ]
+  },
+  {
+    "page": "01_m1_crawling",
+    "layout": "mobile",
+    "errors": [],
+    "failed": [],
+    "title": "Chương 1 — Milestone 1: Thu thập Dữ liệu (Data Crawling) — arXiv Project",
+    "flows": [
+      {
+        "items": 7,
+        "width": 334,
+        "scrollWidth": 334
+      }
+    ],
+    "viewport": 390,
+    "bodyWidth": 390,
+    "images": [
+      {
+        "src": "_images/71b9ecb0cf4626bad5a618ea663566c74a25ad9cfd769d91c7daed3219dfab07.png",
+        "loaded": true
+      },
+      {
+        "src": "_images/979307daa06cdca346c8ca3fdf9aa7612b5fe0dada7e61c8a57ae71e2e940689.png",
+        "loaded": true
+      },
+      {
+        "src": "_images/3da5b90c4342f891fc940b003d1dac2d289c682c520f30d3908b4488c4b79692.png",
+        "loaded": true
+      },
+      {
+        "src": "_images/c3f27f0bd6d39eb0d311ac2ce5605045ce42c92b0b9010e4dcf8034974441c81.png",
+        "loaded": true
+      },
+      {
+        "src": "_images/0d947dc2b03c0d9569a65ce40d326d4f8a459d2b8191dd0b86620b64c6e9c007.png",
+        "loaded": true
+      },
+      {
+        "src": "_images/5b60a625e246fb05a090f2523a7b2d903b790bed6ba0dd5ed62e789a7da2cbbb.png",
+        "loaded": true
+      },
+      {
+        "src": "_images/bb1bf7bb5016aa698bf2512097be887ffb6a0b241a94d9572c967726bcd968ee.png",
+        "loaded": true
+      }
+    ],
+    "plotly": [],
+    "visibleCode": 0,
+    "headings": [
+      {
+        "level": "H1",
+        "text": "Chương 1 — Milestone 1: Thu thập Dữ liệu (Data Crawling)"
+      },
+      {
+        "level": "H2",
+        "text": "1.0. Tổng quan và mẫu số"
+      },
+      {
+        "level": "H2",
+        "text": "1.1. Phương pháp & Quy trình Thu thập Dữ liệu"
+      },
+      {
+        "level": "H2",
+        "text": "1.2. Thống kê & Phân tích Tập Dữ liệu Thô (Corpus Analysis)"
+      },
+      {
+        "level": "H3",
+        "text": "1.2.1. Tình trạng tải nguồn theo dải ID và Phân bố số phiên bản"
+      },
+      {
+        "level": "H3",
+        "text": "1.2.2. Phân bố Trích dẫn Học thuật và Kích thước Tệp Nguồn"
+      },
+      {
+        "level": "H3",
+        "text": "1.2.3. Cấu trúc Tệp TeX, Tỷ lệ PDF-only và Phân loại Chuyên ngành"
+      },
+      {
+        "level": "H2",
+        "text": "1.3. Phân tích Độ phủ Phiên bản (Version Coverage)"
+      },
+      {
+        "level": "H2",
+        "text": "1.4. Hiệu năng Hệ thống (Benchmark trên Google Colab CPU-only)"
+      },
+      {
+        "level": "H2",
+        "text": "1.5. Đánh giá Chất lượng Dữ liệu & Chuẩn bị cho Milestone 2"
+      },
+      {
+        "level": "H3",
+        "text": "1.5.1. Các vấn đề kỹ thuật đã xử lý"
+      },
+      {
+        "level": "H3",
+        "text": "1.5.2. Chuyển giao sang Milestone 2"
+      },
+      {
+        "level": "H3",
+        "text": "Key Findings và chuyển giao"
+      }
+    ],
+    "math": 4,
+    "mathErrors": [],
+    "tables": 6,
+    "internalLinks": [
+      "#chuong-1-milestone-1-thu-thap-du-lieu-data-crawling",
+      "#tong-quan-va-mau-so",
+      "#phuong-phap-quy-trinh-thu-thap-du-lieu",
+      "#thong-ke-phan-tich-tap-du-lieu-tho-corpus-analysis",
+      "#tinh-trang-tai-nguon-theo-dai-id-va-phan-bo-so-phien-ban",
+      "#phan-bo-trich-dan-hoc-thuat-va-kich-thuoc-tep-nguon",
+      "#cau-truc-tep-tex-ty-le-pdf-only-va-phan-loai-chuyen-nganh",
+      "#phan-tich-do-phu-phien-ban-version-coverage",
+      "#hieu-nang-he-thong-benchmark-tren-google-colab-cpu-only",
+      "#danh-gia-chat-luong-du-lieu-chuan-bi-cho-milestone-2",
+      "#cac-van-de-ky-thuat-da-xu-ly",
+      "#chuyen-giao-sang-milestone-2",
+      "#key-findings-va-chuyen-giao",
+      "02_m2_parsing.html"
+    ],
+    "externalLinks": []
+  },
+  {
+    "page": "02_m2_parsing",
+    "layout": "mobile",
+    "errors": [],
+    "failed": [],
+    "title": "Chương 2 — Milestone 2: Phân tích Cấu trúc và Chuẩn hóa (Parsing & Standardization) — arXiv Project",
+    "flows": [],
+    "viewport": 390,
+    "bodyWidth": 390,
+    "images": [
+      {
+        "src": "_images/9834e2e2a4f4c520910d6845e474470b627d108beea2c3135c5c2f6a0eb7d1ad.png",
+        "loaded": true
+      },
+      {
+        "src": "_images/d893d177043f5204a753831ea81b90f106fc8f504b9046bd39489a3121020c5d.png",
+        "loaded": true
+      },
+      {
+        "src": "_images/00860bffa7fb76fb65a26c28c88aa25350a80d1ba28240a0fcb91ccec853ea90.png",
+        "loaded": true
+      },
+      {
+        "src": "_images/846cc35eb8006822e42d6da2729b41540e4926fe96186f86b472a5065e4856a7.png",
+        "loaded": true
+      }
+    ],
+    "plotly": [
+      {
+        "rendered": true,
+        "width": 760
+      },
+      {
+        "rendered": true,
+        "width": 760
+      },
+      {
+        "rendered": true,
+        "width": 760
+      }
+    ],
+    "visibleCode": 0,
+    "headings": [
+      {
+        "level": "H1",
+        "text": "Chương 2 — Milestone 2: Phân tích Cấu trúc và Chuẩn hóa (Parsing & Standardization)"
+      },
+      {
+        "level": "H2",
+        "text": "2.0. Tổng quan: từ tệp nguồn đến dữ liệu đối sánh"
+      },
+      {
+        "level": "H2",
+        "text": "2.1. Phân tích Cây phân cấp (Hierarchical Parsing) và Thiết kế Schema"
+      },
+      {
+        "level": "H3",
+        "text": "2.1.1. Schema 3 bảng đầu ra và Dòng dữ liệu mẫu"
+      },
+      {
+        "level": "H3",
+        "text": "2.1.2. Kết quả Parsing và Độ phủ Phiên bản Thực tế"
+      },
+      {
+        "level": "H3",
+        "text": "Ví dụ Before–After (minh họa được dựng, không phải mẫu quan sát)"
+      },
+      {
+        "level": "H2",
+        "text": "2.2. Chuẩn hóa Dữ liệu và Chuyển đổi BibTeX"
+      },
+      {
+        "level": "H2",
+        "text": "2.3. Khử trùng lặp xuyên Phiên bản (Deduplication) và Đối chiếu Dung lượng"
+      },
+      {
+        "level": "H2",
+        "text": "2.4. Hiệu năng Hệ thống (5 Lượt chạy Độc lập trên Google Colab CPU-only)"
+      },
+      {
+        "level": "H2",
+        "text": "2.5. Key Findings và đầu vào cho M3"
+      },
+      {
+        "level": "H2",
+        "text": "2.6. Phụ lục: Danh sách 20 bài có TeX nhưng không parse thành công"
+      }
+    ],
+    "math": 2,
+    "mathErrors": [],
+    "tables": 11,
+    "internalLinks": [
+      "#chuong-2-milestone-2-phan-tich-cau-truc-va-chuan-hoa-parsing-standardization",
+      "#tong-quan-tu-tep-nguon-den-du-lieu-doi-sanh",
+      "#phan-tich-cay-phan-cap-hierarchical-parsing-va-thiet-ke-schema",
+      "#schema-3-bang-dau-ra-va-dong-du-lieu-mau",
+      "#ket-qua-parsing-va-do-phu-phien-ban-thuc-te",
+      "#vi-du-beforeafter-minh-hoa-duoc-dung-khong-phai-mau-quan-sat",
+      "#chuan-hoa-du-lieu-va-chuyen-doi-bibtex",
+      "#khu-trung-lap-xuyen-phien-ban-deduplication-va-doi-chieu-dung-luong",
+      "#hieu-nang-he-thong-5-luot-chay-doc-lap-tren-google-colab-cpu-only",
+      "#key-findings-va-dau-vao-cho-m3",
+      "03_m3_matching.html",
+      "#phu-luc-danh-sach-20-bai-co-tex-nhung-khong-parse-thanh-cong"
+    ],
+    "externalLinks": [
+      "https://hcmus-cs-ta.github.io/lab-book/intro-ds/statement/parsing/",
+      "https://plotly.com/",
+      "https://plotly.com/",
+      "https://plotly.com/"
+    ]
+  },
+  {
+    "page": "03_m3_matching",
+    "layout": "mobile",
+    "errors": [],
+    "failed": [],
+    "title": "Chương 3 — Milestone 3: Đối sánh tài liệu tham khảo (Reference Matching) — arXiv Project",
+    "flows": [
+      {
+        "items": 8,
+        "width": 334,
+        "scrollWidth": 334
+      }
+    ],
+    "viewport": 390,
+    "bodyWidth": 390,
+    "images": [
+      {
+        "src": "_images/533bf9a91b1f837302829682ce934df2d73d0885c0c3f6b2ff0e70d71953394b.png",
+        "loaded": true
+      },
+      {
+        "src": "_images/24f1ef5a336e6e8d39dd171b3e524178403c136d63d53a2e10d4e1c4845d0041.png",
+        "loaded": true
+      },
+      {
+        "src": "_images/9df5399949dc8c8ff3ad8cbc097677db73000be1b5f206677ed5459fe3be5025.png",
+        "loaded": true
+      },
+      {
+        "src": "_images/f2346c6613dbee412a9853713b0834bd32dbf5c8535f39fe0f475ddc7466a8a5.png",
+        "loaded": true
+      },
+      {
+        "src": "_images/916ccda434d979ac64e7db135aeec69d9f9d72e8921bfccf517fcce9c041233d.png",
+        "loaded": true
+      },
+      {
+        "src": "_images/1a1e1e019e48b762ac03255c86467aa226262d8c01b5242145fad78506a226aa.png",
+        "loaded": true
+      },
+      {
+        "src": "_images/83a08403e1437cc141fc7ed4d0f12e68db471f6f71506d189570bec87b5c2e8b.png",
+        "loaded": true
+      }
+    ],
+    "plotly": [],
+    "visibleCode": 0,
+    "headings": [
+      {
+        "level": "H1",
+        "text": "Chương 3 — Milestone 3: Đối sánh tài liệu tham khảo (Reference Matching)"
+      },
+      {
+        "level": "H2",
+        "text": "3.1. Bài toán và câu hỏi nghiên cứu"
+      },
+      {
+        "level": "H2",
+        "text": "3.2. Kiến trúc đối sánh từ đầu đến cuối"
+      },
+      {
+        "level": "H2",
+        "text": "3.3. Xây dựng nhãn và tập dữ liệu"
+      },
+      {
+        "level": "H2",
+        "text": "3.4. Tạo ứng viên và thiết kế đặc trưng"
+      },
+      {
+        "level": "H2",
+        "text": "3.5. Phân tích khả năng phân biệt của đặc trưng"
+      },
+      {
+        "level": "H2",
+        "text": "3.6. So sánh và lựa chọn mô hình"
+      },
+      {
+        "level": "H2",
+        "text": "3.7. Đánh giá xếp hạng và kết quả test gộp"
+      },
+      {
+        "level": "H2",
+        "text": "3.8. Ablation và mức độ vững của kết quả"
+      },
+      {
+        "level": "H2",
+        "text": "3.9. Phân tích lỗi và hiệu năng hệ thống"
+      },
+      {
+        "level": "H2",
+        "text": "3.10. Key Findings, giới hạn và kết luận"
+      }
+    ],
+    "math": 2,
+    "mathErrors": [],
+    "tables": 6,
+    "internalLinks": [
+      "#chuong-3-milestone-3-doi-sanh-tai-lieu-tham-khao-reference-matching",
+      "#bai-toan-va-cau-hoi-nghien-cuu",
+      "#kien-truc-doi-sanh-tu-dau-den-cuoi",
+      "#xay-dung-nhan-va-tap-du-lieu",
+      "#tao-ung-vien-va-thiet-ke-dac-trung",
+      "#phan-tich-kha-nang-phan-biet-cua-dac-trung",
+      "#so-sanh-va-lua-chon-mo-hinh",
+      "#danh-gia-xep-hang-va-ket-qua-test-gop",
+      "#ablation-va-muc-do-vung-cua-ket-qua",
+      "#phan-tich-loi-va-hieu-nang-he-thong",
+      "#key-findings-gioi-han-va-ket-luan",
+      "intro.html"
+    ],
+    "externalLinks": [
+      "https://github.com/ahtuan171/arXiv-Project/tree/46fbf461a46e6c77bb702392c950ad2c12cd5903/src/matching_module",
+      "https://github.com/ahtuan171/arXiv-Project/tree/509530151ed6339ade7c99d42c80aea28a9c8db8/docs/review-evidence/m3/five-member-run",
+      "https://github.com/ahtuan171/arXiv-Project/blob/509530151ed6339ade7c99d42c80aea28a9c8db8/docs/pr17-review.md",
+      "https://hcmus-cs-ta.github.io/lab-book/intro-ds/statement/matching/"
+    ]
+  }
+]

@@ -1,0 +1,82 @@
+Running Jupyter-Book v1.0.4.post1
+Source Folder: /tmp/arxiv-final-book/book
+Config Path: /tmp/arxiv-final-book/book/_config.yml
+Output Path: /tmp/arxiv-final-book/book/_build/html
+Running Sphinx v7.4.7
+loading translations [vi]... done
+making output directory... done
+[etoc] Changing master_doc to 'intro'
+myst v3.0.1: MdParserConfig(commonmark_only=False, gfm_only=False, enable_extensions={'tasklist', 'colon_fence', 'dollarmath', 'linkify', 'substitution'}, disable_syntax=[], all_links_external=False, links_external_new_tab=False, url_schemes=('mailto', 'http', 'https'), ref_domains=None, fence_as_directive=set(), number_code_blocks=[], title_to_header=False, heading_anchors=0, heading_slug_func=None, html_meta={}, footnote_transition=True, words_per_minute=200, substitutions={}, linkify_fuzzy_links=True, dmath_allow_labels=True, dmath_allow_space=True, dmath_allow_digits=True, dmath_double_inline=False, update_mathjax=True, mathjax_classes='tex2jax_process|mathjax_process|math|output_area', enable_checkboxes=False, suppress_warnings=[], highlight_code_blocks=True)
+myst-nb v1.4.0: NbParserConfig(custom_formats={}, metadata_key='mystnb', cell_metadata_key='mystnb', kernel_rgx_aliases={}, eval_name_regex='^[a-zA-Z_][a-zA-Z0-9_]*$', execution_mode='force', execution_cache_path='', execution_excludepatterns=[], execution_timeout=600, execution_in_temp=False, execution_allow_errors=False, execution_raise_on_error=True, execution_show_tb=True, merge_streams=False, render_plugin='default', remove_code_source=False, remove_code_outputs=False, scroll_outputs=False, code_prompt_show='Show code cell {type}', code_prompt_hide='Hide code cell {type}', number_source_lines=False, output_stderr='remove-warn', render_text_lexer='myst-ansi', render_error_lexer='ipythontb', render_image_options={}, render_figure_options={}, render_markdown_format='commonmark', output_folder='build', append_css=True, metadata_to_fm=False)
+Using jupyter-cache at: /tmp/arxiv-final-book/book/_build/.jupyter_cache
+sphinx-multitoc-numbering v0.1.3: Loaded
+building [mo]: targets for 0 po files that are out of date
+writing output...
+building [html]: targets for 4 source files that are out of date
+updating environment: [new config] 4 added, 0 changed, 0 removed
+reading sources... [ 25%] 01_m1_crawling
+/tmp/arxiv-final-book/book/01_m1_crawling.ipynb: Executing notebook using local CWD [mystnb]
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+/tmp/arxiv-final-book/book/01_m1_crawling.ipynb: Executed notebook in 2.83 seconds [mystnb]
+reading sources... [ 50%] 02_m2_parsing
+/tmp/arxiv-final-book/book/02_m2_parsing.ipynb: Executing notebook using local CWD [mystnb]
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+/tmp/arxiv-final-book/book/02_m2_parsing.ipynb: Executed notebook in 2.44 seconds [mystnb]
+reading sources... [ 75%] 03_m3_matching
+/tmp/arxiv-final-book/book/03_m3_matching.ipynb: Executing notebook using local CWD [mystnb]
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+/tmp/arxiv-final-book/book/03_m3_matching.ipynb: Executed notebook in 2.09 seconds [mystnb]
+reading sources... [100%] intro
+
+looking for now-outdated files... none found
+pickling environment... done
+checking consistency... done
+preparing documents... done
+copying assets...
+copying static files... done
+copying extra files... done
+copying assets: done
+writing output... [ 25%] 01_m1_crawling
+writing output... [ 50%] 02_m2_parsing
+writing output... [ 75%] 03_m3_matching
+writing output... [100%] intro
+
+generating indices... genindex done
+writing additional pages... search done
+copying images... [  6%] _build/jupyter_execute/71b9ecb0cf4626bad5a618ea663566c74a25ad9cfd769d91c7daed3219dfab07.png
+copying images... [ 11%] _build/jupyter_execute/979307daa06cdca346c8ca3fdf9aa7612b5fe0dada7e61c8a57ae71e2e940689.png
+copying images... [ 17%] _build/jupyter_execute/3da5b90c4342f891fc940b003d1dac2d289c682c520f30d3908b4488c4b79692.png
+copying images... [ 22%] _build/jupyter_execute/c3f27f0bd6d39eb0d311ac2ce5605045ce42c92b0b9010e4dcf8034974441c81.png
+copying images... [ 28%] _build/jupyter_execute/0d947dc2b03c0d9569a65ce40d326d4f8a459d2b8191dd0b86620b64c6e9c007.png
+copying images... [ 33%] _build/jupyter_execute/5b60a625e246fb05a090f2523a7b2d903b790bed6ba0dd5ed62e789a7da2cbbb.png
+copying images... [ 39%] _build/jupyter_execute/bb1bf7bb5016aa698bf2512097be887ffb6a0b241a94d9572c967726bcd968ee.png
+copying images... [ 44%] _build/jupyter_execute/9834e2e2a4f4c520910d6845e474470b627d108beea2c3135c5c2f6a0eb7d1ad.png
+copying images... [ 50%] _build/jupyter_execute/d893d177043f5204a753831ea81b90f106fc8f504b9046bd39489a3121020c5d.png
+copying images... [ 56%] _build/jupyter_execute/00860bffa7fb76fb65a26c28c88aa25350a80d1ba28240a0fcb91ccec853ea90.png
+copying images... [ 61%] _build/jupyter_execute/846cc35eb8006822e42d6da2729b41540e4926fe96186f86b472a5065e4856a7.png
+copying images... [ 67%] _build/jupyter_execute/533bf9a91b1f837302829682ce934df2d73d0885c0c3f6b2ff0e70d71953394b.png
+copying images... [ 72%] _build/jupyter_execute/24f1ef5a336e6e8d39dd171b3e524178403c136d63d53a2e10d4e1c4845d0041.png
+copying images... [ 78%] _build/jupyter_execute/9df5399949dc8c8ff3ad8cbc097677db73000be1b5f206677ed5459fe3be5025.png
+copying images... [ 83%] _build/jupyter_execute/f2346c6613dbee412a9853713b0834bd32dbf5c8535f39fe0f475ddc7466a8a5.png
+copying images... [ 89%] _build/jupyter_execute/916ccda434d979ac64e7db135aeec69d9f9d72e8921bfccf517fcce9c041233d.png
+copying images... [ 94%] _build/jupyter_execute/1a1e1e019e48b762ac03255c86467aa226262d8c01b5242145fad78506a226aa.png
+copying images... [100%] _build/jupyter_execute/83a08403e1437cc141fc7ed4d0f12e68db471f6f71506d189570bec87b5c2e8b.png
+
+dumping search index in English (code: en)... done
+dumping object inventory... done
+[etoc] missing index.html written as redirect to 'intro.html'
+build succeeded.
+
+The HTML pages are in book/_build/html.
+
+===============================================================================
+
+Finished generating HTML for book.
+Your book's HTML pages are here:
+    book/_build/html/
+You can look at your book by opening this file in a browser:
+    book/_build/html/index.html
+Or paste this line directly into your browser bar:
+    file:///tmp/arxiv-final-book/book/_build/html/index.html
+
+===============================================================================

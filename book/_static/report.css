@@ -1,0 +1,41 @@
+/* Tables scroll within the article rather than widening the mobile viewport. */
+.report-table, .cell_output .output.text_html { overflow-x: auto; max-width: 100%; }
+.report-table:focus { outline: 2px solid #2c7fb8; outline-offset: 2px; }
+.report-table table { width: 100%; font-size: .92rem; }
+.report-table td, .report-table th { white-space: normal; min-width: 5rem; vertical-align: top; }
+.report-table td:last-child { min-width: 10rem; }
+.cell_output img { max-width: 100%; height: auto; }
+.cell_output .plotly-graph-div { max-width: 100%; }
+article p { line-height: 1.75; }
+.pipeline-overview { display: flex; gap: .75rem; align-items: stretch; margin: 1.5rem 0; }
+.pipeline-overview > div { flex: 1; border-top: 3px solid #2c7fb8; padding: 1rem; background: #f0f6fa; color: #17212b; }
+.pipeline-overview strong { display: block; margin-bottom: .4rem; }
+@media (max-width: 600px) {
+  .pipeline-overview { flex-direction: column; }
+  .bd-main .bd-content .bd-article-container { padding-left: .75rem; padding-right: .75rem; }
+  .cell_output .output.text_html table { font-size: .82rem; }
+  .report-table table { font-size: .82rem; }
+}
+
+/* Long endpoints and identifiers must wrap without widening the page. */
+article code.literal, article code.literal .pre { white-space: normal; overflow-wrap: anywhere; }
+article .cell_output { overflow-x: auto; max-width: 100%; }
+@media (max-width: 600px) {
+  article h1 { font-size: 1.8rem; }
+  article h2 { font-size: 1.45rem; }
+  article h3 { font-size: 1.2rem; }
+  article .cell_output > img { min-width: 680px; max-width: none; }
+  article .cell_output .plotly-graph-div { min-width: 760px; }
+}
+
+.report-flow { margin: 1.25rem 0; }
+.report-flow ol { list-style: none; padding: 0; display: grid; gap: 1.5rem; }
+.report-flow li { position: relative; border: 1px solid #2c7fb8; border-radius: .2rem; padding: .75rem; text-align: center; background: #f0f6fa; color: #17212b; }
+.report-flow li:not(:last-child)::after { content: '↓'; position: absolute; bottom: -1.5rem; left: 49%; color: #767676; }
+@media (max-width: 600px) {
+  article .cell_output:has(> img)::before,
+  article .cell_output:has(.plotly-graph-div)::before {
+    content: 'Biểu đồ rộng: vuốt ngang để đọc đầy đủ nhãn.';
+    display: block; font-size: .8rem; color: #555; margin-bottom: .5rem;
+  }
+}

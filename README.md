@@ -16,7 +16,7 @@ tại https://ahtuan171.github.io/arXiv-Project/). Xem [hướng dẫn notebook 
 ```
 src/            Mã nguồn pipeline (config.py, utils.py, các module crawl/parse/match)
 notebooks/      Notebook khám phá, thử nghiệm
-book/           Jupyter Book (báo cáo M1 + M2); hình và bảng sinh ra lúc build
+book/           Jupyter Book (báo cáo M1 + M2 + M3); hình và bảng sinh ra lúc build
 tests/          Unit test (pytest)
 ranges.yaml     Dải arXiv ID của từng thành viên
 data/           Dữ liệu cục bộ — KHÔNG commit (đã .gitignore)
@@ -149,3 +149,34 @@ See the [review report](docs/pr17-review.md) for evidence and provenance status.
 | Nguyễn Duy Hào | 24120306 | Thành viên |
 | Lý Phương Toàn | 24120231 | Thành viên |
 | Phạm Xuân Duy | 24120295 | Thành viên |
+
+
+## Final Jupyter Book: storytelling and offline reproduction
+
+The three Vietnamese chapters explain crawling, hierarchical parsing, and reference
+matching. M3 consumes the canonical schema-3 evidence in
+`docs/review-evidence/m3/five-member-run/`; report execution never fits a model.
+Production M3 source is documented at revision `46fbf46`, not imported into main.
+The independent poster branch/PR #18 is not merged by this work.
+
+```sh
+uv venv --python 3.11 /tmp/arxiv-book-env
+uv pip install --python /tmp/arxiv-book-env/bin/python -r book/requirements.txt
+PATH="/tmp/arxiv-book-env/bin:$PATH" python -m unittest discover -s book/tests -v
+PATH="/tmp/arxiv-book-env/bin:$PATH" jupyter-book clean book --all
+PATH="/tmp/arxiv-book-env/bin:$PATH" jupyter-book build book --all --warningiserror
+```
+
+Install dependencies first; book compilation then uses committed summaries only.
+All notebooks execute afresh (`execute_notebooks: force`); no raw datasets, API calls,
+or production training are required. Plotly is embedded for offline chart rendering;
+the standard theme's MathJax renderer may require network access for mathematical typesetting.
+Code is collapsed with a toggle, and wide tables scroll inside the article on mobile.
+Build output remains ignored. See [implementation plan](docs/final-book-plan.md) and
+[review evidence](docs/final-book-review.md) for comparison, validation and limitations.
+The public Pages site changes only after a main-branch deployment succeeds.
+
+Submission limitations remain explicit: independent manual-label curation is unresolved,
+M2 has a 175-entry discrepancy across 14 publications, full HF dataset schema validation
+is unperformed, and no public dataset URL has been verified. The official statement
+also calls for a separate report repository; this book currently lives in the code repository.
