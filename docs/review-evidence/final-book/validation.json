@@ -26,10 +26,10 @@
     "math": "MathJax containers rendered without merror; requires CDN for browser typesetting",
     "code_toggle": "open and close exercised on each chapter",
     "screenshots_external_directory": "/home/victor/Documents/NMKHDL/review-artifacts/final-book-storytelling",
-    "responsive_workflows": "HTML diagram nodes fit both viewport widths without overflow"
+    "responsive_workflows": "Four workflow observations (M1/M3 × desktop/mobile), no overflow"
   },
   "links": {
-    "internal_checks": 292,
+    "internal_checks": 290,
     "broken_internal": 0,
     "external_checks": 9,
     "all_external_http_200": true
@@ -63,11 +63,11 @@
     {
       "chapter": "02_m2_parsing",
       "markdown_words_before": 2413,
-      "markdown_words_after": 2889,
+      "markdown_words_after": 2913,
       "original_markdown_characters_retained_pct": 99.7,
       "figure_blocks_before": 6,
       "figure_blocks_after": 7,
-      "tables_before": 9,
+      "tables_before": 10,
       "tables_after": 11,
       "sections_before": [
         "2.1. Phân tích Cây phân cấp (Hierarchical Parsing) và Thiết kế Schema",

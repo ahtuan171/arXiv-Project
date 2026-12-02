@@ -5,6 +5,7 @@
     "errors": [],
     "failed": [],
     "title": "arXiv Project — arXiv Project",
+    "flows": [],
     "viewport": 1440,
     "bodyWidth": 1440,
     "images": [],
@@ -49,13 +50,16 @@
     "errors": [],
     "failed": [],
     "title": "Chương 1 — Milestone 1: Thu thập Dữ liệu (Data Crawling) — arXiv Project",
+    "flows": [
+      {
+        "items": 7,
+        "width": 790,
+        "scrollWidth": 790
+      }
+    ],
     "viewport": 1440,
     "bodyWidth": 1440,
     "images": [
-      {
-        "src": "_images/c8fb2cee6a7a56d1f757769c972dfd7fcc42449052beb75a560072a4890a8ee6.png",
-        "loaded": true
-      },
       {
         "src": "_images/71b9ecb0cf4626bad5a618ea663566c74a25ad9cfd769d91c7daed3219dfab07.png",
         "loaded": true
@@ -168,6 +172,7 @@
     "errors": [],
     "failed": [],
     "title": "Chương 2 — Milestone 2: Phân tích Cấu trúc và Chuẩn hóa (Parsing & Standardization) — arXiv Project",
+    "flows": [],
     "viewport": 1440,
     "bodyWidth": 1440,
     "images": [
@@ -279,13 +284,16 @@
     "errors": [],
     "failed": [],
     "title": "Chương 3 — Milestone 3: Đối sánh tài liệu tham khảo (Reference Matching) — arXiv Project",
+    "flows": [
+      {
+        "items": 8,
+        "width": 790,
+        "scrollWidth": 790
+      }
+    ],
     "viewport": 1440,
     "bodyWidth": 1440,
     "images": [
-      {
-        "src": "_images/d105b1e14100fef90435afc2a5fe5c59dea639c10dc783b8c25d19c25540e26c.png",
-        "loaded": true
-      },
       {
         "src": "_images/533bf9a91b1f837302829682ce934df2d73d0885c0c3f6b2ff0e70d71953394b.png",
         "loaded": true
@@ -393,6 +401,7 @@
     "errors": [],
     "failed": [],
     "title": "arXiv Project — arXiv Project",
+    "flows": [],
     "viewport": 390,
     "bodyWidth": 390,
     "images": [],
@@ -437,13 +446,16 @@
     "errors": [],
     "failed": [],
     "title": "Chương 1 — Milestone 1: Thu thập Dữ liệu (Data Crawling) — arXiv Project",
+    "flows": [
+      {
+        "items": 7,
+        "width": 334,
+        "scrollWidth": 334
+      }
+    ],
     "viewport": 390,
     "bodyWidth": 390,
     "images": [
-      {
-        "src": "_images/c8fb2cee6a7a56d1f757769c972dfd7fcc42449052beb75a560072a4890a8ee6.png",
-        "loaded": true
-      },
       {
         "src": "_images/71b9ecb0cf4626bad5a618ea663566c74a25ad9cfd769d91c7daed3219dfab07.png",
         "loaded": true
@@ -556,6 +568,7 @@
     "errors": [],
     "failed": [],
     "title": "Chương 2 — Milestone 2: Phân tích Cấu trúc và Chuẩn hóa (Parsing & Standardization) — arXiv Project",
+    "flows": [],
     "viewport": 390,
     "bodyWidth": 390,
     "images": [
@@ -667,13 +680,16 @@
     "errors": [],
     "failed": [],
     "title": "Chương 3 — Milestone 3: Đối sánh tài liệu tham khảo (Reference Matching) — arXiv Project",
+    "flows": [
+      {
+        "items": 8,
+        "width": 334,
+        "scrollWidth": 334
+      }
+    ],
     "viewport": 390,
     "bodyWidth": 390,
     "images": [
-      {
-        "src": "_images/d105b1e14100fef90435afc2a5fe5c59dea639c10dc783b8c25d19c25540e26c.png",
-        "loaded": true
-      },
       {
         "src": "_images/533bf9a91b1f837302829682ce934df2d73d0885c0c3f6b2ff0e70d71953394b.png",
         "loaded": true

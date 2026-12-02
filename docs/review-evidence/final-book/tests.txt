@@ -25,6 +25,6 @@ test_overlapping_stats_rejected (test_m2_report.M2ReviewTests.test_overlapping_s
 test_rates_use_actual_summed_counts (test_m2_report.M2ReviewTests.test_rates_use_actual_summed_counts) ... ok
 
 ----------------------------------------------------------------------
-Ran 25 tests in 0.268s
+Ran 25 tests in 0.269s
 
 OK

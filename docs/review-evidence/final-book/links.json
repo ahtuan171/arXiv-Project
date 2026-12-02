@@ -1,5 +1,5 @@
 {
-  "internal_checks": 292,
+  "internal_checks": 290,
   "broken_internal": [],
   "external": [
     {
@@ -20,7 +20,12 @@
     {
       "url": "https://github.com/ahtuan171/arXiv-Project/blob/509530151ed6339ade7c99d42c80aea28a9c8db8/docs/pr17-review.md",
       "status": 200,
-      "final_url": "https://github.com/ahtuan171/arXiv-Project/blob/509530151ed6339ade7c99d42c80aea28a9c8db8/docs/pr17-review.md"
+      "final_url": "https://github.com/ahtuan171/arXiv-Project/blob/509530151ed6339ade7c99d42c80aea28a9c8db8/docs/pr17-review.md",
+      "previous_attempt": {
+        "url": "https://github.com/ahtuan171/arXiv-Project/blob/509530151ed6339ade7c99d42c80aea28a9c8db8/docs/pr17-review.md",
+        "status": 503,
+        "final_url": "https://github.com/ahtuan171/arXiv-Project/blob/509530151ed6339ade7c99d42c80aea28a9c8db8/docs/pr17-review.md"
+      }
     },
     {
       "url": "https://github.com/ahtuan171/arXiv-Project/tree/46fbf461a46e6c77bb702392c950ad2c12cd5903/src/matching_module",

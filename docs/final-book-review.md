@@ -48,7 +48,7 @@ existing Markdown tables, after counts are checked in executed HTML.
 | Chapter | Markdown before → after | Figure blocks before → after | Tables before → after |
 |---|---:|---:|---:|
 | 01_m1_crawling | 2721 → 2840 | 7 → 8 | 5 → 6 |
-| 02_m2_parsing | 2413 → 2889 | 6 → 7 | 9 → 11 |
+| 02_m2_parsing | 2413 → 2913 | 6 → 7 | 10 → 11 |
 | 03_m3_matching | 822 → 2105 | 1 → 8 | 7 → 6 |
 
 All useful original M1/M2 analytical sections and charts remain; original Markdown
@@ -130,8 +130,9 @@ outside Git in `/home/victor/Documents/NMKHDL/review-artifacts/final-book-storyt
 The actual chapter screenshots and M3 figure panels were visually inspected, with legends
 moved clear of annotations and data. See browser.json and links.json for check scope.
 
-The four-page link scan checked 292 local file/fragment targets with **0 broken**;
-all **9 external URLs returned HTTP 200**. External fragment correctness is not
+The four-page link scan checked 290 local file/fragment targets with **0 broken**;
+all **9 external URLs returned HTTP 200** after retrying one transient GitHub 503;
+the unsuccessful attempt is retained in links.json. External fragment correctness is not
 inferred solely from HTTP success. The report source/document diff has no whitespace errors.
 GitHub Actions status for the final head is reported in the PR; no production Pages
 update is claimed before main merge and successful deployment.
