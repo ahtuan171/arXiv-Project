@@ -1,14 +1,14 @@
 ,roc_auc
 year_missing,0.49804425828990045
-arxiv_id_exact_match,0.6929540202322619
+arxiv_id_exact_match,0.7027176379095488
 year_exact_match,0.7410127250897917
 author_count_diff,0.8086486361093359
 year_abs_diff,0.8302654572573617
 title_len_ratio,0.8908214470974869
 title_exact_norm,0.8995375128468653
-title_char_ngram_cosine,0.9301607669408758
+title_char_ngram_cosine,0.9302027331757963
 title_seq_ratio,0.9305250034024547
-title_word_tfidf_cosine,0.9409140983007631
+title_word_tfidf_cosine,0.940719939874591
 title_jaccard,0.9413293784022199
 first_author_match,0.943175297983452
 title_in_ref_title,0.9459919619635927

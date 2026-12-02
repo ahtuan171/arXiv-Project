@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-01T10:47:34.059413+00:00",
-  "integrity_status": "m2_eda_checks_passed",
+  "generated_at": "2026-12-01T14:58:25.231602+00:00",
+  "integrity_status": "m2_eda_checks_passed_with_unresolved_bib_reconciliation",
   "semantic_validation_note": "parse_status == 'success' chỉ xác nhận parser chạy không văng lỗi/timeout; kiểm định đúng ngữ nghĩa cần đánh giá mẫu thủ công trên elements.parquet và hierarchy.parquet.",
   "scope_alignment_with_m1": {
     "assigned_target_papers": 25000,
@@ -253,6 +253,18 @@
         "missing_pct": 66.71,
         "populated_pct": 33.29
       }
+    },
+    "reconciliation": {
+      "stats_total": 1277115,
+      "parquet_total": 1276940,
+      "delta": 175,
+      "papers_in_stats": 24721,
+      "papers_in_export": 22257,
+      "empty_keys_present": 0,
+      "duplicate_export_keys": 0,
+      "discrepant_papers": 14,
+      "cause": "unresolved",
+      "causal_limit": "Exported empty-key counts do not prove earlier filtering; require before/after rows or export logs."
     }
   },
   "benchmark_m2": {
@@ -485,14 +497,6 @@
       "real_version_coverage": 0.08333333333333333
     },
     {
-      "arxiv_id": "2502.15215",
-      "id_range": "2502.13235-2502.18234",
-      "num_versions": 5,
-      "total_tex_versions": 1,
-      "parsed_versions": 1,
-      "real_version_coverage": 0.2
-    },
-    {
       "arxiv_id": "2501.12202",
       "id_range": "2501.07642-2501.12641",
       "num_versions": 5,
@@ -501,44 +505,12 @@
       "real_version_coverage": 0.2
     },
     {
-      "arxiv_id": "2502.01258",
-      "id_range": "2501.17642-2502.03234",
-      "num_versions": 4,
-      "total_tex_versions": 1,
-      "parsed_versions": 1,
-      "real_version_coverage": 0.25
-    },
-    {
-      "arxiv_id": "2502.14739",
+      "arxiv_id": "2502.15215",
       "id_range": "2502.13235-2502.18234",
-      "num_versions": 4,
+      "num_versions": 5,
       "total_tex_versions": 1,
       "parsed_versions": 1,
-      "real_version_coverage": 0.25
-    },
-    {
-      "arxiv_id": "2502.13764",
-      "id_range": "2502.13235-2502.18234",
-      "num_versions": 4,
-      "total_tex_versions": 1,
-      "parsed_versions": 1,
-      "real_version_coverage": 0.25
-    },
-    {
-      "arxiv_id": "2502.14744",
-      "id_range": "2502.13235-2502.18234",
-      "num_versions": 4,
-      "total_tex_versions": 1,
-      "parsed_versions": 1,
-      "real_version_coverage": 0.25
-    },
-    {
-      "arxiv_id": "2502.17289",
-      "id_range": "2502.13235-2502.18234",
-      "num_versions": 4,
-      "total_tex_versions": 1,
-      "parsed_versions": 1,
-      "real_version_coverage": 0.25
+      "real_version_coverage": 0.2
     },
     {
       "arxiv_id": "2412.16320",
@@ -557,7 +529,39 @@
       "real_version_coverage": 0.25
     },
     {
+      "arxiv_id": "2502.01258",
+      "id_range": "2501.17642-2502.03234",
+      "num_versions": 4,
+      "total_tex_versions": 1,
+      "parsed_versions": 1,
+      "real_version_coverage": 0.25
+    },
+    {
+      "arxiv_id": "2502.13764",
+      "id_range": "2502.13235-2502.18234",
+      "num_versions": 4,
+      "total_tex_versions": 1,
+      "parsed_versions": 1,
+      "real_version_coverage": 0.25
+    },
+    {
       "arxiv_id": "2502.14238",
+      "id_range": "2502.13235-2502.18234",
+      "num_versions": 4,
+      "total_tex_versions": 1,
+      "parsed_versions": 1,
+      "real_version_coverage": 0.25
+    },
+    {
+      "arxiv_id": "2502.14739",
+      "id_range": "2502.13235-2502.18234",
+      "num_versions": 4,
+      "total_tex_versions": 1,
+      "parsed_versions": 1,
+      "real_version_coverage": 0.25
+    },
+    {
+      "arxiv_id": "2502.14744",
       "id_range": "2502.13235-2502.18234",
       "num_versions": 4,
       "total_tex_versions": 1,
@@ -573,24 +577,32 @@
       "real_version_coverage": 0.25
     },
     {
-      "arxiv_id": "2502.14637",
+      "arxiv_id": "2502.17289",
       "id_range": "2502.13235-2502.18234",
+      "num_versions": 4,
+      "total_tex_versions": 1,
+      "parsed_versions": 1,
+      "real_version_coverage": 0.25
+    },
+    {
+      "arxiv_id": "2412.07514",
+      "id_range": "2412.03848-2412.08847",
       "num_versions": 3,
       "total_tex_versions": 1,
       "parsed_versions": 1,
       "real_version_coverage": 0.3333333333333333
     },
     {
-      "arxiv_id": "2502.14807",
-      "id_range": "2502.13235-2502.18234",
+      "arxiv_id": "2412.08661",
+      "id_range": "2412.03848-2412.08847",
       "num_versions": 3,
       "total_tex_versions": 1,
       "parsed_versions": 1,
       "real_version_coverage": 0.3333333333333333
     },
     {
-      "arxiv_id": "2501.07665",
-      "id_range": "2501.07642-2501.12641",
+      "arxiv_id": "2412.17685",
+      "id_range": "2412.13848-2412.18847",
       "num_versions": 3,
       "total_tex_versions": 1,
       "parsed_versions": 1,
@@ -639,10 +651,10 @@
         108.75477183121932,
         134.21038685688168,
         165.624253878515,
-        204.39098727929988,
+        204.39098727929985,
         252.23163095212635,
         311.27006381074904,
-        384.1272891072784,
+        384.12728910727833,
         474.0377935175248,
         584.9931417400713,
         721.9191814719053,
@@ -877,7 +889,7 @@
         6.5091932680363795,
         8.254266010533541,
         10.467181502693782,
-        13.27336536895217,
+        13.273365368952168,
         16.831869034883688,
         21.344384587662535,
         27.066676462480814,
@@ -886,7 +898,7 @@
         55.1936117450857,
         69.99066315378907,
         88.75470863062944,
-        112.54927370525236,
+        112.54927370525235,
         142.72300824396243,
         180.9861264458392,
         229.50733990891035,

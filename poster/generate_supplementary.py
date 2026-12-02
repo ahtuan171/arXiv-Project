@@ -41,6 +41,13 @@ def keyed(rows, key=''):
     return {r[key]: r for r in rows}
 
 
+def source_totals(groups):
+    """Pooled source counts derived from all three partition statistics."""
+    return {f'total_{key}_{metric}': sum(int(float(groups[p+'_'+source][field])) for p in ('train','valid','test'))
+            for source,key in [('manual','manual'),('automatic','auto')]
+            for metric,field in [('papers','publications'),('entries','entries'),('positives','positive_entries')]}
+
+
 def validate(m2, m3):
     """Check cross-export agreement and metric identities before rendering."""
     parts = keyed(read_csv('metrics_by_partition.csv'))
@@ -54,7 +61,7 @@ def validate(m2, m3):
     for k in ('entries', 'publications', 'positive_entries', 'no_groundtruth'):
         assert sum(float(parts[p][k]) for p in ('train', 'valid', 'test')) == float(parts['ALL'][k])
         for p in ('train', 'valid', 'test'):
-            assert sum(float(groups[p + '_' + s][k]) for s in ('manual', 'auto_verified')) == float(parts[p][k])
+            assert sum(float(groups[p + '_' + s][k]) for s in ('manual', 'automatic')) == float(parts[p][k])
     for p, row in groups.items():
         for k, v in m3['metrics_manual_vs_auto'][p].items():
             assert math.isclose(float(row[k]), v, abs_tol=1e-12)
@@ -64,8 +71,9 @@ def validate(m2, m3):
     for name, json_key in [('ablation_study.csv', 'ablation_study'), ('error_factors.csv', 'error_factors'),
                            ('feature_importance_5members.csv', 'feature_importance_5members')]:
         rows = read_csv(name)
-        assert len(rows) == len(m3[json_key])
-        for row, expected in zip(rows, m3[json_key]):
+        expected_rows = m3["error_analysis"]["rows"] if json_key == "error_factors" else m3[json_key]
+        assert len(rows) == len(expected_rows)
+        for row, expected in zip(rows, expected_rows):
             for k, v in expected.items():
                 if isinstance(v, bool): assert row[k].lower() == str(v).lower()
                 elif isinstance(v, (int, float)): assert math.isclose(float(row[k]), v, abs_tol=1e-12)
@@ -79,12 +87,18 @@ def validate(m2, m3):
     for col, metric in [('raw_elements_sum', 'total_raw_elements'), ('dedup_elements_sum', 'total_dedup_elements'), ('raw_bib_sum', 'total_raw_bib_entries'), ('dedup_bib_sum', 'total_dedup_bib_entries')]:
         assert sum(int(r[col]) for r in m2_rows) == m2['m2_metrics'][metric]
     assert sum(int(r['papers']) for r in m2_rows) == m2['m2_metrics']['parse_success_papers']
-    q = m3['labelling_quota_summary']
-    for source, key in [('manual', 'manual'), ('auto_verified', 'auto')]:
-        for metric, field in [('papers', 'publications'), ('entries', 'entries'), ('positives', 'positive_entries')]:
-            assert q[f'total_{key}_{metric}'] == sum(float(groups[p+'_'+source][field]) for p in ('train', 'valid', 'test'))
+    assert m3['schema_version'] == 3
+    q = source_totals(groups)
+    members = m3['labelling_quota_summary']['per_member']
+    assert len(members) == 5
+    for key in ('manual', 'auto'):
+        for metric, field in [('papers', 'papers'), ('entries', 'total_entries'), ('positives', 'positives')]:
+            assert q[f'total_{key}_{metric}'] == sum(m[f'{key}_{field}'] for m in members.values())
+    timing = m3['system_benchmark_summary']
+    assert math.isclose(timing['total_wall_time_sec'], sum(timing[k] for k in
+        ('candidate_gen_time_sec', 'feature_eng_time_sec', 'train_time_sec', 'inference_time_sec', 'unattributed_wall_time_sec')), abs_tol=1e-8)
     test_manual = float(groups['test_manual']['positive_entries'])
-    test_auto = float(groups['test_auto_verified']['positive_entries'])
+    test_auto = float(groups['test_automatic']['positive_entries'])
     for r in read_csv('ablation_study.csv'):
         expected = (test_manual * float(r['Test MRR@5_pos (Manual)']) + test_auto * float(r['Test MRR@5_pos (Auto)'])) / (test_manual + test_auto)
         assert math.isclose(float(r['Test MRR@5_pos (All)']), expected, abs_tol=1e-12)
@@ -196,15 +210,15 @@ def main():
     foot(fig,'Solid = populated; hatched = missing. Presence does not imply correctness.\nDenominator is the audited export, not the pre-export deduplication count.')
     save(fig,'02_m2_completeness',['m2/m2_summary.json'],['bibtex_parquet_audit.field_completeness','bibtex_parquet_audit.total_entries'],'All five audited M2 bibliography exports')
 
-    q=m3['labelling_quota_summary']
+    q=source_totals(groups)
     fig=canvas('Labeling coverage & dataset split','Pooled M3 corpus • 3,095 papers / 164,930 entries',4.0)
     ax=fig.add_axes((.035,.52,.93,.22)); ax.axis('off')
-    for i,(label,n,papers_n) in enumerate([('Manual',q['total_manual_entries'],q['total_manual_papers']),('Auto-verified',q['total_auto_entries'],q['total_auto_papers'])]):
+    for i,(label,n,papers_n) in enumerate([('Manual-source',q['total_manual_entries'],q['total_manual_papers']),('Automatic',q['total_auto_entries'],q['total_auto_papers'])]):
         ax.text(.51*i, .8, f'{n:,}',fontfamily='serif',fontsize=21)
         ax.text(.51*i,.33,f'{label} entries / {papers_n:,} papers',fontsize=8.5)
     table(fig,['Split','Papers','Entries','Positive','No GT'],[[p.title(),f"{float(parts[p]['publications']):,.0f}",f"{float(parts[p]['entries']):,.0f}",f"{float(parts[p]['positive_entries']):,.0f}",f"{float(parts[p]['no_groundtruth']):,.0f}"] for p in ('train','valid','test')],[.17,.15,.23,.22,.23],rect=(.035,.19,.93,.31),size=8.5)
-    foot(fig,'Paper-level partitions; entry counts shown without a proportional split graphic.\nNo GT = no ground-truth ID; it does not establish a verified negative match.\nAuto coverage: 19.62% mean across five members (not the split fraction).')
-    save(fig,'03_m3_labeling_split',['m3/m3_summary.json','m3/metrics_by_partition.csv'],['labelling_quota_summary','publications','entries','positive_entries','no_groundtruth'],'Pooled dataset; manual / auto-verified label provenance')
+    foot(fig,'Paper-level partitions; entry counts shown without a proportional split graphic.\nNo GT = no ground-truth ID; it does not establish a verified negative match.\nHuman curation is not independently established.')
+    save(fig,'03_m3_labeling_split',['m3/m3_summary.json','m3/metrics_by_partition.csv'],['labelling_quota_summary','publications','entries','positive_entries','no_groundtruth'],'Pooled dataset; manual-source / automatic label provenance')
 
     rows=sorted(read_csv('feature_auc.csv'),key=lambda r:float(r['roc_auc']),reverse=True)
     fig=canvas('Pairwise feature discrimination','ROC-AUC • sampled pair pool, across partitions',5.7)
@@ -230,18 +244,18 @@ def main():
 
     rows=read_csv('ablation_study.csv'); labels=['Full (14)','Without arXiv ID (13)','Without 3 heuristics (11)','Author + year only (5)']
     fig=canvas('Ablation of matching features','Positive-only test MRR@5 • pooled test papers',4.05)
-    table(fig,['Features retained','All','Manual','Auto'],[[lab]+[f'{float(r[k]):.4f}' for k in ['Test MRR@5_pos (All)','Test MRR@5_pos (Manual)','Test MRR@5_pos (Auto)']] for lab,r in zip(labels,rows)],[.49,.17,.17,.17],rect=(.035,.29,.93,.43),size=8.3)
-    foot(fig,'All = both label sources among positives; not the all-entry MRR metric.\nTest: 10 papers (5 manual + 5 auto); positives: 236 (116 + 120).\nRemoved heuristics: arXiv ID exact, title exact, title sequence ratio.\nOriginal sampled-pair logistic-regression experiment; not a five-member mean.')
-    save(fig,'07_m3_ablation',['m3/ablation_study.csv'],list(rows[0]),'Original pooled sampled-pair ablation; positive-only All / Manual / Auto')
+    table(fig,['Features retained','All','Manual-\nsource','Automatic'],[[lab]+[f'{float(r[k]):.4f}' for k in ['Test MRR@5_pos (All)','Test MRR@5_pos (Manual)','Test MRR@5_pos (Auto)']] for lab,r in zip(labels,rows)],[.49,.17,.17,.17],rect=(.035,.29,.93,.43),size=8.3)
+    foot(fig,'All = both label sources among positives; not the all-entry MRR metric.\nTest: 10 papers (5 manual-source + 5 automatic); positives: 236 (116 + 120).\nRemoved heuristics: arXiv ID exact, title exact, title sequence ratio.\nConverged training-only TF-IDF supplement; provisional curation evidence.')
+    save(fig,'07_m3_ablation',['m3/ablation_study.csv'],list(rows[0]),'Converged training-only TF-IDF supplement; provisional; positive-only')
 
     fig=canvas('Pooled MRR across partitions','All-entry and positive-only denominators shown separately',3.6)
     table(fig,['Partition','All entries','Positive-only'],[[p.title(),f"{float(parts[p]['MRR@5_all']):.6f}",f"{float(parts[p]['MRR@5_pos']):.6f}"] for p in ('train','valid','test','ALL')],[.34,.33,.33],rect=(.035,.28,.93,.44))
     foot(fig,'All-entry scores include no-GT entries as zero; these are not verified negatives.\nTraining results describe fitted data and do not measure generalization.')
     save(fig,'08_m3_partition_mrr',['m3/metrics_by_partition.csv'],['MRR@5_all','MRR@5_pos'],'Pooled entries within each partition; ALL pools all three',optional=True)
 
-    fig=canvas('Manual versus auto-verified labels','Pooled within each label source and partition • MRR@5',4.0)
-    table(fig,['Partition / source','All entries','Positive-only'],[[p.replace('_auto_verified',' / auto').replace('_manual',' / manual').title(),f"{float(r['MRR@5_all']):.6f}",f"{float(r['MRR@5_pos']):.6f}"] for p,r in groups.items()],[.44,.28,.28],rect=(.035,.23,.93,.51),size=8.5)
-    foot(fig,'Auto-verified describes label provenance, not verified negative matches.\nNo-GT entries remain separate from entries with a ground-truth ID.')
+    fig=canvas('Manual-source versus automatic labels','Pooled within each label source and partition • MRR@5',4.0)
+    table(fig,['Partition / source','All entries','Positive-only'],[[p.replace('_automatic',' / automatic').replace('_manual',' / manual-source').title(),f"{float(r['MRR@5_all']):.6f}",f"{float(r['MRR@5_pos']):.6f}"] for p,r in groups.items()],[.44,.28,.28],rect=(.035,.23,.93,.51),size=8.5)
+    foot(fig,'Human curation is not independently established.\nNo-GT entries remain separate from entries with a ground-truth ID.')
     save(fig,'09_m3_label_source_mrr',['m3/metrics_manual_vs_auto.csv'],['MRR@5_all','MRR@5_pos'],'Pooled per partition and provenance',optional=True)
 
     fig=canvas('Rank outcomes in the pooled corpus','Counts reconstructed from exported metric identities',3.95)
@@ -281,7 +295,7 @@ def main():
     fig=canvas('M3 processing time by stage','Summed independent runs of five members • not one elapsed run',3.8)
     keys=['candidate_gen_time_sec','feature_eng_time_sec','train_time_sec','inference_time_sec']; names=['Candidates','Features','Training','Inference']
     ax=axis(fig,(.22,.26,.61,.46)); dots(ax,names,[s[k] for k in keys],fmt='{:.2f} s',limits=(0,1800),xlabel='Summed stage time (seconds)')
-    foot(fig,'Wall time sum: 2,741.75 s (45.7 min); listed stages sum to 2,498.36 s.\nUnattributed difference: 243.39 s; not assigned to an invented stage.\nPeak RAM: 5,560.29 MB; final stored outputs: 5.79 MB.')
+    foot(fig,f"Wall time sum: {s['total_wall_time_sec']:,.2f} s; stages: {sum(s[k] for k in keys):,.2f} s.\nUnattributed: {s['unattributed_wall_time_sec']:,.2f} s; cause is not assigned.\nPeak RAM: {s['peak_ram_mb']:,.2f} MB; final outputs: {s['final_storage_mb']:.2f} MB.")
     save(fig,'13_m3_system_efficiency',['m3/m3_summary.json'],['system_benchmark_summary'],'Five independent member runs summed',optional=True)
 
     # Composite previews onto the requested paper; exported individual PNGs stay transparent.
@@ -303,7 +317,7 @@ def main():
     sheet.save(out/'contact_sheet.png',dpi=(150,150))
     hashes={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((ROOT/'inputs').rglob('*')) if p.is_file()}
     manifest={'palette':dict(ink=INK,secondary=SECONDARY,gray=GRAY,fill=FILL,paper=PAPER),
-              'm2_pr':16,'m2_commit':'6b4b0ecf6618eb2a8d94a57e53d8dc42dfad5f15',
+              'm2_pr':16,'source_main_commit':'509530151ed6339ade7c99d42c80aea28a9c8db8',
               'inputs_sha256':hashes,'figures':records,'validation':'passed'}
     (out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     print(f'Validated source identities; exported {len(records)} SVG/transparent PNG pairs at {args.dpi} DPI.\n{out / "contact_sheet.png"}')

@@ -1,6 +1,6 @@
 {
   "baseline_commit": "5aab6b657881c22a87c6bf3a6d68e59b53b6f6f8",
-  "inputs_sha256": {
+  "historical_inputs_sha256": {
     "inputs/m2/m2_benchmark_per_member.csv": "b964bb0845c612db74f71567ed36fe0870d98b53b4b434015e02b220a5e9a3b8",
     "inputs/m2/m2_bib_source_by_range.csv": "8db918d86e88633b23591039b3eb32a4d2d703cc2b702b3f347024d4588cac1b",
     "inputs/m2/m2_dedup_by_versions.csv": "f70e614650d1e2eb3542e29bd1c787a40c7d19813712d74c9b578b96f62d8682",
@@ -17,7 +17,7 @@
     "inputs/m3/poster_numbers.md": "1393e7eab5f279036a915291d33392089fbe053f5b754fdba3890acc2f4d898b",
     "inputs/m3/poster_qa_guide.md": "6db8dfc4984f0523ae5cb6c44ecdeaa2dfe5a6090bce9cbbb702d90db7dea1f8"
   },
-  "supplementary_sha256": {
+  "historical_supplementary_sha256": {
     "figures/supplementary/contact_sheet.png": "85463c2f818eb7af9282dd5d80fef3a205fca4ec749ac642e2dee8222e6d0c95",
     "figures/supplementary/manifest.json": "83ee911f64f1ab60506565243624ea5201538e41f016a01729b3a6de7672d537",
     "figures/supplementary/optional/08_m3_partition_mrr.png": "3fc9a99b10f58d547e7ccc50a539e2b4f25ce62523deaf862633bc134b2aa678",
@@ -46,5 +46,24 @@
     "figures/supplementary/priority/06_m3_final_pooled_test.svg": "ad0e464bfa58750372dfa3b35f59266230da81111375f680aeb9899990c80ae7",
     "figures/supplementary/priority/07_m3_ablation.png": "7afd9f39f2aa812e638b36c8a83be79beff1e6cdc69cb159477bd7188f21024b",
     "figures/supplementary/priority/07_m3_ablation.svg": "cf42969d78f5f196576869f50ed2b4947f47381ab35b9bcf7acb22bb6dc9e137"
+  },
+  "historical_assets_commit": "be5e0e8",
+  "inputs_sha256": {
+    "inputs/architecture.json": "1f191df21e31b4142be589c8bf50977ffe6eb9c009c6b4ab7c18278b890abe3f",
+    "inputs/m2/m2_dedup_by_versions.csv": "f70e614650d1e2eb3542e29bd1c787a40c7d19813712d74c9b578b96f62d8682",
+    "inputs/m2/m2_summary.json": "c8379f8ab29e3743cd80e8a0122437d83162a71e388f3073e132545b9d9ef74c",
+    "inputs/m2/m2_bib_source_by_range.csv": "8db918d86e88633b23591039b3eb32a4d2d703cc2b702b3f347024d4588cac1b",
+    "inputs/m2/m2_benchmark_per_member.csv": "b964bb0845c612db74f71567ed36fe0870d98b53b4b434015e02b220a5e9a3b8",
+    "inputs/m2/m2_parse_status_by_range.csv": "0cbe3c93384502bb956e5b524cf6490318c5de4d6fdde8ca236b611549fb4dfd",
+    "inputs/m3/metrics_by_partition.csv": "ec7b22c66330a9fef4b58318c40dde1502b393dcb6d94a0309846d236a224a1d",
+    "inputs/m3/poster_qa_guide.md": "ad2c5d8705fa8c61e09bf4713f5e5ceff453551bea652c7717a919ac2d1527d2",
+    "inputs/m3/m3_summary.json": "308a2888257533d4c7cc4a76e5b076c8f5eb96737119df2930350f865a1a2eaa",
+    "inputs/m3/error_factors.csv": "d99bb857b9a39117b0409891e9e4e74f3ffa5ee5773e9e79dac816e71ef8d24b",
+    "inputs/m3/feature_auc.csv": "e82e9012559e29bfaf39389102dab5fd689ff66d3c43ede9e5414973df0aca16",
+    "inputs/m3/feature_importance_5members.csv": "8d6ca29a382d54c92a854decb2fef6917ed9979bee9df7c13b5d11d43845b230",
+    "inputs/m3/metrics_manual_vs_auto.csv": "65858086855063997976e07f8e261cff8afd6c71963f96ef98986e8cf53ef2ae",
+    "inputs/m3/model_benchmark_5members_mean.csv": "889fa049e8ba0ebba63833695a21ff75a9adb9044e870a3bd63b5839fa26b13e",
+    "inputs/m3/ablation_study.csv": "d506d6e5031060de2f8d2363e43e7448759515f96d2d18a4cbc0dfbef9245d83",
+    "inputs/m3/poster_numbers.md": "875b1b8298ff42842ef1b284ae423b986cf06afb40743fc935ed4aee1c427016"
   }
 }

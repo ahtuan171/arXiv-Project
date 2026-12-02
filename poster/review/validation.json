@@ -1,0 +1,16 @@
+{
+  "command": "/tmp/arxiv-poster-env/bin/python poster/verify.py",
+  "returncode": 0,
+  "stdout": "PASS: canonical snapshots and historical Git assets verified; 24 exports pass format checks; 11 compact figures match source values and pass layout checks (minimum 10 pt).\n",
+  "generators_executed": [
+    "generate_supplementary.py",
+    "generate.py"
+  ],
+  "visual_inspection": [
+    "compact contact sheet",
+    "all 24 figure contact sheet",
+    "supplementary contact sheet",
+    "individual ablation and label-source panels"
+  ],
+  "scope": "24 export metadata checks; 11 compact source payload/layout checks; canonical snapshot and historical Git SHA-256 checks"
+}

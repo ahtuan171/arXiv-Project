@@ -2,7 +2,7 @@
   "base_review_commit": "5aab6b657881c22a87c6bf3a6d68e59b53b6f6f8",
   "sources": [
     {
-      "commit": "daec0edd9d078b9df7ee6a258db014e04c83ab29",
+      "commit": "509530151ed6339ade7c99d42c80aea28a9c8db8",
       "path": "src/deduplicator.py",
       "sha256": "755c4c663fa598209ba05b8a1998008676092529d7196523c62f71b93cf85ed6",
       "functions": {
@@ -53,7 +53,7 @@
       }
     },
     {
-      "commit": "daec0edd9d078b9df7ee6a258db014e04c83ab29",
+      "commit": "509530151ed6339ade7c99d42c80aea28a9c8db8",
       "path": "src/parser_module/hierarchy_builder.py",
       "sha256": "c2b6c6b71df0fd810d983626447a113de108a711137e269c792dbd31c94d7a47",
       "functions": {
@@ -144,7 +144,7 @@
       }
     },
     {
-      "commit": "daec0edd9d078b9df7ee6a258db014e04c83ab29",
+      "commit": "509530151ed6339ade7c99d42c80aea28a9c8db8",
       "path": "src/scripts/run_m2_pipeline.py",
       "sha256": "5b368243a5520531337198a6344447339ac94ebc283a689ae91e37e5abcaa372",
       "functions": {

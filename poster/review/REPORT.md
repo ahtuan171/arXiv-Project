@@ -1,55 +1,92 @@
-# Compact poster redesign review
+# Final poster synchronization review
 
-Review baseline: commit `5aab6b6` on `feat/poster-visualizations-review`. All 13 existing PNG/SVG pairs, their generating code, style, CSV/JSON inputs, and original source audit were reviewed. This revision remains entirely under `poster/`, is intended for the existing review branch, and does not merge into `main`.
+Source main: `509530151ed6339ade7c99d42c80aea28a9c8db8`, integrated by a clean merge.
+All merged M1–M3 EDA and Jupyter Book work is preserved. The unrelated JSONL conversion
+script was removed from the branch diff because no poster code uses it.
+Local user deletions/untracked files are excluded. No production pipeline or training was run.
 
-The 13 earlier figures are preserved byte-for-byte under `figures/supplementary/`, including their original manifest and contact sheet. The former report is preserved as `INITIAL_REVIEW.md`. `preservation.json` locks the original 15 numerical/note input files and all 28 original figure/review artifacts by SHA-256. No statistic has been replaced, recalculated through an upstream pipeline, or silently corrected.
+Canonical snapshots are byte-for-byte copies of `book/_data/` and
+`docs/review-evidence/m3/five-member-run/`; provenance records exact source commits and hashes.
+Schema 3 readers use automatic partition keys, per-member quotas, error_analysis.rows,
+and explicit unattributed time. Pooled source totals derive from partition statistics and
+reconcile against all five member quotas. Numerical identities and full-precision comparisons remain enforced.
 
-## Design and source review
+Architecture source blobs were verified against their SHA-256. M2 code is unchanged in main.
+M3 production code is absent from main; its existing contracts retain commit `46fbf461a46e6c77bb702392c950ad2c12cd5903`.
+The architecture remains a description of that 16-feature production revision, distinct from the 14-feature supplement.
 
-The first design used compact tables for 03, 06, 07 and conventional points for 01, 04, 05. Its long notes and small text made the set more suitable for analysis than a poster. The new set uses grouped bars, an alternative line comparison, aligned horizontal bars, a counted flow with a stacked bar, lollipops, training bars with direct score annotations, a headline/donut panel, dumbbells, a true-width funnel, and two structural architecture diagrams.
+## Metric changes (full precision)
 
-All new assets are transparent SVG and 450-DPI PNG. Native width is 142.24 mm, compared with the original 134.62 mm. Serif titles are 17 pt, most labels are 11–13 pt, and captions/schema labels are at least 10 pt. The source palette, direct numbers, thin rules, grayscale, and hatches remain consistent. Footnotes have been shortened to essential interpretation; full detail remains in this report and the supplement. No decorative elements or fabricated distributions were introduced.
+| Feature | Previous AUC | Current AUC |
+|---|---:|---:|
+| year_missing | 0.49804425828990045 | 0.49804425828990045 |
+| arxiv_id_exact_match | 0.6929540202322619 | 0.7027176379095488 |
+| year_exact_match | 0.7410127250897917 | 0.7410127250897917 |
+| author_count_diff | 0.8086486361093359 | 0.8086486361093359 |
+| year_abs_diff | 0.8302654572573617 | 0.8302654572573617 |
+| title_len_ratio | 0.8908214470974869 | 0.8908214470974869 |
+| title_exact_norm | 0.8995375128468653 | 0.8995375128468653 |
+| title_char_ngram_cosine | 0.9301607669408758 | 0.9302027331757963 |
+| title_seq_ratio | 0.9305250034024547 | 0.9305250034024547 |
+| title_word_tfidf_cosine | 0.9409140983007631 | 0.940719939874591 |
+| title_jaccard | 0.9413293784022199 | 0.9413293784022199 |
+| first_author_match | 0.943175297983452 | 0.943175297983452 |
+| title_in_ref_title | 0.9459919619635927 | 0.9459919619635927 |
+| author_surname_jaccard | 0.9519664142714207 | 0.9519664142714207 |
 
-## Every redesigned and added figure
+| Ablation | Previous manual / automatic / pooled | Current manual / automatic / pooled | Pooled drop from full |
+|---|---|---|---:|
+| Full (14 đặc trưng) | 1.0 / 1.0 / 1.0 | 1.0 / 1.0 / 1.0 | 0 |
+| Bỏ arxiv_id_exact_match (13 đặc trưng) | 0.9870689655172413 / 1.0 / 0.9936440677966102 | 0.9870689655172413 / 0.986111111111111 / 0.9865819209039548 | 0.0134180790960452 |
+| Bỏ heuristic gán nhãn (bỏ arxiv_id + title_exact + title_seq) | 0.9870689655172413 / 1.0 / 0.9936440677966102 | 0.9870689655172413 / 0.9916666666666667 / 0.989406779661017 | 0.01059322033898302 |
+| Chỉ Tác giả + Năm (5 đặc trưng) | 0.9468390804597702 / 0.9861111111111112 / 0.9668079096045199 | 0.9468390804597702 / 0.9861111111111112 / 0.9668079096045199 | 0.0331920903954801 |
 
-Paths below are relative to `poster/`. Every output basename has both `.svg` and `.png` files.
+Unchanged: M2 reductions 35.20% / 41.42%; manual-source 25 publications / 1,058 entries,
+automatic 3,070 / 163,872, total 3,095 / 164,930. Learned models tie at five-member mean
+MRR@5 0.50156, with training times LR 4.35176 s, RF 175.85816 s, LightGBM 17.47708 s.
+Pooled test has 10 publications / 472 entries, 236 with GT and 236 without; MRR is
+0.5000 over all entries versus 1.0000 over positives. These are different denominators,
+not universal matching accuracy or verified abstention.
 
-| Output | Redesign and preserved statistics | Source and qualification |
-|---|---|---|
-| `figures/priority/01_m2_dedup` | Grouped horizontal bars: solid primary ink for elements; neutral fill with diagonal hatch for bibliography. All eight percentages and four paper counts are directly labeled. Axis starts at zero. | `inputs/m2/m2_dedup_by_versions.csv`, plus overall ratios in `m2_summary.json`. Element reductions 4.20 / 38.54 / 52.07 / 62.27%; bibliography 4.23 / 48.30 / 63.30 / 73.94%. These are ratios of summed counts, not `mean_dedup_ratio`. |
-| `figures/alternatives/01b_m2_dedup_line` | Same two series, solid circle line and dashed open-square line. Every percentage is annotated above/below its point. | Identical source values to 01. Connections are between ordered categories; 4+ is a bin, not a measurement at exactly four versions. |
-| `figures/priority/02_m2_completeness` | Horizontal solid/hatch completeness bars retained. Percentages occupy a single separate right-aligned column beyond the 0–100% plot region. | `inputs/m2/m2_summary.json:bibtex_parquet_audit`. Denominator 1,276,940 audited entries; percentages 99.73 / 98.66 / 98.53 / 92.21 / 34.55 / 33.29. Completeness means presence, not semantic correctness. |
-| `figures/priority/03_m3_labeling_split` | Manual and automatic provenance nodes merge into the pooled corpus, then branch to paper-level train/validation/test nodes. A separate proportional stacked bar shows ground-truth ID presence, with exact entry counts. Node/connector widths are schematic, not sample-size encodings. | `inputs/m3/m3_summary.json`, `metrics_by_partition.csv`, `metrics_manual_vs_auto.csv`. Manual: 25 papers, 1,058 entries. Automatic: 3,070 papers, 163,872 entries. Train 3,075 papers = 15 manual + 3,060 automatic; validation and test each 10 = 5 + 5. Stacked entry totals: 56,245 with GT / 108,685 without GT. “Automatic” abbreviates the export's `auto_verified` provenance tag, not independent verification of every entry or negative match. |
-| `figures/priority/04_m3_feature_auc` | Ranked lollipops include all 14 features; each stem begins at chance and ends at its exact AUC. Explicit dashed reference labeled “Chance = 0.5”; values aligned in a right column. | `inputs/m3/feature_auc.csv`. Detail axis 0.45–1.00 is labeled; below-chance year-missing AUC 0.498044 is retained. AUC describes the original mixed-partition sampled pair pool, not held-out model discrimination. Source score directions remain unchanged. |
-| `figures/priority/05_m3_models_efficiency` | Zero-origin training-time bars, with Logistic Regression in solid ink and bold type. Exact mean test all-entry/positive-only MRR appears beside each bar. LR is highlighted for fastest trained model at equal reported mean test MRR. | `inputs/m3/model_benchmark_5members_mean.csv`. Times: TF-IDF 0, LR 4.35176 s, RF 175.85816 s, LightGBM 17.47708 s. Member-mean test MRR all/positive: TF-IDF 0.49274 / 0.98464; each learned model 0.50156 / 1.00000. These are unweighted means across five members; no invented pooled model scores or variability intervals. |
-| `figures/priority/06_m3_final_pooled_test` | Large 0.5000 all-entry and 1.0000 positive-only MRR headlines, with the two denominators underneath. A donut shows only test composition, using solid/hatch categories. | `inputs/m3/metrics_by_partition.csv:test`. Pooled test: 10 papers, 472 entries, 236 with a GT ID and 236 without. A no-GT entry contributes zero only under the all-entry metric. The donut is not an accuracy, verified-negative, or correct-abstention chart. |
-| `figures/priority/07_m3_ablation` | Manual/automatic endpoints joined by dumbbells, with black circles and open squares. Equal-score endpoints retain both marker shapes. Exact endpoint values and a separate pooled-score column preserve all three comparisons. | `inputs/m3/ablation_study.csv` and `metrics_manual_vs_auto.csv`. Positive-only denominators: manual 116, automatic 120, pooled 236. Full/manual/auto all 1.0. Without ID and without three heuristics: manual 0.9870689655, automatic 1.0, pooled 0.9936440678. Author/year-only: manual 0.9468390805, automatic 0.9861111111, pooled 0.9668079096. Detail axis is explicitly labeled. Pooled means both positive label-source groups, not all-entry MRR. |
-| `figures/additional/14_corpus_construction` | True-width funnel from the 25,000-paper target to parser success. Exact counts, cohort names, and transition losses are labeled; widths are proportional to counts without exaggerating the small taper. | `inputs/m2/m2_summary.json:scope_alignment_with_m1`, `m2_metrics`, `anomalies_audit`. 25,000 assigned → 24,999 collected → 24,721 M2 processed → 22,658 TeX input → 22,638 parser successes. Losses: 1 not collected; 278 failed downloads; 2,063 PDF-only; 20 TeX parse failures (7 empty, 9 timeouts, 4 syntax errors). Parser completion does not establish semantic quality. |
-| `figures/additional/15_m2_hierarchy_dedup` | Actual M2 parser branches, element identity, hierarchy remapping and bibliography merging, followed by the three real output schemas. No invented per-node counts or fictional document example. | `inputs/architecture.json` records exact source commits/hashes/line ranges. M2 implementation at `daec0edd9d078b9df7ee6a258db014e04c83ab29`: `src/parser_module/hierarchy_builder.py`, `src/deduplicator.py`, `src/scripts/run_m2_pipeline.py`. Elements deduplicate by exact `(kind, content)` within a paper across versions. Edges keep `version` and remapped IDs; self-loops are skipped. BibTeX groups by citation key and merges fields/authors. |
-| `figures/additional/16_m3_matching_architecture` | Code-grounded input branches, labeling/paper split, within-paper pair formation, 16 features, baseline/supervised comparison, validation selection, top-five ranking and prediction export. | M3 implementation at `46fbf461a46e6c77bb702392c950ad2c12cd5903`: `src/scripts/run_m3_pipeline.py` and `src/matching_module/{features,labelling,model,exporter}.py`. Exact references are in `architecture.json`. Diagram describes implementation, not independently recovered runtime configurations for all members. |
+## Figures and replacement
 
-## Implementation distinctions preserved in the diagrams
+All 24 current SVG/PNG pairs are regenerated in place. Figures 04 and 07 change numerically;
+03 and supplementary 09 change provenance wording. Remaining numerical values and visual
+structure are retained. Supplementary 13 derives its timing caption from current source values.
+See [exact Canva actions](CANVA_UPDATE.md). Previous assets are retrievable from Git at
+`be5e0e8` (original supplementary hashes also verified at `5aab6b6`), with no obsolete duplicates.
 
-The matching implementation is on the existing `origin/feat/m3-matching` remote-tracking branch, not in the local review branch's source tree. Its code was read through pinned Git blobs; no source branch was merged and no M3 stage was executed. The diagram contracts are frozen under `poster/inputs/architecture.json`, so figure generation itself needs no GitHub connection and imports none of the pipeline modules.
+Contact sheets: `poster/figures/contact_sheet_compact.png` (10), `contact_sheet.png` (11),
+`contact_sheet_all.png` (24), and `supplementary/contact_sheet.png` (13).
+Prioritize M3 03–07; use M1/M2 as supporting context. Preserve ivory/black/grayscale,
+outlined SVG type, transparency, 450 DPI and compact minimum 10 pt text at 142.24 mm width.
+Detailed supplements retain smaller typography and are unsuitable for shrinking into poster panels.
 
-M3 builds **all m × n pairs within each selected publication**. Recall@20 is computed from TF-IDF rankings as a diagnostic; it is not a retrieval cutoff or top-20 candidate pruning stage. Text features use within-publication TF-IDF character/word transforms. The model input has **16 features** (14 ID/title/author/year plus two citation context features), whereas the separate pairwise AUC/ablation export has **14**. Optional M2 context reads element content and hierarchy. Supervised selection uses validation all-entry MRR, then positive-only MRR for ties; the diagram does not assert a universally selected final model. LightGBM has a HistGradientBoosting fallback when unavailable. Final prediction schema contains the paper ID, partition, citation key, nullable GT ID, and five candidate IDs.
+## Limits and review readiness
 
-The manual-label pipeline loads a CSV if present and can generate seed labels when absent. Thus neither the code nor the `auto_verified` tag alone establishes independent human verification of all labels. No-GT remains distinct from a verified negative or a top-five miss with a known GT ID.
+Human curation remains independently unestablished: integrity_status is blocked and
+ablation is completed_provisional. Strong ranking after selected feature removals does not
+prove independence from remaining labeling rules or absence of leakage. AUC is sampled-pair,
+individual-feature discrimination, not held-out model AUC. Error strata overlap and include
+training; all 14 non-rank-1 positives are in training. No full HF dataset schema validation is claimed.
+M2's audited 1,276,940-row denominator is separate from 1,277,115 pre-export entries;
+the 175-row discrepancy spans 14 publications and its upstream cause is unresolved.
+Runtime sums independent runs and cannot establish causal performance explanations.
+The upstream baseline suite has disclosed failures in the merged review reports; this task
+runs poster checks only and does not claim the repository suite is green.
 
-M2 schema aliases in figure 15 are explicit: “paper” = `arxiv_id`, “ID” = `element_id`, “parent” = `parent_id`. Version is kept on the edge table, not on the deduplicated element table. Bibliography records are parsed separately from the hierarchical content tree. This is a structural diagram and includes no synthetic observations.
+Poster synchronization is ready for review once the checks below pass; research limitations
+remain disclosed and no automatic merge is authorized.
 
-## Statistical and missing-input findings
+## Executed validation
 
-All original numerical identities remain consistent. The earlier findings are retained in `INITIAL_REVIEW.md`, including the 175-entry difference between pre-export M2 deduplication (1,277,115) and audited Parquet completeness (1,276,940), pooled versus member-mean MRR, error factors that include training cases, and the 243.39-second gap between M3 wall-time sums and listed stages. No quantity was adjusted to conceal these differences.
-
-The original M3 per-publication bibliography histogram and exact M3 field audit still lack exported numerical observations/bin counts. They were not reconstructed from PNG pixels or replaced with invented data. The requested completeness figure remains explicitly an M2 audit. Raw candidate-pair tables, member runs, and prediction rows are also absent from this figure package; uncertainty, per-paper performance, negative-match verification and per-member runtime configuration cannot be independently reconstructed.
-
-## Verification and outputs
-
-`generate.py` still invokes the existing cross-CSV/JSON checks before plotting. `rendering.py` checks every visible text bounding box for canvas bounds and pairwise text overlaps, and every labeled flow node for text fit. Numeric annotations derive from source fields; the manifest records full-precision values rather than only displayed rounding. Axis choices are explicit: grouped/training bars start at zero, completeness is 0–100%, AUC lollipops reference 0.5, ablation uses a labeled detail scale, and funnel widths use actual count ratios.
-
-`verify.py` independently checks frozen input and original-asset hashes; annotation payloads against CSV/JSON values; all 11 revised SVG and PNG pairs for dimensions, valid SVG XML, the five-color palette, outlined fonts, transparent corners, and embedded DPI; zero reported text overlaps; and a 10 pt minimum text size. The complete revised contact sheet and individual architecture/ablation/model panels were visually reviewed for connector routing, marker visibility, label separation, and whitespace. These checks do not establish the correctness of upstream labels or the causal interpretation of observational metrics.
-
-Outputs: **7 priority + 1 line alternative + 3 additional = 11 revised pairs**, alongside **13 untouched supplementary pairs**. `contact_sheet.png` includes all revised assets; `contact_sheet_compact.png` excludes the alternative; `contact_sheet_all.png` includes all 24 revised/supplementary figures. The original contact sheet remains in the supplementary archive. `manifest.json`, `validation.json`, the initial manifest, and `review/preservation.json` provide the data and preservation evidence.
-
-All code, style changes, contracts, documentation and generated artifacts are under `poster/`. Dependencies remain the same. The pre-existing `.env.example` deletion and unrelated untracked user files are excluded from the commit. The revision is pushed to `feat/poster-visualizations-review` for review; no PR creation or merge into `main` is performed.
+Both generators completed at 450 DPI, followed by `poster/verify.py` (exit 0).
+The verifier checks canonical source blobs, current input hashes, archived Git asset hashes,
+cross-export numeric identities, all 24 PNG/SVG dimensions/transparency/DPI/palette/outlined fonts,
+and 11 compact payload/layout records (zero text overlaps or bounds violations; minimum 10 pt).
+Supplementary generator bounds checks passed; its smaller analytical typography is preserved.
+Compact, supplementary and all-24 contact sheets were visually inspected, as were individual
+ablation and label-source panels. A crowded supplementary header was wrapped and regenerated.
+No visible clipping or overlaps remained in those inspections.
+Machine-readable evidence: `poster/review/validation.json` and `poster/figures/validation.json`.
+Source/document whitespace check passed excluding generated SVG path whitespace.

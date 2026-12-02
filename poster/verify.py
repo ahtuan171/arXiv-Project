@@ -5,6 +5,7 @@ import argparse
 import hashlib
 import json
 import re
+import subprocess
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
@@ -17,12 +18,20 @@ ROOT = Path(__file__).resolve().parent
 def verify(output=ROOT / "figures"):
     output = Path(output)
     preservation = json.loads((ROOT / "review/preservation.json").read_text())
-    for group in ["inputs_sha256", "supplementary_sha256"]:
+    for path, digest in preservation['inputs_sha256'].items():
+        assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == digest, path
+    for group in ['historical_inputs_sha256', 'historical_supplementary_sha256']:
         for path, digest in preservation[group].items():
-            assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == digest, (
-                "changed original",
-                path,
-            )
+            blob = subprocess.check_output(['git', 'show', preservation['baseline_commit'] + ':poster/' + path.replace('figures/supplementary/', 'figures/')], cwd=ROOT)
+            assert hashlib.sha256(blob).hexdigest() == digest, path
+    provenance = json.loads((ROOT / 'review/provenance.json').read_text())
+    for r in provenance['snapshots']:
+        source = subprocess.check_output(['git', 'show', r['commit'] + ':' + r['source']], cwd=ROOT)
+        assert hashlib.sha256(source).hexdigest() == r['sha256']
+        assert (ROOT / r['snapshot']).read_bytes() == source
+    for r in json.loads((ROOT / 'inputs/architecture.json').read_text())['sources']:
+        blob = subprocess.check_output(['git', 'show', r['commit'] + ':' + r['path']], cwd=ROOT)
+        assert hashlib.sha256(blob).hexdigest() == r['sha256']
     m2, m3 = load_json("m2"), load_json("m3")
     validate(m2, m3)
     manifest = json.loads((output / "manifest.json").read_text())
@@ -34,8 +43,17 @@ def verify(output=ROOT / "figures"):
     )
     palette = {c.lower() for c in manifest["palette"].values()}
     records = {r["name"]: r for r in manifest["figures"]}
-    for r in records.values():
-        with Image.open(output / r["directory"] / (r["name"] + ".png")) as im:
+    supplement = output / 'supplementary'
+    if not supplement.exists():
+        supplement = ROOT / 'figures/supplementary'
+    supplemental_manifest = json.loads((supplement / 'manifest.json').read_text())
+    assert len(supplemental_manifest['figures']) == 13
+    for m in [manifest, supplemental_manifest]:
+        for path, digest in m['inputs_sha256'].items():
+            assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == digest, path
+    all_exports = [(output, r) for r in records.values()] + [(supplement, r) for r in supplemental_manifest['figures']]
+    for export_root, r in all_exports:
+        with Image.open(export_root / r["directory"] / (r["name"] + ".png")) as im:
             assert im.mode == "RGBA"
             assert all(
                 im.getpixel(p)[3] == 0
@@ -50,7 +68,7 @@ def verify(output=ROOT / "figures"):
             assert all(
                 abs(p - round(n * r["dpi"])) <= 1 for p, n in zip(im.size, r["inches"])
             )
-        xml = (output / r["directory"] / (r["name"] + ".svg")).read_text()
+        xml = (export_root / r["directory"] / (r["name"] + ".svg")).read_text()
         tree = ET.fromstring(xml)
         assert {c.lower() for c in re.findall(r"#[0-9a-fA-F]{6}\b", xml)} <= palette
         assert len(tree.findall(".//{http://www.w3.org/2000/svg}text")) == 0
@@ -120,7 +138,7 @@ def verify(output=ROOT / "figures"):
         len(records["16_m3_matching_architecture"]["values"]["FEATURE_COLUMNS"]) == 16
     )
     print(
-        "PASS: original data/assets preserved; 11 revised figures match source values, metadata and palette; no text overlaps; minimum text 10 pt."
+        "PASS: canonical snapshots and historical Git assets verified; 24 exports pass format checks; 11 compact figures match source values and pass layout checks (minimum 10 pt)."
     )
 
 

@@ -1,10 +1,85 @@
 {
-  "zip_sha256": "beb8c2646cd8da8daf083309b8b5f3dddb3036b46166bc98ac11286cd36a3d9c",
-  "m2_notebook_sha256": {
-    "notebooks/02_eda_m2.ipynb": "c8126c7c2d5e0ae4295c80421a6bcf411beffe94fb6c0fce12427f3c0826ea89",
-    "book/02_m2_parsing.ipynb": "bc97ca013454668614fbfc8af6c95fe3506a064ca6f3ab076a928af8bed79189"
-  },
-  "m3_notebook_commit": "fc9183dbdb8dde35f1ff1c444f2fe4fbe3c65583",
-  "m3_notebook_sha256": "ea10e32e0a6b263a180556ef4f418d3f9e02a07c0cb56e022938668d16ef7977",
-  "local_base_commit": "daec0edd9d078b9df7ee6a258db014e04c83ab29"
+  "source_main_commit": "509530151ed6339ade7c99d42c80aea28a9c8db8",
+  "snapshots": [
+    {
+      "snapshot": "inputs/m2/m2_benchmark_per_member.csv",
+      "source": "book/_data/m2_benchmark_per_member.csv",
+      "commit": "509530151ed6339ade7c99d42c80aea28a9c8db8",
+      "sha256": "b964bb0845c612db74f71567ed36fe0870d98b53b4b434015e02b220a5e9a3b8"
+    },
+    {
+      "snapshot": "inputs/m2/m2_bib_source_by_range.csv",
+      "source": "book/_data/m2_bib_source_by_range.csv",
+      "commit": "509530151ed6339ade7c99d42c80aea28a9c8db8",
+      "sha256": "8db918d86e88633b23591039b3eb32a4d2d703cc2b702b3f347024d4588cac1b"
+    },
+    {
+      "snapshot": "inputs/m2/m2_dedup_by_versions.csv",
+      "source": "book/_data/m2_dedup_by_versions.csv",
+      "commit": "509530151ed6339ade7c99d42c80aea28a9c8db8",
+      "sha256": "f70e614650d1e2eb3542e29bd1c787a40c7d19813712d74c9b578b96f62d8682"
+    },
+    {
+      "snapshot": "inputs/m2/m2_parse_status_by_range.csv",
+      "source": "book/_data/m2_parse_status_by_range.csv",
+      "commit": "509530151ed6339ade7c99d42c80aea28a9c8db8",
+      "sha256": "0cbe3c93384502bb956e5b524cf6490318c5de4d6fdde8ca236b611549fb4dfd"
+    },
+    {
+      "snapshot": "inputs/m2/m2_summary.json",
+      "source": "book/_data/m2_summary.json",
+      "commit": "509530151ed6339ade7c99d42c80aea28a9c8db8",
+      "sha256": "c8379f8ab29e3743cd80e8a0122437d83162a71e388f3073e132545b9d9ef74c"
+    },
+    {
+      "snapshot": "inputs/m3/ablation_study.csv",
+      "source": "docs/review-evidence/m3/five-member-run/ablation_study.csv",
+      "commit": "509530151ed6339ade7c99d42c80aea28a9c8db8",
+      "sha256": "d506d6e5031060de2f8d2363e43e7448759515f96d2d18a4cbc0dfbef9245d83"
+    },
+    {
+      "snapshot": "inputs/m3/error_factors.csv",
+      "source": "docs/review-evidence/m3/five-member-run/error_factors.csv",
+      "commit": "509530151ed6339ade7c99d42c80aea28a9c8db8",
+      "sha256": "d99bb857b9a39117b0409891e9e4e74f3ffa5ee5773e9e79dac816e71ef8d24b"
+    },
+    {
+      "snapshot": "inputs/m3/feature_auc.csv",
+      "source": "docs/review-evidence/m3/five-member-run/feature_auc.csv",
+      "commit": "509530151ed6339ade7c99d42c80aea28a9c8db8",
+      "sha256": "e82e9012559e29bfaf39389102dab5fd689ff66d3c43ede9e5414973df0aca16"
+    },
+    {
+      "snapshot": "inputs/m3/feature_importance_5members.csv",
+      "source": "docs/review-evidence/m3/five-member-run/feature_importance_5members.csv",
+      "commit": "509530151ed6339ade7c99d42c80aea28a9c8db8",
+      "sha256": "8d6ca29a382d54c92a854decb2fef6917ed9979bee9df7c13b5d11d43845b230"
+    },
+    {
+      "snapshot": "inputs/m3/m3_summary.json",
+      "source": "docs/review-evidence/m3/five-member-run/m3_summary.json",
+      "commit": "509530151ed6339ade7c99d42c80aea28a9c8db8",
+      "sha256": "308a2888257533d4c7cc4a76e5b076c8f5eb96737119df2930350f865a1a2eaa"
+    },
+    {
+      "snapshot": "inputs/m3/metrics_by_partition.csv",
+      "source": "docs/review-evidence/m3/five-member-run/metrics_by_partition.csv",
+      "commit": "509530151ed6339ade7c99d42c80aea28a9c8db8",
+      "sha256": "ec7b22c66330a9fef4b58318c40dde1502b393dcb6d94a0309846d236a224a1d"
+    },
+    {
+      "snapshot": "inputs/m3/metrics_manual_vs_auto.csv",
+      "source": "docs/review-evidence/m3/five-member-run/metrics_manual_vs_auto.csv",
+      "commit": "509530151ed6339ade7c99d42c80aea28a9c8db8",
+      "sha256": "65858086855063997976e07f8e261cff8afd6c71963f96ef98986e8cf53ef2ae"
+    },
+    {
+      "snapshot": "inputs/m3/model_benchmark_5members_mean.csv",
+      "source": "docs/review-evidence/m3/five-member-run/model_benchmark_5members_mean.csv",
+      "commit": "509530151ed6339ade7c99d42c80aea28a9c8db8",
+      "sha256": "889fa049e8ba0ebba63833695a21ff75a9adb9044e870a3bd63b5839fa26b13e"
+    }
+  ],
+  "architecture_sources_verified": true,
+  "previous_versions_git_commit": "be5e0e8"
 }

@@ -2,6 +2,7 @@
 """Create compact A2 figures from frozen summaries; never execute research pipelines."""
 
 from __future__ import annotations
+from generate_supplementary import source_totals
 import argparse
 import hashlib
 import json
@@ -230,7 +231,7 @@ def completeness(ex, m2):
 
 
 def groundtruth(ex, m3, parts, groups):
-    q = m3["labelling_quota_summary"]
+    q = source_totals(groups)
     allrow = parts["ALL"]
     fig = canvas(
         "Ground-truth construction",
@@ -238,11 +239,11 @@ def groundtruth(ex, m3, parts, groups):
         5.35,
     )
     ax = diagram_axis(fig, (0.035, 0.31, 0.93, 0.53))
-    for x, key, title in [(0, "manual", "Manual"), (0.52, "auto", "Automatic")]:
+    for x, key, title in [(0, "manual", "Manual-source"), (0.52, "auto", "Automatic")]:
         box(
             ax,
             (x, 0.76, 0.48, 0.23),
-            f"{title} • {q['total_' + key + '_papers']:,} papers",
+            f"{title} • {q['total_' + key + '_papers']:,}",
             f"{q['total_' + key + '_entries']:,} entries",
             title_size=12,
             detail_size=12,
@@ -262,13 +263,13 @@ def groundtruth(ex, m3, parts, groups):
         xc = x + 0.155
         arrow(ax, (0.5, 0.52), (xc, 0.35), via=[(0.5, 0.43), (xc, 0.43)])
         man = number(groups[p + "_manual"], "publications")
-        aut = number(groups[p + "_auto_verified"], "publications")
+        aut = number(groups[p + "_automatic"], "publications")
         title = {"train": "Train", "valid": "Validation", "test": "Test"}[p]
         box(
             ax,
             (x, 0.09, 0.31, 0.26),
             f"{title}: {number(parts[p], 'publications'):,}",
-            f"{man:,} manual\n{aut:,} automatic",
+            f"{man:,} manual-source\n{aut:,} automatic",
             title_size=12,
             detail_size=11,
         )
@@ -312,7 +313,7 @@ def groundtruth(ex, m3, parts, groups):
     fig.text(0.93, 0.245, "Without ground-truth ID", fontsize=10.5, ha="right")
     note(
         fig,
-        "Automatic = source’s auto-verified category, not verified negatives.\nA missing ground-truth ID does not establish a negative match.",
+        "Human curation is not independently established.\nMissing ground-truth IDs do not establish negative matches.",
     )
     values = dict(
         manual_papers=q["total_manual_papers"],
@@ -323,7 +324,7 @@ def groundtruth(ex, m3, parts, groups):
             p: {
                 "papers": number(parts[p], "publications"),
                 "manual": number(groups[p + "_manual"], "publications"),
-                "automatic": number(groups[p + "_auto_verified"], "publications"),
+                "automatic": number(groups[p + "_automatic"], "publications"),
             }
             for p in ["train", "valid", "test"]
         },
@@ -587,14 +588,14 @@ def ablation(ex, groups):
     auto = np.array([float(r["Test MRR@5_pos (Auto)"]) for r in rows])
     pooled = [float(r["Test MRR@5_pos (All)"]) for r in rows]
     fig = canvas(
-        "Ablation: manual versus automatic",
-        "Positive-only test MRR@5 • 5 manual + 5 automatic papers",
+        "Ablation by label source",
+        "Positive-only test MRR@5 • 10 test papers",
         4.8,
     )
     ax = editorial_axis(fig, (0.37, 0.28, 0.45, 0.46))
     y = np.arange(len(rows))
     ax.hlines(y, manual, auto, color=GRAY, lw=2, zorder=1)
-    ax.scatter(manual, y, s=44, color=INK, zorder=4, label="Manual")
+    ax.scatter(manual, y, s=44, color=INK, zorder=4, label="Manual-source")
     ax.scatter(
         auto,
         y,
@@ -652,10 +653,10 @@ def ablation(ex, groups):
         borderaxespad=0,
     )
     nman = number(groups["test_manual"], "positive_entries")
-    nauto = number(groups["test_auto_verified"], "positive_entries")
+    nauto = number(groups["test_automatic"], "positive_entries")
     note(
         fig,
-        f"Positive entries: manual {nman}; automatic {nauto}; pooled {nman + nauto}.\nRemoved heuristics: ID exact, title exact, title sequence.",
+        f"Positive entries: manual-source {nman}; automatic {nauto}; total {nman + nauto}.\nConverged training-only TF-IDF supplement; provisional.\nOther labeling-rule overlap and human curation remain limitations.",
     )
     ex.save(
         fig,
@@ -663,7 +664,7 @@ def ablation(ex, groups):
         "priority",
         ["m3/ablation_study.csv", "m3/metrics_manual_vs_auto.csv"],
         list(rows[0]),
-        "Original sampled-pair experiment; pooled positive-only All differs from all-entry MRR",
+        "Converged training-only TF-IDF supplement (provisional); pooled positive-only All differs from all-entry MRR",
         dict(
             configurations=[r["Cấu hình Ablation"] for r in rows],
             manual=manual.tolist(),
@@ -901,7 +902,7 @@ def m2_architecture(ex, spec):
 def m3_architecture(ex, spec):
     fig = canvas(
         "Reference matching architecture",
-        "Actual M3 implementation • per-publication candidate universe",
+        "Recorded production revision • per-publication candidates",
         7.1,
     )
     ax = diagram_axis(fig, (0.035, 0.12, 0.93, 0.77))
